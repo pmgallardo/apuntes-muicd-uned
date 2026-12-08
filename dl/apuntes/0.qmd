@@ -1,0 +1,59 @@
+<!--
+SPDX-FileCopyrightText: 2026 Colaboradores de apuntes-muicd-uned
+
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# Estructura asignatura
+
+ * Fundamentos de las redes neuronales profundas
+   * Introducción al Aprendizaje Profundo.
+   * Conceptos fundamentales del Aprendizaje Profundo 
+   * Algoritmos de Aprendizaje Profundo
+   * Aplicaciones del Aprendizaje Profundo
+   * Las razones de la popularidad del Aprendizaje Profundo
+   * Bibliotecas de código abierto
+ * Tipologías de las redes neuronales profundas
+    * Redes convolucionales profundas (CNN)
+    * RN recurrentes y recursivas (RNN) (RNTN)
+    * Restricted Boltzmann machines (RBM)
+    * Deep belief networks (DBN) y Deep Boltzmann machines (DBM)
+    * Generative adversarial network (GAN)
+    * Autoencoders
+ * Herramientas y estrategias de programación e implementación de redes neuronales
+   * Frameworks para Deep Learning
+   * Computación acelerada (GPU)
+   * Proveedores de servicio
+ * Redes neuronales convolucionales
+   * Introducción a la Visión Artificial clásica
+   * La arquitectura de la corteza visual
+   * Capas Convolucionales
+   * Capas de agrupación
+   * Arquitecturas de CNN
+   * Implementación de una CNN ResNet-34 utilizando Keras
+   * Uso de modelos entrenados de Keras
+   * Modelos entrenados para el aprendizaje por transferencia
+   * Clasificación y localización
+   * Detección de objetos
+   * Segmentación 
+ * Redes neuronales recurrentes
+   * Neuronas recurrentes y capas
+   * Entrenamiento de RNN
+   * Pronosticar una serie temporal
+   * Manejo de secuencias largas
+   * Generando texto de Shakespeare usando RNN
+   * Análisis de los sentimientos
+   * Una red de codificador-decodificador para traducción automática
+   * Mecanismos de atención
+   * Innovaciones recientes en modelos de lenguaje
+ * Servicios y proveedores de Deep Learning en la nube
+   * Introducción a la nube
+   * Google Cloud Platform: Machine Learning Engine 
+   * AWS Machine Learning
+   * Microsoft Azure: Machine Learning Studio 
+   * IBM Watson Machine Learning y Data Studio
+ * Escenarios y casos prácticos de aplicación del Deep Learning
+   * Visión general de escenarios de aplicación
+   * Aplicaciones en Visión artificial
+   * Tratamiento de imágenes médicas
+   * Deep learning en ciberseguridad
