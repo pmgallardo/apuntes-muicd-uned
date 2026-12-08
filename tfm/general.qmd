@@ -30,17 +30,25 @@ En la matrícula se puede decidir si se quiere febrero-septiembre o junio-septie
 
 Para cambiar de tutela a proyecto, aproximadamente un mes antes de la convocatoria de defensa del TFM es necesario escribir un correo electrónico a <informatica.posgradosoficiales@adm.uned.es> con asunto "Matrícula de TFM para alumnos de tutela" y que incluya nombre y apellidos del estudiante, código del documento de identidad y el nombre del máster. En la respuesta enviarán la carta de pago de la primera matrícula del TFM, que debe ser abonado en los 5 días siguientes. Una vez realizado y notificado el pago, aplicarán el cambio solicitado.
 
-## Propuestas de proyecto
+## TFMs presentados
 
-Los proyectos pueden ser de una temática propuesta por los profesores o por el alumno. En cualquier caso, es un requisito que los proyectos estén tutorizados por al menos un profesor de la UNED.
+Los TFMs presentados históricamente se pueden revisar en la [plataforma e-Spacio de la UNED](https://e-spacio.uned.es/). Dentro de la plataforma, se debe filtrar por los proyectos asociados al [MUICD](https://e-spacio.uned.es/browse/degrees?value=M%C3%A1ster%20Universitario%20en%20Ingenier%C3%ADa%20y%20Ciencia%20de%20Datos&bbm.return=2).
 
-Los proyectos propuestos por los profesores se presentan en un listado al que pueden acceder los alumnos:
+Revisar estos proyectos puede ayudar a escoger la temática, revisar formatos o contenidos a incluir.
 
-[Listado de propuestas de proyecto](https://agora.uned.es/course/view.php?id=10882&sectionid=121984)
+## Propuestas de TFM
 
-Alternativamente, si se quiere presentar un proyecto propuesto y supervisado desde una organización en la cual se ejerce profesionalmente se debe conseguir a alguien en la misma que lo supervise, y también pedirle a un profesor del máster que sea el tutor. Además, es necesario firmar un convenio entre la universidad y la organización de trabajo. El coordinador del máster puede asesorar sobre este tema.
+El TFM a realizar por el alumno puede surgir de una temática propuesta por los docentes o por el propio alumno. En cualquier caso, es un requisito que los proyectos estén tutorizados por al menos un profesor del MUICD.
 
-Se debe escribir a los profesores ofreciéndose para la propuesta de proyecto, bien provenga del profesorado o del alumno. Es posible que pidan una pequeña memoria y el CV.
+Los proyectos propuestos por los profesores se presentan en un listado al que solo pueden acceder los alumnos matriculados. El enlace a este listado se encuentra en la pestaña de presentación de la asignatura, en la sección de "Enlaces de interés". El enlace al listado varía, por lo que es posible que el siguiente enlace no funcione (última comprobación: 08/12/2026):
+
+[Listado de propuestas de proyecto](https://agora.uned.es/course/view.php?id=15819&sectionid=180007)
+
+En caso de que se tenga una propuesta propia, se puede proponer a un profesor del máster que sea el tutor. En la ficha web pública de la asignatura se puede comprobar el [listado del personal docente de la asignatura](https://www.uned.es/universidad/inicio/estudios/masteres/master-universitario-en-ingenieria-y-ciencia-de-datos/asignaturas.html?codAsignatura=31110075&codTitulacion=311001&idContenido=3).
+
+Si el proyecto propuesto es supervisado desde una organización externa a la UNED, además será necesario firmar un convenio entre la universidad y la organización. El coordinador del máster puede asesorar sobre esta situación.
+
+Se debe escribir a los profesores ofreciéndose para la propuesta de proyecto, bien haya sido propuesta por el profesorado o por el alumno. Es posible que pidan una pequeña memoria y el CV.
 
 Una vez acordado el proyecto con un profesor, se debe completar un documento de formulario de propuesta de presentación de propuesta de proyecto en la plataforma Ágora. Este debe ir firmado por el alumno y el/los tutor/es.
 
@@ -50,7 +58,7 @@ Finalmente, se debe escribir a la coordinación del máster adjuntando el formul
 
 La documentación se realiza habitualmente en español, aunque algunos alumnos la preparan en inglés.
 
-Entre los recursos de la asignatura se dispone de una plantilla de documento de LaTeX que debe usarse para realizar la documentación.
+Entre los recursos de la asignatura, en la pestaña "Presentación", se encuentra la plantilla de documento de LaTeX que debe usarse para realizar la documentación.
 
 La extensión de la documentación debe ser entre 60 y 100 páginas, tal y como se especifica en el apartado "Estructura y extensión del documento" de [Orientaciones TFM ICD](https://agora.uned.es/pluginfile.php/2645770/mod_label/intro/Orientaciones_TFM_ICD.pdf?time=1762860545990).
 
