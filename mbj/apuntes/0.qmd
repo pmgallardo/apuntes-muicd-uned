@@ -1,0 +1,13 @@
+<!--
+SPDX-FileCopyrightText: 2026 Colaboradores de apuntes-muicd-uned
+
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# Estructura de la asignatura
+
+* Introducción a la Inferencia Bayesiana
+* Modelos Jerárquicos
+* Evaluación y comparación de modelos
+* Aspectos computacionales de la Inferencia Bayesiana
+* Librerías de modelado probabilístico
