@@ -1,0 +1,373 @@
+<!--
+SPDX-FileCopyrightText: 2026 Colaboradores de apuntes-muicd-uned
+
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# Temario
+
+* Modelado estadístico de datos
+  * Principales Técnicas estadísticas
+  * Índices de riesgos
+  * Técnicas diagnósticas
+    * Diagnóstico dicotómico
+    * Sensibilidad y especificidad
+    * Valor predictivo positivo y valor predictivo negativo
+    * Razón de verosimilitud positiva y razón de verosimilitud negativa
+    * Diagnóstico continuo
+  * Introducción al aprendizaje supervisado (IAS)
+  * Regresión lineal (RL)
+  * Variantes del modelo de regresión lineal (VRL)
+  * Análisis discriminante lineal (ADL)
+  * Regresión logística (RLog)
+    * Curva roc
+* Aprendizaje automático I
+  - Bloque 1
+    - Tema 1: Introducción al aprendizaje automático
+      - Aprendizaje automático
+        - Tipos de sistemas
+        - Desafíos
+          - Tareas
+        - Testeo y validación
+    - Tema 2: Introducción a las herramientas a utilizar
+      - Utilidades
+      - Jupyter Notebook
+      - Bibliotecas Python
+      - NumPy
+      - Pandas
+      - Scikit-learn
+      - Graphviz
+      - Metodología de proyectos de aprendizaje automático
+    - Tema 3: Métodos simples de aprendizaje automático supervisado
+      - Naive Bayes
+      - K-Nearest-Neighbors
+        - Clasificación
+        - Regresión
+      - Árboles de decisión
+        - Clasificación
+        - Regresión
+    - Tema 4: Métodos simples de aprendizaje automático no-supervisado y semi-supervisado
+      - Técnicas de agrupamiento (clustering)
+        - K-means
+        - DBSCAN
+        - Agrupamiento aglomerativo
+        - BIRCH
+        - Mean-shift
+      - Modelos de mezclas gaussianas (GMM)
+      - Estimación de densidad mediante núcleos (kernel) (KDE)
+      - Propagación de etiquetas
+      - Extensión de etiquetas
+  - Bloque 2
+    - Tema 5: Introducción a las redes neuronales
+      - Redes neuronales
+        - Tipos de redes neuronales
+        - Perceptrón
+        - Perceptrón multi-capa (MLP)
+      - Funciones de activación
+        - Heaviside
+        - Signo
+        - Sigmoide / Logística
+        - Tangente hiperbólica (tanh)
+        - ReLU
+        - Softplus
+        - Softmax
+    - Tema 6: Aspectos prácticos del uso de perceptrones multicapa
+  - Bloque 3
+    - Tema 7: Máquina de vectores soporte
+      - Máquina de vectores soporte (SVM)
+  - Bloque 4
+    - Tema 8: Selección de variables y reducción de la dimensionalidad
+      - Maldición de la dimensionalidad
+      - Enfoques
+        - Proyección
+        - Manifold
+      - Técnicas
+        - Análisis principal de componentes (PCA)
+        - LLE
+        - Isomap
+        - t-NSE
+        - Análisis discriminante lineal (LDA)
+* Minería de textos
+  * [Tema 1: Introducción PLN](1.qmd) 
+    * Conceptos preliminares
+    * Procesamiento del lenguaje natural
+    * Evaluación de tareas de PLN
+      * Medidas
+    * Baseline
+    * Análisis de errores
+    * Herramientas
+    * Introducción al procesamiento del lenguaje natural
+    * Expresiones regulares
+    * Normalización de textos
+      * Normalización de palabras
+    * Distancia de edición
+    * Palabras vacías
+      * spaCy: palabras vacías
+    * Segmentación de palabras
+    * Segmentación (tokenización) de oraciones
+    * Análisis morfológico
+    * Lematización y stemming
+      * Stemming
+      * Lematizador
+        * spaCy: Lemas
+    * POS tagging
+      * spaCy: POS tagging
+    * Chunking
+      * Chunking con expresiones regulares
+    * Análisis sintáctico
+      * Análisis sintáctico con NTLK
+      * Técnicas frecuentes
+    * Análisis de constituyentes
+      * Análisis de constituyenes: PCFGs
+    * Análisis de dependencias
+    * spaCy
+      * Token, POS tag, análisis
+      * Más detalles
+      * Personalización
+    * Desambiguación del sentido de las palabras
+      * WSD basada en diccionarios
+      * WSD: algoritmo de Lesk
+      * WSD en NTLK
+  * [Tema 2: Extracción de la información](2.qmd) 
+    * Extracción de información
+      * Tareas y subtareas
+    * Reconocimiento de entidades
+      * ejemplo (MUC-7)
+      * Dificultades
+      * Fuentes de información
+      * Diccionarios
+      * Reglas
+      * Expresiones regulares
+      * Aprendizaje automático
+      * Codificación de las clases
+      * Rasgos típico clasificador
+      * NER en NLTK
+      * NER en spaCy
+      * Evaluación
+      * Deep Learning
+      * Transformers
+    * Extracción de relaciones
+    * Principales técnicas
+      * Patrones léxico-sintácticos
+      * Extracción de relaciones supervisada / Aprendizaje automático supervisado
+        * Métodos basados en clasificadores secuenciales
+      * Extracción de relaciones semisupervisada / Técnicas semisupervisadas
+        * Bootstrap
+      * Extracción de relaciones con supervisión distante
+      * Extracción no supervisada de relaciones / Técnicas no supervisadas
+      * Evaluación de la extracción de relaciones semi o no supervisada
+      * Expresiones temporales
+        * Extracción de expresiones temporales
+        * Normalización temporal
+      * Extracción de sucesos
+      * Rellenado de plantillas
+  * [Tema 3: Representación de documentos](3.qmd) 
+    * Conceptos preliminares
+    * Modelos de representación
+      * Vectorial
+      * Probabilística
+      * Estadística
+      * Semánticos vectoriales
+    * Funciones de pesado
+    * Funciones de selección y reducción de rasgos
+    * Enlaces de interés
+  * [Tema 4: Clustering y clasificación](4.qmd)
+    * Conceptos preliminares
+    * Clustering
+      * Tipos
+      * Evaluación
+      * Herramientas
+    * Clasificación
+      * Tipos
+      * Algoritmos
+      * Evaluación
+    * Herramientas clustering y clasificación
+  * [Tema 5: Aplicaciones](5.qmd) 
+    * Minería de opinión y análisis de sentimientos
+      * Introducción
+      * Retos y dificultades
+      * Enfoques
+      * Demos
+    * Análisis de tendencias
+      * Introducción
+      * Aplicaciones
+* Infraestructuras computacionales para procesamiento de datos masivos
+  - [Módulo 1: Ecosistema Big Data](1.qmd)
+    - Preparación del entorno
+      - Instalación y despliegue
+      - Datasets a utilizar en los ejercicios prácticos
+    - Tema 1: Introducción a Big Data
+      - Lección 1: Definición y conceptos básicos de Big Data
+      - Lección 2: Características y desafíos de Big Data
+      - Lección 3: Aplicaciones y casos de uso en diferentes industrias
+    - Tema 2: El núcleo de Hadoop
+      - Lección 1: Fundamentos y herramientas del ecosistema Hadoop
+      - Lección 2: Sistema de ficheros distribuidos HDFS
+      - Lección 3: Yarn: Gestión de recursos
+    - Tema 3: Programación MapReduce
+      - Lección 1: El paradigma de programación MapReduce: Hadoop Streaming
+      - Lección 2: Programación MapReduce con lenguajes de alto nivel: Hive
+     - Tema 4: Herramientas de serialización/deserialización e inyección/extracción de datos
+       - Lección 1: Apache Flume
+       - Lección 2: Apache Avro
+       - Lección 3: Apache Parquet
+  - [Módulo 2: Técnicas de procesamiento masivo](2.qmd)
+  - [Módulo 3: Gestión de la información en tiempo real](3.qmd)
+    - Tema 1: Introducción a las arquitecturas de procesamiento de streams: Lambda y Kappa
+    - Tema 2: Componentes tecnológicos de adquisición y transmisión/distribución de eventos: Kafka
+    - Tema 3: Procesamiento de Streams: Spark Streaming.
+  - [Módulo 4: Servicios en la nube para el almacenamiento y procesamiento de datos](4.qmd)
+    - Tema 1: Soluciones en la nube para la gestión del almacenamiento de datos.
+    - Tema 2: Soluciones en la nube para el procesamiento de datos.
+    - Tema 3: Soluciones en la nube para la implementación de arquitecturas de Streaming
+* Visualización de datos
+  * Introducción
+  * Representación de la información
+  * Análisis visual de la información
+  * Técnicas de representación visual
+* Gestión/almacenamiento de información no estructurada
+  * Fundamentos de bases de datos NoSQL
+  * Bases de datos clave-valor (Redis)
+  * Bases de datos documental (MongoDB)
+  * Bases de datos columnar (Cassandra)
+  * Bases de datos de grafos (Neo4j)
+* Aprendizaje automático II
+  - Modelos múltiples
+    - title: Introducción a los algoritmos ensembles
+    - title: De la Mezcla de expertos a los algoritmos ensembles
+    - title: 1. One-vs-Rest y One-vs-One
+    - title: 2. Códigos de salida con corrección de errores
+    - title: 3. Modelos de regresión de múltiples salidas
+    - title: 4. Selección de clasificador dinámico
+    - title: 5. Selección dinámica de conjuntos
+    - title: Bagging, Boosting y Stacking
+  - Bosques aleatorios
+    - 1.1 Descomposición en sesgo/varianza
+      - Error predicción esperado
+    - 1.2 El método bootstrap
+    - 1.3 "Agregación de Bootstrap: Bagging"
+      - Error OOB
+      - title: Random Subspace
+    - 1.4 Bosques aleatorios
+    - ExtraTrees
+    - Data Transform Bagging
+  - 2 Intensificación (anteriormente, potenciación ("Boosting") y árboles aditivos)
+    - 2.1 Introducción
+    - 2.2 AdaBoost
+    - 2.3 Intensificación de gradiente
+    - 2.4 Implementaciones de intensificación de gradientes
+    - 2.5 Prácticas de programación de intensificación
+  - Otras combinaciones de modelos (anteriormente, aprendizaje conjunto)
+    - 3.1 Introducción
+    - 3.2 Marco general para la combinación de clasificadores
+      - title: Combinación clasificadores
+        - title: Tipos de salidas combinadas )
+        - title: Niveles de combinación )
+        - title: Combinación a nivel de decisión )
+        - title: Combinación basada en rankings )
+        - title: Dureza de la combinación )
+    - 3.3 Estrategias para la combinación de clasificadores
+    - 3.4 Técnicas de combinación de clasificadores
+      - title: Votación
+      - title: Weighted average
+      - title: Selección Miembros Conjunto
+      - title: Apilamiento
+      - title: Blending
+      - title: Super Learner
+  - Aprendizaje no supervisado
+    - "Introducción al aprendizaje no supervisado"
+    - 4.1 Análisis de componentes principales (PCA)
+    - Análisis de grupos
+    - Medidas de similitud y disimilitud
+    - Familias de métodos de agrupamiento
+    - Métodos de clasificación no supervisada
+      - Agrupamiento combinatorio
+      - Mezclas de Gaussianas
+      - Cuantización de vectores
+      - title: K-medioids
+      - title: Agrupamiento jerárquico
+        - title: Agrupamiento jerárquico aglomerativo
+        - title: Agrupamiento jerárquico divisivo
+          - title: Encadenamiento
+      - title: Agrupamiento basados en densidad
+        - title: DBSCAN
+        - title: Mean Shift
+    - 4.6 Evaluación de agrupamientos
+      - Índice Hartigan
+      - Índice Dunn
+      - Coeficiente silhouette
+      - Reglas de asociacion
+      - Algoritmo a priori
+    - 4.7 Reglas de asociación
+      - Introducción a las reglas de asociación
+      - Algoritmo apriori
+* Modelos bayesianos jerárquicos
+  * Introducción a la Inferencia Bayesiana
+  * Modelos Jerárquicos
+  * Evaluación y comparación de modelos
+  * Aspectos computacionales de la Inferencia Bayesiana
+  * Librerías de modelado probabilístico
+  * Programación en entornos de datos
+* Minería de datos de los medios sociales
+  * Tema 1: Herramientas y métodos de extracción de información en redes sociales
+  * Tema 2: Análisis y visualización de redes sociales estáticas y dinámicas
+  * Tema 3: Técnicas de minería de datos en redes sociales
+* Deep learning
+  * Fundamentos de las redes neuronales profundas
+    * Introducción al Aprendizaje Profundo.
+    * Conceptos fundamentales del Aprendizaje Profundo 
+    * Algoritmos de Aprendizaje Profundo
+    * Aplicaciones del Aprendizaje Profundo
+    * Las razones de la popularidad del Aprendizaje Profundo
+    * Bibliotecas de código abierto
+  * Tipologías de las redes neuronales profundas
+    * Redes convolucionales profundas (CNN)
+    * RN recurrentes y recursivas (RNN) (RNTN)
+    * Restricted Boltzmann machines (RBM)
+    * Deep belief networks (DBN) y Deep Boltzmann machines (DBM)
+    * Generative adversarial network (GAN)
+    * Autoencoders
+  * Herramientas y estrategias de programación e implementación de redes neuronales
+    * Frameworks para Deep Learning
+    * Computación acelerada (GPU)
+    * Proveedores de servicio
+  * Redes neuronales convolucionales
+    * Introducción a la Visión Artificial clásica
+    * La arquitectura de la corteza visual
+    * Capas Convolucionales
+    * Capas de agrupación
+    * Arquitecturas de CNN
+    * Implementación de una CNN ResNet-34 utilizando Keras
+    * Uso de modelos entrenados de Keras
+    * Modelos entrenados para el aprendizaje por transferencia
+    * Clasificación y localización
+    * Detección de objetos
+    * Segmentación 
+  * Redes neuronales recurrentes
+    * Neuronas recurrentes y capas
+    * Entrenamiento de RNN
+    * Pronosticar una serie temporal
+    * Manejo de secuencias largas
+    * Generando texto de Shakespeare usando RNN
+    * Análisis de los sentimientos
+    * Una red de codificador-decodificador para traducción automática
+    * Mecanismos de atención
+    * Innovaciones recientes en modelos de lenguaje
+  * Servicios y proveedores de Deep Learning en la nube
+    * Introducción a la nube
+    * Google Cloud Platform: Machine Learning Engine 
+    * AWS Machine Learning
+    * Microsoft Azure: Machine Learning Studio 
+    * IBM Watson Machine Learning y Data Studio
+  * Escenarios y casos prácticos de aplicación del Deep Learning
+    * Visión general de escenarios de aplicación
+    * Aplicaciones en Visión artificial
+    * Tratamiento de imágenes médicas
+    * Deep learning en ciberseguridad
+* Seguridad de la gestión de datos
+  * Introducción a la ciberseguridad
+  * Administración y autorización en entornos de análisis/computación de datos masivos
+  * Autenticación y Seguridad Perimetral en sistemas de análisis de datos
+  * Protección de datos
+  * Gobierno de los datos y metadatos asociados
+* Trabajo fin de máster
