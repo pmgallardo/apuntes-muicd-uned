@@ -199,7 +199,7 @@ Su utilidad es
 
 #### Ejemplo de cálculo de medidas {.unnumbered .unlisted #ejemplo-de-calculo-de-medidas}
 
-Pongamos que se desarrolla un modelo que evalúa si un reseña es negativa o no. Después de aplicar el modelo sobre un conjunto de datos de prueba etiquetados, se obtienen los siguientes resultados:
+Pongamos que se desarrolla un modelo que evalúa si un reseña es negativa. Después de aplicar el modelo sobre un conjunto de datos de prueba etiquetados, se obtienen los siguientes resultados:
 
 * $tp = 5$
 * $fp = 3$
