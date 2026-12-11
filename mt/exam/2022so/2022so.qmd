@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima: de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2022so-1}
 
 Tema: 2, "Extracción de la información", "Reconocimiento de entidades".
 
@@ -36,7 +36,7 @@ Ventajas y desventajas:
 * **Reglas:** Tienen la ventaja de funcionar muy bien cuando existe un patrón fijo y claro (por ejemplo, códigos de producto o formatos de fechas). Su desventaja es la rigidez y el alto coste humano de prever y codificar manualmente todas las posibles variaciones de una regla.
 * **Aprendizaje Automático:** Su principal ventaja es la capacidad de generalizar y usar el contexto para desambiguar e identificar entidades nuevas que no estaban en los datos originales. La principal desventaja es que requieren un volumen muy grande de datos de entrenamiento anotados manualmente, lo cual es muy costoso de producir.
 
-## 2
+## 2 {#mt-ex-2022so-2}
 
 Tema: 1, "Palabras vacías"
 
@@ -54,7 +54,7 @@ Son palabras sin significado semántico propio que suelen usarse para dar estruc
 Son palabras que aportan el significado semántico real:
 - correr, comida, Pedro, esperado, duende, bonito, condición, condicionado.
 
-## 3
+## 3 {#mt-ex-2022so-3}
 
 Tema: 1, "POS tagging", "Evaluación".
 
@@ -115,7 +115,7 @@ El texto consta de 24 tokens. El sistema ha etiquetado correctamente 16 palabras
 * **Cobertura (Recall):** TP / Gold standard = 3 / 4 = 0.75 (75%)
 * **Medida-F:** 2 * (0.75 * 0.75) / (0.75 + 0.75) = 0.75 (75%)
 
-## 4
+## 4 {#mt-ex-2022so-4}
 
 Tema: 3, "Modelos de representación", "Modelos de representación: vectorial".
 
@@ -131,7 +131,7 @@ Es un método básico de representación textual donde cada documento se vectori
 **Representación de una colección en el modelo del espacio vectorial:**  
 Típicamente, la colección de documentos se representa matemáticamente mediante una matriz término-documento. En esta matriz, cada fila corresponde a un término o rasgo del vocabulario y cada columna a un documento distinto. Las celdas de la matriz contienen el peso del término en el documento, situando a cada documento como un vector (o punto) dentro de un espacio euclídeo multidimensional.
 
-## 5
+## 5 {#mt-ex-2022so-5}
 
 Tema: 4, "Clustering y clasificación", "Conceptos preliminares".
 
@@ -151,7 +151,7 @@ Describa el funcionamiento general, enumerando sus etapas secuenciales, de los m
 **Algoritmo perteneciente a esta familia:**  
 El algoritmo más paradigmático de los modelos de partición iterativa basados en centroides es el **K-means** (K-medias).
 
-## 6
+## 6 {#mt-ex-2022so-6}
 
 Tema: 4, "Clustering y clasificación", "Conceptos preliminares".
 

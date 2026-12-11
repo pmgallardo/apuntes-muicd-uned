@@ -21,7 +21,7 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2022F2.3](../exam/2022f2/2022f2.md#3), [2022SO.1](../exam/2022so/2022so.md#1), [2025F2.3](../exam/2025f2/2025f2.md#3), [2026F2.2](../exam/2026f2/2026f2.md#2)
+[2022F2.3](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-3), [2022SO.1](../exam/2022so/2022so.qmd#mt-ex-2022so-1), [2025F2.3](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-3), [2026F2.2](../exam/2026f2/2026f2.qmd#mt-ex-2026f-2)
 :::
 
 El reconocimiento de nombre de entidades (en inglés, *name entity recognition*, **NER**)
@@ -38,6 +38,8 @@ El reconocimiento de nombre de entidades (en inglés, *name entity recognition*,
 
 ### Expresiones regulares (reconocimiento-de-entidades) {#expresiones-regulares-reconocimiento-de-entidades}
 
+Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.qmd#expresiones-regulares-introduccion-pln) con el mismo nombre. En estos apuntes se tratan en su totalidad en este apartado.
+
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 * [@nlp_tema2_pres]
@@ -45,11 +47,18 @@ El reconocimiento de nombre de entidades (en inglés, *name entity recognition*,
 * [@jurafsky2009speech2]. Tema 2, apartado 2.6 "Regular Expressions" (Regular Expressions).
 :::
 
-Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.qmd##expresiones-regulares-introduccion-pln) con el mismo nombre. En estos apuntes se tratan en su totalidad en este apartado.
+Las **expresiones regulares** (*regular expressions* o *regex*) constituyen un lenguaje formal diseñado para definir y localizar patrones de caracteres dentro de un texto. Resultan un recurso clave en múltiples tareas de PLN —como la limpieza, segmentación o extracción de información— y, por defecto, diferencian entre letras mayúsculas y minúsculas.
+
+<!-- En el tema 1 se menciona solo esto de expresiones regulares:
+
+Lenguaje formal para especificar patrones de texto.
+Herramienta fundamental en muchas tareas de PLN.
+Distinguen mayúsculas y minúsculas
+-->
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
-[2023F2.2](../exam/2023f2/2023f2.md#2), [2023SO.2](../exam/2023so/2023so.md#2), [2024F2.2](../exam/2024f2/2024f2.md#2), [2024SO.2](../exam/2024so/2024so.md#2), [2025SO.3](../exam/2025so/2025so.md#3)
+[2023F2.2](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-2), [2023SO.2](../exam/2023so/2023so.qmd#mt-ex-2023so-2), [2024F2.2](../exam/2024f2/2024f2.qmd#mt-ex-2024f2-2), [2024SO.2](../exam/2024so/2024so.qmd#mt-ex-2023f2-2), [2025SO.3](../exam/2025so/2025so.qmd#mt-ex-2025so-3)
 :::
 
 ### Aprendizaje automático
@@ -91,7 +100,7 @@ Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
-[2026F2.3](../exam/2026f2/2026f2.md#3)
+[2026F2.3](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-3)
 :::
 
 ## Principales técnicas
@@ -100,7 +109,7 @@ Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
-[2026SO.1](../exam/2026so/2026so.md#1)
+[2026SO.1](../exam/2026so/2026so.qmd#mt-ex-2026so-1)
 :::
 
 ### Extracción de relaciones supervisada / Aprendizaje automático supervisado
@@ -130,7 +139,7 @@ Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2023F2.3](../exam/2023f2/2023f2.md#3), [2023SO.1](../exam/2023so/2023so.md#1), [2023SO.3](../exam/2023so/2023so.md#3), [2026F2.1](../exam/2026f2/2026f2.md#1)
+[2023F2.3](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-3), [2023SO.1](../exam/2023so/2023so.qmd#mt-ex-2023so-1), [2023SO.3](../exam/2023so/2023so.qmd#mt-ex-2023so-3), [2026F2.1](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-1)
 :::
 
 #### Extracción de expresiones temporales
@@ -153,7 +162,7 @@ Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.
   * [@jurafsky2009speech2]. Apartado 22.3.2 "Temporal Normalization".
 :::
 
-[2020FR.2](../exam/2020fr/2020fr.md#2), [2024SO.1](../exam/2024so/2024so.md#1)
+[2020FR.2](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-2), [2024SO.1](../exam/2024so/2024so.qmd#mt-ex-2024so-1)
 :::
 
 ### Extracción de sucesos
@@ -170,7 +179,7 @@ Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2023F2.3](../exam/2023f2/2023f2.md#3), [2023SO.3](../exam/2023so/2023so.md#3)
+[2023F2.3](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-3), [2023SO.3](../exam/2023so/2023so.qmd#mt-ex-2023so-3)
 :::
 
 ### Rellenado de plantillas

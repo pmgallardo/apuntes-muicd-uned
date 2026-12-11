@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima: de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2022f2-1}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Desambiguación del sentido de las palabras"
 
@@ -35,7 +35,7 @@ La desambiguación del sentido de las palabras (Word Sense Disambiguation, WSD) 
 *   **Métodos semisupervisados (o mínimamente supervisados):** Utilizan un pequeño conjunto de datos de semillas anotadas para realizar un proceso de *bootstrapping* y descubrir nuevos patrones.
 *   **Métodos no supervisados:** Agrupan ocurrencias de palabras utilizando medidas de similitud de contexto bajo la premisa de que los sentidos similares aparecen en contextos similares, sin depender de corpus anotados.
 
-## 2
+## 2 {#mt-ex-2022f2-2}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Expresiones regulares"; 2, "Reconocimiento de entidades", "Expresiones regulares".
 
@@ -57,7 +57,7 @@ El desglose de los componentes de esta expresión regular es el siguiente:
 *   `-`: Representa el carácter literal de separación.
 *   `(19[0-9]{2}|2[0-9]{3})`: Valida el año (*yyyy*). El primer bloque `19[0-9]{2}` acepta años desde 1900 hasta 1999. El segundo bloque `2[0-9]{3}` acepta años desde 2000 hasta 2999.
 
-## 3
+## 3 {#mt-ex-2022f2-3}
 
 Tema: 2, "Reconocimiento de entidades".
 
@@ -128,7 +128,7 @@ Total de entidades correctas (C) = 1.
 
 Por lo tanto, la precisión es del 25%, la cobertura es del 33.33% y la medida-F es del 28.57%.
 
-## 4
+## 4 {#mt-ex-2022f2-4}
 
 Tema: 3, "Modelos de representación", "Modelos semánticos vectoriales".
 
@@ -144,7 +144,7 @@ Esta matriz se utiliza fundamentalmente en los **Modelos Semánticos Vectoriales
 
 En lugar de utilizar la frecuencia simple, que se ve afectada por palabras comunes y poco informativas (como artículos y preposiciones), la función de pesado que se suele utilizar en estas matrices es **TF-IDF** (Frecuencia del Término x Frecuencia Inversa de Documento) o **PPMI** (Información Mutua Puntual Positiva) para destacar relaciones genuinas entre los términos.
 
-## 5
+## 5 {#mt-ex-2022f2-5}
 
 Tema: 4, "Métodos de clustering: tipos".
 
@@ -164,7 +164,7 @@ El modelo de clustering basado en centroides es un enfoque de aprendizaje no sup
 **Algoritmo representativo:**
 El algoritmo más conocido que pertenece a esta familia es el **K-Means** (o c-means).
 
-## 6
+## 6 {#mt-ex-2022f2-6}
 
 Tema: 5, "Minería de opinión y análisis de sentimientos", "Enfoques".
 

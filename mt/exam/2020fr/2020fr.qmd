@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2020fr-1}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Distancia de edición"
 
@@ -34,7 +34,7 @@ Las operaciones realizadas para transformar la cadena son las siguientes:
 
 Total: 2 operaciones (1 inserción y 1 sustitución).
 
-## 2
+## 2 {#mt-ex-2020fr-2}
 
 Tema: 2, "Extracción de la información", "Normalización temporal"
 
@@ -48,7 +48,7 @@ La normalización temporal es el proceso de hacer corresponder una expresión te
 
 Para representar estos tiempos normalizados, habitualmente se utiliza un atributo `VALUE` basado en la norma estándar ISO 8601.
 
-## 3
+## 3 {#mt-ex-2020fr-3}
 
 Tema: 1, "POS tagging", "Evaluación"
 
@@ -108,7 +108,7 @@ El texto tiene un total de 24 tokens. El sistema ha etiquetado correctamente 22 
 * **Cobertura (Recall):** TP / Gold standard = 1 / 1 = 1.0 (100%)
 * **Medida-F:** 2 * (1.0 * 1.0) / (1.0 + 1.0) = 1.0 (100%)
 
-## 4
+## 4 {#mt-ex-2020fr-4}
 
 Tema: 3, "Modelos de representación", "Modelos semánticos vectoriales"
 
@@ -122,7 +122,7 @@ Una matriz término-contexto (también denominada matriz término-término o pal
 
 Esta estructura se utiliza en el **modelo semántico vectorial** (Vector Semantic Model) para obtener representaciones semánticas de las palabras basadas en la hipótesis distribucional.
 
-## 5
+## 5 {#mt-ex-2020fr-5}
 
 Tema: 4, "Clustering", "Algoritmos no jerárquicos"
 
@@ -141,7 +141,7 @@ Detalle las fases principales que componen el ciclo de funcionamiento de los alg
 **Algoritmo perteneciente a esta familia:**
 Un algoritmo clásico que pertenece a esta familia y que utiliza la identificación de centroides es el algoritmo **K-means** (o k-medias).
 
-## 6
+## 6 {#mt-ex-2020fr-6}
 
 Tema: 4, "Clasificación", "Evaluación"
 

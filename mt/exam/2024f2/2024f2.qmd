@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima: de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2024f2-1}
 
 Tema: 1, "Evaluación de tareas de PLN".
 
@@ -33,7 +33,7 @@ Ejemplos de estas campañas son:
 **Importancia y necesidad:**  
 Son fundamentales para el avance científico y técnico del área porque garantizan una comparación justa y objetiva entre distintos modelos y sistemas. Al utilizar los mismos datos de entrenamiento/prueba y las mismas métricas estandarizadas, permiten validar empíricamente qué algoritmos funcionan mejor, fomentando al mismo tiempo la investigación y la innovación en tareas muy concretas.
 
-## 2
+## 2 {#mt-ex-2024f2-2}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Expresiones regulares"; 2 "Reconocimiento de entidades", "Expresiones regulares".
 
@@ -49,7 +49,7 @@ Una expresión regular que comprueba si una cadena es un código ORCID válido c
 
 *Nota: También se puede expresar utilizando la abreviatura `\d` para los dígitos, resultando en `^0000-000\d-\d{4}-\d{4}$`.*
 
-## 3
+## 3 {#mt-ex-2024f2-3}
 
 Tema: 1, "Análisis de errores" y Tema: 1, "POS tagging", "Evaluación"
 
@@ -104,7 +104,7 @@ Class NP NN
 **Reflexión:**  
 La matriz indica que el modelo funciona de manera excelente para las clases `DT`, `IN`, `JJ`, `NN` y `VBD`, logrando un 100% de aciertos sobre los elementos que realmente pertenecían a esas categorías. Sin embargo, el modelo tiene un fallo sistemático y crítico a la hora de identificar los nombres propios (`NP`). De las 11 veces que aparece un `NP` en la referencia, el modelo solo acierta 3, confundiéndolos masivamente con nombres comunes (`NN`, 6 veces) y en menor medida con adjetivos (`JJ`, 2 veces).
 
-## 4
+## 4 {#mt-ex-2024f2-4}
 
 Tema: 3, "Modelos de representación", "Modelos semánticos vectoriales"
 
@@ -127,7 +127,7 @@ Word2vec genera y aprende un único vector entero por cada palabra concreta. Fas
 c. **Modelo semántico vectorial contextualizado:**  
 Es un tipo de modelo (como ELMo o BERT) que genera una representación vectorial dinámica para cada palabra basándose en el resto de palabras de la oración en la que aparece (el contexto). A diferencia de los modelos independientes (como Word2vec o GloVe) que dan siempre el mismo vector a una palabra, un modelo contextualizado otorgará un vector distinto a la palabra "banco" dependiendo de si la oración habla de sentarse o de transacciones de dinero, solventando el problema de la polisemia.
 
-## 5
+## 5 {#mt-ex-2024f2-5}
 
 Tema: 4, "Clustering", "Tipos"
 
@@ -147,7 +147,7 @@ Describa el funcionamiento secuencial de los métodos de agrupamiento (clusterin
 **Ejemplo de algoritmo:**  
 El algoritmo **K-means** (o k-medias) es el principal representante de los modelos de centroides y sigue exactamente este esquema iterativo.
 
-## 6
+## 6 {#mt-ex-2024f2-6}
 
 Tema: 4, "Clustering y clasificación", "Conceptos preliminares"; 4, "Clasificación".
 

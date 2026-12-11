@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 Colaboradores de apuntes-muicd-uned
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
-# 2026SO
+# 2026SO {#mt-ex-2026so}
 
 Instrucciones del exámen:
 
@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima: de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2026so-1}
 
 Tema: 2, "Extracción de relaciones", "Patrones léxico-sintácticos".
 
@@ -26,7 +26,7 @@ Las ventajas de la construcción manual de patrones léxico-sintácticos para la
 
 Por el contrario, sus desventajas principales son que presentan una baja cobertura (ya que es muy difícil prever e idear exhaustivamente todos los patrones o formulaciones que expresan una relación en el lenguaje natural) y que requieren un altísimo coste y esfuerzo humano para su diseño, mantenimiento y actualización.
 
-## 2
+## 2 {#mt-ex-2026so-2}
 
 Tema: 1, "Medidas"; 1, "POS tagging", "Evaluación".  
 
@@ -84,7 +84,7 @@ El texto consta de 16 tokens en total. El modelo ha etiquetado correctamente 13 
 *   **Cobertura (Recall):** TP / Gold standard = 2 / 3 = 0.6667 (66,67%)
 *   **Medida-F:** 2 * (0.6667 * 0.6667) / (0.6667 + 0.6667) = 0.6667 (66,67%)
 
-## 3
+## 3 {#mt-ex-2026so-3}
 
 Tema: 1, "Introducción al procesamiento del lenguaje natural", "Distancia de edición".
 
@@ -114,7 +114,7 @@ El alineamiento y las operaciones realizadas paso a paso son las siguientes:
 
 Total: 3 borrados y 1 inserción = 4 operaciones.
 
-## 4
+## 4 {#mt-ex-2026so-4}
 
 Tema: 3, "Funciones de pesado", "Ejemplos de funciones globales".
 
@@ -167,7 +167,7 @@ El peso TF-IDF se calcula multiplicando la Frecuencia del Término (TF) por la F
 *   IDF = ln(5 / 4) = ln(1.25) ≈ 0.223.
 *   TF-IDF = 2 * ln(1.25) = **0.446**
 
-## 5
+## 5 {#mt-ex-2026so-5}
 
 Tema: 1, "Análisis de errores". 4, "Clasificación", "Evaluación". 
 
@@ -186,7 +186,7 @@ En un problema binario, muestra los **Verdaderos Positivos (TP)**, **Verdaderos 
 **Cálculo de la exactitud (Accuracy):**
 La exactitud se calcula sumando todos los aciertos del modelo (los valores de la diagonal principal, es decir, TP + TN) y dividiendo ese resultado entre el número total de elementos evaluados en toda la matriz (TP + TN + FP + FN).
 
-## 6
+## 6 {#mt-ex-2026so-6}
 
 Tema: 4, "Clustering y clasificación", "Conceptos preliminares".
 

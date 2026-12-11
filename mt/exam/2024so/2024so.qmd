@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima: de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2024so-1}
 
 Tema: 2, "Extracción de la información", "Normalización temporal"
 
@@ -24,7 +24,7 @@ Tema: 2, "Extracción de la información", "Normalización temporal"
 
 El proceso de normalización temporal consiste en hacer corresponder una expresión temporal detectada en un texto con un punto específico del tiempo (como días del calendario y/u horas del día) o con una duración concreta. Dado que en los textos las expresiones temporales suelen ser relativas (ej. "el fin de semana pasado", "hace dos días"), este proceso se basa en anclar temporalmente la expresión utilizando una fecha de referencia (normalmente la fecha de creación del documento) y codificando el resultado en un formato estándar, como el atributo `VALUE` de la norma ISO 8601.
 
-## 2
+## 2 {#mt-ex-2024so-2}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Expresiones regulares"; 2, "Extracción de la información", "Expresiones regulares"
 
@@ -48,7 +48,7 @@ Desglose de la expresión:
 * `[0-9]{4}`: Valida el bloque NNCC (dos dígitos NN y los dos primeros de las Cs).
 * Los dos últimos bloques `[0-9]{4}\s[0-9]{4}` validan los 8 dígitos restantes del número de cuenta (Cs), separados por un espacio.
 
-## 3
+## 3 {#mt-ex-2024so-3}
 
 Tema: 1, "Desambiguación del sentido de las palabras", "WSD: algoritmo de Lesk"
 
@@ -81,7 +81,7 @@ El algoritmo de Lesk desambigua el sentido de una palabra contabilizando las coi
 **Sentido seleccionado y justificación:**  
 El algoritmo selecciona el **Sentido 1**. Lo elige porque es el único cuya definición comparte vocabulario con el contexto de la oración original, obteniendo la mayor puntuación de superposición gracias a la palabra "tree".
 
-## 4
+## 4 {#mt-ex-2024so-4}
 
 Tema: 3, "Modelos de representación"
 
@@ -104,7 +104,7 @@ Corresponden al modelo de representación de **Modelo de Lenguaje Estadístico (
 c. **Modelo semántico vectorial contextualizado:**  
 Es un tipo de modelo profundo (como BERT o ELMo) que genera representaciones vectoriales para las palabras que no son estáticas, sino que varían dinámicamente basándose en el resto de las palabras de la oración donde aparecen. De esta forma, capturan el significado real según el contexto y resuelven el problema de la polisemia (otorgando distintos vectores a una misma palabra si se usa con diferentes significados).
 
-## 5
+## 5 {#mt-ex-2024so-5}
 
 Tema: 4, "Métodos de clustering", "Tipos"
 
@@ -125,7 +125,7 @@ b. **Esquema general de algoritmos jerárquicos aglomerativos:**
 2. Encontrar el par de clústeres más similares, unirlos en un solo clúster y actualizar la matriz de distancias para reflejar esta nueva unión.
 3. Si solo queda un único clúster que contiene a todos los objetos, el algoritmo se detiene. En caso contrario, se vuelve al paso 2.
 
-## 6
+## 6 {#mt-ex-2024so-6}
 
 Tema: 4, "Clustering y clasificación", "Conceptos preliminares".
 

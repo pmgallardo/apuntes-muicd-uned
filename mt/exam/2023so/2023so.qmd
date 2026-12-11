@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima: de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2023so-1}
 
 Tema: 2, "Extracción de la información", "Expresiones temporales"
 
@@ -37,7 +37,7 @@ Para la detección automática de estas expresiones mediante aprendizaje automá
 * **Etiquetas de chunk:** Las etiquetas sintácticas de la frase nominal, verbal, etc., a la que pertenece el token.
 * **Disparadores léxicos (Triggers):** Indicador booleano que señala si la palabra se encuentra en una lista predefinida de palabras que suelen disparar referencias temporales (ej. nombres de meses, días, adjetivos como "recent", adverbios como "hourly").
 
-## 2
+## 2 {#mt-ex-2023so-2}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Expresiones regulares"; 2, "Reconocimiento de entidades", "Expresiones regulares"
 
@@ -57,7 +57,7 @@ Desglose de la expresión:
 *   `|`: Operador OR, que permite que la cadena coincida con el patrón del NIF o con el del NIE.
 *   `[XY]-[0-9]{4,9}-[a-zA-Z]`: Define la regla para el NIE. Empieza por una letra X o Y, seguida de un guion, entre 4 y 9 dígitos, un guion y una letra.
 
-## 3
+## 3 {#mt-ex-2023so-3}
 
 Tema: 2, "Extracción de la información", 2, "Expresiones temporales"; 2, "Extracción de sucesos".
 
@@ -73,7 +73,7 @@ A continuación se marcan los sucesos (EVENT) y las expresiones temporales (TIME
 
 > The British and Irish governments, which [EVENT cosponsor] the multi-party talks that are supposed to [EVENT conclude] by [TIMEX3 May], [EVENT invited] Sinn Fein to [EVENT rejoin] [TIMEX3 two weeks ago]. But Sinn Fein leader Gerry Adams [EVENT kept] his party out [EVENT pending] [EVENT meetings] with British Prime Minister Tony Blair [TIMEX3 10 days ago] and President Clinton [TIMEX3 last week].
 
-## 4
+## 4 {#mt-ex-2023so-4}
 
 Tema: 3, "Representación de documentos", "Modelos de representación"; 3, "Representación de documentos", "Funciones de pesado"
 
@@ -122,7 +122,7 @@ mono, zoo, tiró, cáscara, cacahuete, sierra, totalmente, nevada, traje, queda,
 * **Polisemia e incapacidad de distinguir contextos:** La palabra "mono" aparece en el Doc1 (animal) y en el Doc3 (adjetivo para "bonito"). Asimismo, "sierra" figura en el Doc2 (montaña) y el Doc4 (herramienta de corte). Al usar una bolsa de palabras, el modelo no comprende el sentido ni el orden, asumiendo que Doc1-Doc3 y Doc2-Doc4 son semánticamente parecidos porque comparten esas palabras, lo cual es un falso positivo generado por la polisemia.
 * **Limitación de la función TF:** Ponderar únicamente por frecuencia local (TF) en lugar de una función global (como TF-IDF) otorga el mismo peso a todas las palabras del documento sin castigar aquellos términos que pudieran aparecer transversalmente sin aportar demasiada información.
 
-## 5
+## 5 {#mt-ex-2023so-5}
 
 Tema: 2, "Extracción de relaciones con supervisión distante"; 4, "Clustering y clasificación", "Clasificación" 
 
@@ -136,7 +136,7 @@ En el contexto de la clasificación automática, la supervisión distante (dista
 
 Consiste en utilizar una base de conocimiento o reglas heurísticas externas para alinear y etiquetar automáticamente un conjunto masivo de documentos que originalmente no estaban etiquetados. Por ejemplo, al extraer relaciones, se utiliza una base de datos con relaciones conocidas y se asume que cualquier oración del texto que contenga las dos entidades expresa dicha relación. Aunque esto introduce cierto ruido o errores (falsos positivos) en las etiquetas, permite generar vectores de características a partir de un volumen inmenso de observaciones. Con este gran conjunto de entrenamiento autogenerado, se entrena posteriormente un algoritmo de clasificación convencional que aprenderá los patrones para predecir las clases o extraer relaciones en nuevos textos.
 
-## 6
+## 6 {#mt-ex-2023so-6}
 
 Tema: 4, "Clustering", "Evaluación"
 

@@ -12,7 +12,7 @@ Instrucciones del exámen:
 - Puntuación máxima: de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2023f2-1}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Normalización de textos"
 
@@ -34,7 +34,7 @@ Ejemplos de normalización:
 *   Corregir erratas de escritura.
 *   Eliminar acentos, quitar espacios repetidos o reducir todas las palabras a letras minúsculas.
 
-## 2
+## 2 {#mt-ex-2023f2-2}
 
 Tema: 1, "Introducción al procesamiento del Lenguaje Natural", "Expresiones regulares"; 2, "Reconocimiento de entidades", "Expresiones regulares"
 
@@ -50,7 +50,7 @@ Una expresión regular que permite validar los dos formatos de matrícula descri
 
 *(Nota: Se pueden utilizar mayúsculas explícitas `[A-Z]` si se asume que las matrículas no contienen minúsculas: `^([0-9]{4}[A-Z]{3}|[A-Z]{2}[0-9]{4}[A-Z]{2})$`)*.
 
-## 3
+## 3 {#mt-ex-2023f2-3}
 
 Tema: 2, "Extracción de la información", "Expresiones temporales" y "Extracción de sucesos".
 
@@ -66,7 +66,7 @@ A continuación se marcan los sucesos (EVENT) y expresiones temporales (TIMEX3) 
 
 > [EVENT Tired] of being [EVENT sidelined], Hungarian astronaut Bertalan Farkas is [EVENT leaving] for the United States to [EVENT start] a new career, he [EVENT said] [TIMEX3 Saturday]. Farkas, an air force captain, was [EVENT sent] into space on board the Soyuz 36 on [TIMEX3 May 26, 1980]. He [EVENT spent] [TIMEX3 six days] aboard the Salyut 6 spacecraft with three Soviet astronauts, Valery Kubasov, Leonid Popov and Valery Riumin.
 
-## 4
+## 4 {#mt-ex-2023f2-4}
 
 Tema: 3, "Modelos de representación", "Modelos de representación: probabilística"
 
@@ -80,7 +80,7 @@ En el modelo de representación probabilístico de temas (Probabilistic Topic Mo
 
 Los métodos de modelización más conocidos que pertenecen a esta categoría son la Asignación Latente de Dirichlet (Latent Dirichlet Allocation, LDA) y la Indexación Semántica Latente Probabilística (PLSI).
 
-## 5
+## 5 {#mt-ex-2023f2-5}
 
 Tema: 4, "Clustering", "Algoritmos jerárquicos. Divisivos"
 
@@ -99,7 +99,7 @@ A diferencia de los enfoques aglomerativos, los algoritmos divisivos disponen de
 **Desventajas:** 
 Conceptualmente son más complejos, ya que precisan de un segundo algoritmo de agrupación interno para decidir y llevar a cabo las divisiones en cada paso. Además, los árboles estrictamente binarios que suelen generar pueden no ser siempre la estructura adecuada para los datos reales.
 
-## 6
+## 6 {#mt-ex-2023f2-6}
 
 Tema: 5, "Análisis de tendencias", "Técnicas"
 

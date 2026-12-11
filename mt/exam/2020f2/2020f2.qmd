@@ -9,10 +9,10 @@ SPDX-License-Identifier: CC-BY-4.0
 Instrucciones del exámen:
 
 - Puntuación máxima de cada pregunta en el exámen: 1,66 puntos
-- Puntuación máxima: de cada pregunta en la asignatura: 1 punto
+- Puntuación máxima de cada pregunta en la asignatura: 1 punto
 - Material permitido: calculadora
 
-## 1
+## 1 {#mt-ex-2020f2-1}
 
 Tema: 1, "Distancia de edición".
 
@@ -38,7 +38,7 @@ El alineamiento y las operaciones realizadas para transformar una cadena en otra
 
 Total: 4 operaciones de sustitución.
 
-## 2
+## 2 {#mt-ex-2020f2-2}
 
 Tema: 1, "Evaluación de tareas de PLN", "Medidas"
 
@@ -57,7 +57,7 @@ Estas medidas se utilizan para la evaluación de tareas de Procesamiento del Len
 
 **Cometido del parámetro $\beta$:** Este parámetro permite dar más importancia a la precisión o a la cobertura en el cálculo final, dependiendo de los requerimientos específicos de la tarea que se esté evaluando
 
-## 3
+## 3 {#mt-ex-2020f2-3}
 
 Tema: 1, "Evaluación de tareas de PLN"
 
@@ -75,7 +75,7 @@ Tres ejemplos de corpus lingüísticos con anotaciones son:
 
 *(Alternativas válidas incluyen el corpus Bioscope, anotado con negación y especulación, o el corpus DDI, anotado con sustancias farmacológicas e interacciones entre medicamentos).*
 
-## 4
+## 4 {#mt-ex-2020f2-4}
 
 Tema: 3, "Modelos de representación"
 
@@ -91,7 +91,7 @@ Es uno de los métodos más básicos para representar un documento en el que se 
 **Representación de una colección en el modelo del espacio vectorial:**
 Una colección de documentos se suele representar mediante una matriz término-documento. En esta matriz, cada fila representa una palabra concreta dentro del vocabulario de la colección y cada columna representa un documento de la colección. El valor de cada celda indica la relevancia o peso de esa palabra en ese documento específico (por ejemplo, usando la frecuencia de aparición).
 
-## 5
+## 5 {#mt-ex-2020f2-5}
 
 Tema: 4, "Clustering"
 
@@ -109,7 +109,7 @@ Describa el procedimiento básico, paso a paso, que siguen los algoritmos de agr
 **Información sobre la distribución global:**
 Los algoritmos jerárquicos **divisivos** son los que disponen de la información completa sobre la distribución global de la colección cuando se toman las decisiones de partición de alto nivel. Por el contrario, los aglomerativos toman decisiones basadas únicamente en patrones locales iniciales.
 
-## 6
+## 6 {#mt-ex-2020f2-6}
 
 Tema: 4, "Clasificación", "Tipos"
 
