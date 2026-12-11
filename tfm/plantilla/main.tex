@@ -1,0 +1,174 @@
+%\documentclass{article}
+%\usepackage{graphicx} % Required for inserting images
+
+% -- PARTE NO VISIBLE DEL DOCUMENTO --
+
+\documentclass[12pt,a4paper]{book}
+
+% --- SILENCIAR ALERTAS (PG) ---
+% Evita la alerta "Package tracklang Warning: No `datatool' support for dialect `spanish' on input line 9924."
+\usepackage[toc,nonumberlist,nolangwarn]{glossaries}
+
+% --- CODIFICACIÓN E IDIOMA (adaptado de MUICD) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{csquotes}
+
+% --- MÁRGENES Y ESPACIADO (adaptado de MUICD) ---
+\usepackage[left=2.5cm,right=2cm,top=2cm,bottom=1.7cm,includefoot,includehead,headheight=16pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.2} % Interlineado limpio sin afectar tablas ni notas al pie
+
+% --- MATEMÁTICAS, TABLAS Y GRÁFICOS (adaptado de MUICD) ---
+\usepackage{amsmath,amssymb,amsfonts,stackrel}
+\usepackage[mathscr]{euscript}
+\usepackage{graphicx,xcolor}
+\usepackage{tabularx,multirow,rotating,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+
+% --- NOTACIÓN DE NÚMEROS (PG) ---
+% Notación de números de acuerdo a ISO/IEC 80000-1:2009 y RAE OLE 2010
+\usepackage{siunitx}
+\sisetup{
+  output-decimal-marker = {.}, % Punto como separador decimal
+  group-separator = {\,},      % Espacio fino estricto para millares (Norma ISO)
+  group-minimum-digits = 5,    % Aplica el espacio como separador a partir de 5 dígitos (ej. 10 000)
+  digit-group-size = 3         % Explicita que se debe agrupar de 3 en 3 (valor predeterminado)
+}
+
+% --- ESTILO (EXPANDIDO DE MUICD) ---
+\definecolor{UNED}{RGB}{0, 83, 62}
+\definecolor{UNED_black}{RGB}{0, 0, 0}
+\definecolor{UNED_medium}{RGB}{66, 117, 98}
+\definecolor{UNED_light}{RGB}{134, 166, 153}
+\definecolor{UNED_white}{RGB}{205, 218, 213}
+\definecolor{Apple}{RGB}{116, 159, 76}
+\definecolor{Apple_medium}{RGB}{138, 172, 93}
+\definecolor{Apple_light}{RGB}{162, 188, 126}
+\definecolor{Apple_white}{RGB}{205, 219, 184}
+\definecolor{Blue}{RGB}{92, 110, 177}
+\definecolor{Blue_medium}{RGB}{118, 131, 189}
+\definecolor{Blue_light}{RGB}{146, 154, 203}
+\definecolor{Blue_white}{RGB}{212, 214, 235}
+\definecolor{Tangerine}{RGB}{215, 111, 71}
+\definecolor{Tangerine_medium}{RGB}{221, 137, 100}
+\definecolor{Tangerine_light}{RGB}{228, 164, 130}
+\definecolor{Tangerine_white}{RGB}{240, 207, 185}
+\definecolor{Strawberry}{RGB}{218, 82, 104}
+\definecolor{Strawberry_medium}{RGB}{200, 115, 132}
+\definecolor{Strawberry_light}{RGB}{218, 166, 177}
+\definecolor{Strawberry_white}{RGB}{239, 219, 223}
+\definecolor{Raspberry}{RGB}{144, 33, 74}
+\definecolor{Raspberry_medium}{RGB}{142, 77, 96}
+\definecolor{Raspberry_light}{RGB}{175, 132, 139}
+\definecolor{Raspberry_white}{RGB}{218, 199, 199}
+
+% --- CÓDIGO (adaptado de MUICD) ---
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Código}
+\lstdefinestyle{estiloMUICD}{
+    backgroundcolor=\color{black!5!white},
+    commentstyle=\color{green!60!black},
+    keywordstyle=\color{blue},
+    numberstyle=\footnotesize,
+    stringstyle=\color{black!40!white}\ttfamily,
+    basicstyle=\small\ttfamily,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    % Soporte para tildes y eñes en comentarios de código:
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\lstset{style=estiloMUICD}
+
+% --- ENCABEZADOS (adaptado de MUICD) ---
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO,RE]{\leftmark}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+% --- BIBLIOGRAFÍA (adaptado de MUICD) --- 
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\addbibresource{bibliografia.bib}
+
+% --- HIPERVÍNCULOS (adaptado de MUICD) ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=Blue,
+    citecolor=Blue,
+    urlcolor=Blue
+}
+
+% --- GLOSARIO (adaptado de MUICD) ---
+\usepackage[toc,nonumberlist]{glossaries}
+\input{otros/glosario}
+
+% -- PARTE VISIBLE DEL DOCUMENTO --
+
+%\title{TFM Ortografía}
+%\author{Pablo Gallardo}
+%\date{December 2026}
+
+\begin{document}
+
+% --- PORTADA (adaptado de MUICD) ---
+
+\frontmatter
+\pagestyle{empty}
+\include{otros/portada}
+\cleardoublepage{}
+
+% --- AGRADECIMIENTOS (adaptado de MUICD) ---
+\include{otros/agradecimientos}
+\cleardoublepage
+
+% --- RESUMEN (adaptado de MUICD) ---
+\include{otros/resumen}
+\cleardoublepage{}
+
+% --- ABSTRACT (adaptado de MUICD) ---
+\include{otros/abstract}
+\cleardoublepage{}
+
+% --- GLOSARIO (adaptado de MUICD) ---
+\printglossary
+
+% --- ÍNDICES (adaptado de MUICD) ---
+\tableofcontents
+\listoffigures
+\renewcommand{\listtablename}{Índice de tablas}
+\listoftables
+
+% --- CUERPO DEL DOCUMENTO (adaptado de MUICD) ---
+\mainmatter
+\pagestyle{fancy}
+
+\include{capitulos/01_introduccion}
+\include{capitulos/02_estado_del_arte}
+\include{capitulos/03_materiales_y_metodos}
+\include{capitulos/04_resultados}
+\include{capitulos/05_conclusiones}
+
+% --- BIBLIOGRAFÍA (adaptado de MUICD) ---
+\printbibliography[heading=bibintoc, title={Bibliografía y referencias}]
+\glsaddall
+
+% --- APÉNDICES (adaptado de MUICD) ---
+%\appendix
+%\include{apendice_ejemplo}
+
+\end{document}

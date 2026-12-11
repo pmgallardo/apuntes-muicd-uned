@@ -58,7 +58,7 @@ Finalmente, se debe escribir a la coordinación del máster adjuntando el formul
 
 La documentación se realiza habitualmente en español, aunque algunos alumnos la preparan en inglés.
 
-Entre los recursos de la asignatura, en la pestaña "Presentación", se encuentra la plantilla de documento de LaTeX que debe usarse para realizar la documentación.
+Entre los recursos de la asignatura, en la pestaña "Presentación", se encuentra la plantilla de documento de LaTeX que debe usarse para realizar la documentación. En este repositorio se incluye una versión revisada de esa plantilla, eliminando inconsistencias y redundancias en el código.
 
 La extensión de la documentación debe ser entre 60 y 100 páginas, tal y como se especifica en el apartado "Estructura y extensión del documento" de [Orientaciones TFM ICD](https://agora.uned.es/pluginfile.php/2645770/mod_label/intro/Orientaciones_TFM_ICD.pdf?time=1762860545990).
 
