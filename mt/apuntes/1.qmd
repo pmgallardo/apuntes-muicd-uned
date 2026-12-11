@@ -36,40 +36,114 @@ Existen diversas tareas o **áreas asociadas a la minería de textos**:
 
 La tarea de **extracción de la información** supone extraer información extructurada a partir de textos. Incluye las subtareas de [reconocimiento de nombre de entidades](2.qmd#reconocimiento-de-entidades), la extracción de terminología y de relaciones. El [tema 2](2.qmd) está dedicado a esta tarea.
 
-La **recuperación de la información** (*information retrieval*)...
+La **recuperación de la información** (*information retrieval*) consiste en identificar documentos relevantes, localizar información concreta dentro de ellos o consultar metadatos que los describan, tanto en bases de datos aisladas como en entornos conectados en red y con hipertexto (como la World Wide Web).
 
-La **categorización de documentos**...
+La **categorización de documentos** consiste en asignar a cada documento una o más categorías en función de su contenido, partiendo de un conjunto de clases definidas previamente. Se basa en técnicas de aprendizaje supervisado. Se estudia en el tema 4, en el apartado "[Categorización](4.qmd#clasificacion)".
 
-El **agrupamiento de documentos** (*document clustering*)...
+El **agrupamiento de documentos** (*document clustering*) realiza colecciones de documentos en grupos según su similitud, sin conocer de antemano la naturaleza de dichos grupos ni, en algunos casos, cuántos hay. Se basa en técnicas de aprendizaje no supervisado. Se estudia en el tema 4, en el apartado "[Clustering](4.qmd#clustering)".
 
-## Procesamiento del lenguaje natural
+La minería de textos se apoya en el [proceso de lenguaje natural](#procesamiento-del-lenguaje-natural) y el aprendizaje automático.
 
-El **procesamiento de lenguaje natural** (**PLN**) es la disciplina de la inteligencia artificial que se encarga de que las máquinas entiendan, interpreten y generen el lenguaje humano
+La minería de textos trabaja sobre grandes conjuntos de datos escritos en lenguaje natural sin una estructura fija previa, organizando habitualmente esos contenidos en documentos que se reúnen en [colecciones o corpus](#corpus).
+
+## Procesamiento del lenguaje natural {#procesamiento-del-lenguaje-natural}
+
+El **procesamiento de lenguaje natural** (**PLN**) es la disciplina de la inteligencia artificial que se encarga de que las máquinas entiendan, interpreten y generen el lenguaje humano.
+
+El PLN cuenta con un amplio abanico de usos prácticos y se emplea de forma habitual para extraer conocimiento a gran escala a partir de volúmenes masivos de texto. Entre sus aplicaciones destacan tareas como contrastar hipótesis a partir de historiales o informes médicos, generar resúmenes automáticos o construir sistemas conversacionales.
+
+### Dificultades del PLN {.unnumbered .unlisted}
+
+El PLN resulta difícil de procesar por tres razones principales:
+
+1. Ambigüedad en disintos niveles lingüísticos
+2. Necesidad de conocimiento del mundo
+3. Factores pragmáticos y discursivos que condicionan el sentido
+
+#### Ambigüedad en disintos niveles lingüísticos {.unnumbered .unlisted}
+
+Las lenguas naturales presentan una elevada ambigüedad que puede darse en múltiples planos (léxico, sintáctico, semántico o discursivo):
+
+* *Léxica*: una palabra admite más de un significado según el contexto. Por ejemplo, en «Dejó la vela junto a la puerta» no queda claro si se refiere a un cirio de cera o a la lona de un barco.
+* *Sintáctica*: una misma secuencia admite distintas estructuras gramaticales. Por ejemplo, en «El agente fotografió al sospechoso con un dron» puede interpretarse que el agente utilizó un dron para hacer la foto o que el sospechoso llevaba un dron consigo.
+* *Semántica*: la interpretación lógica global sigue siendo ambigua, incluso conociendo el significado de cada palabra y la estructura gramatical. Por ejemplo, en «Todos los estudiantes resolvieron un problema» no se especifica si resolvieron un único problema entre todos o si cada estudiante resolvió uno distinto.
+* *Discursivo*: se produce al interpretar relaciones entre distintas partes del discurso, como la resolución de pronombres o el vínculo entre oraciones. Por ejemplo, en «Clara llamó a Sofía cuando llegó a la estación. Estaba agotada» el contexto no aclara quién había llegado ni quién estaba agotada.
+
+#### Necesidad de conocimiento del mundo {.unnumbered .unlisted}
+
+Comprender un enunciado suele requerir información extralingüística y experiencia previa sobre cómo funciona la realidad.
+
+Por ejemplo, si alguien comenta que estuvo cosiendo una vela toda la tarde, el conocimiento del mundo permite descartar otras acepciones y asumir que se trata de una lona de un barco.
+
+#### Factores pragmáticos y discursivos que condicionan el sentido {.unnumbered .unlisted}
+
+Para interpretar correctamente lo que comunica un texto, un sistema debe atender a matices que modifican o conectan la información:
+
+* *Negación*: en la extracción de información, determinar si un hecho, atributo, concepto o relación se afirma o se niega 
+* *Especulación*: analizar si el enunciado expresa probabilidad o posibilidad (por ejemplo, mediante verbos como «poder») en lugar de un hecho constatado.
+* *Correferencia*: vincular distintas expresiones lingüísticas que apuntan a la misma entidad dentro del discurso. Por ejemplo, se debe relacionar «la autora» con «ella» en «La autora presentó su nueva novela en la feria, pero ella prefirió no firmar ejemplares hoy».
 
 ## Evaluación de tareas de PLN
 
-En este apartado se introducen los conceptos de corpus y campaña de evaluación.
+Un **modelo de PLN** o **sistema de PLN** es una representación computacional o algorítmica entrenada o configurada para resolver una tarea concreta sobre el lenguaje, como etiquetar categorías gramaticales, detectar entidades o clasificar textos. Puede estar basada en reglas, estadística o aprendizaje automático.
 
-### Corpus {.unnumbered .unlisted}
+Medir el rendimiento de estos modelos y sistemas es imprescindible para que el área progrese y para saber qué enfoques funcionan mejor en la práctica.
 
-Una **colección** o **corpus** es un conjunto de documentos o textos en formato electrónico.
+Las **condiciones básicas** para que las **comparaciones entre propuestas** sean válidas y equitativas son:
 
-La existencia de corpus comunes permite comparar la eficacia de modelos y sistemas.
+* **Mismos datos:** evaluar los sistemas sobre colecciones compartidas o [corpus](#corpus) comunes.
+* **Mismas métricas:** emplear idénticos criterios, fórmulas de evaluación y [medidas](#medidas).
+
+Una forma habitual de contrastar distintas propuestas en condiciones homogéneas consiste en recurrir a las [campañas de evaluación](#campana-de-evaluacion), término introducido más adelante.
+
+### Corpus {.unnumbered .unlisted #corpus}
+
+Un **corpus** o **colección de documentos** es un conjunto estructurado de textos almacenados en formato digital que actúa como base empírica para el estudio y procesamiento del lenguaje. Puede contener anotaciones y metadatos. Al reunir muestras extensas y reales del idioma, ofrece una valiosa fuente de datos estadísticos sobre la aparición de las palabras, sus vínculos y las construcciones en las que participan.
+
+Las **funciones esenciales** que cumplen los corpus en el desarrollo de aplicaciones de PLN son:
+
+1. **Entrenamiento:** permiten que los algoritmos de aprendizaje automático supervisado ajusten sus parámetros a partir de una partición reservada para esta fase.
+2. **Evaluación:** sirven como banco de pruebas objetivo para comprobar el rendimiento de un sistema.
+3. **Comparación:** proporcionan un terreno común desde el que contrastar enfoques o técnicas alternativas en igualdad de condiciones.
+
+#### Aplicaciones de los corpus  {.unnumbered .unlisted #aplicaciones-de-los-corpus}
+
+Aplicaciones de los corpus en PLN:
+
+* Etiquetado automático de categorías gramaticales.
+* Resolución de ambigüedades sintácticas.
+* Inducción o extracción de gramáticas.
+* Traducción automática.
+* Reconocimiento de entidades (como organizaciones, ubicaciones geográficas o fechas).
+* Detección de relaciones entre elementos del texto.
+
+#### Tipos de corpus {.unnumbered .unlisted #tipos-de-corpus}
+
+Los corpus suelen clasificarse según dos criterios principales: el grado de información lingüística que incorporan y el número de idiomas que abarcan.
+
+* Según su **nivel de anotación**
+  * **Sin anotar:** recogen únicamente texto en bruto, sin marcas lingüísticas añadidas.
+  * **Anotados:** integran etiquetas con distintos niveles de análisis lingüístico. Cuando se utilizan como referencia fiable para evaluar modelos, se denominan ***gold standard***[cite: 15].
+* Según las **lenguas incluidas**
+  * **Monolingües:** reúnen documentos redactados en un único idioma.
+  * **Multilingües:** abarcan textos en varias lenguas, habitualmente con criterios de anotación equivalentes entre ellas. Pueden organizarse de dos formas:
+    * **Corpus paralelos:** contienen exactamente los mismos documentos traducidos a distintos idiomas.
+    * **Corpus comparables:** no son traducciones directas entre sí, sino conjuntos equilibrados en volumen, temática y tipo de texto en diferentes lenguas.
 
 #### Ejemplos de corpus {.unnumbered .unlisted}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2020F2.3](../exam/2020f2/2020f2.md#3)
+[2020F2.3](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-3)
 :::
 
 Ejemplos de corpus:
 
 - Corpus de Brown
-- Corpus de Susanne
+- [Corpus SUSANNE](#corpus-susanne)
 - Corpus ADE
-- Corpus Bioscope.
+- Corpus BioScope
 - Corpus DDI
 - Corpus Europarl
 - Corpus DIANN
@@ -88,7 +162,7 @@ La web de la [biblioteca NLTK](#ntlk) incluye un [listado de corpus](http://www.
   * [Listado de corpus de NLTK](http://www.nltk.org/nltk_data/).
 :::
 
-Está compuesto más de 1.000.000 de palabras por ficheros de 15 temáticas.
+El **corpus de Brown** compuesto más de 1.000.000 de palabras por ficheros de 15 temáticas.
 
 Emplea 87 etiquetas de palabras distintas, de las que las primeras son:
 
@@ -103,36 +177,147 @@ Extracto de texto de ejemplo:
 The/at Mayor/nn-tl spoke/vbd yesterday/nr at/in the/at United/vbn-tl Irish/jj-tl Counties/nns-tl Feis/np-tl on/in the/at Hunter/np-tl College/nn-tl Campus/nn-tl in/in the/at Bronx/np ./.
 ```
 
-[Descarga de fichero de corpus](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip)
+[Descarga del fichero de corpus Brown de NLTK](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip)
 
-##### Corpus de Susanne {.unnumbered .unlisted #corpus-de-susanne}
+##### Corpus SUSANNE {.unnumbered .unlisted #corpus-susanne}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema1_pres]. Apartado "Evaluación de tareas de PLN", ejemplo de corpus "Susanne".
+* Complementario
+  * [Recursos de la web personal de Geoffrey Sampson](https://www.grsampson.net/RSue.html)
+:::
+
+El **corpus SUSANNE** es una colección textual anotada que reúne alrededor de 130.000 palabras extraídas de una selección de 64 documentos pertenecientes al [corpus de Brown](#corpus-de-brown). Sus textos incorporan tanto etiquetado morfosintáctico (categorías léxicas) como información de estructura sintáctica.
+
+En cuanto a su organización interna, el corpus registra cada unidad léxica del texto en una línea independiente compuesta por seis campos de información:
+
+1. **Referencia:** localiza el elemento indicando el archivo de origen, el número de línea y su posición exacta dentro de ella.
+2. **Estado:** señala si la unidad corresponde a una abreviatura o a un símbolo especial.
+3. **Categoría gramatical:** etiqueta la clase léxica o función morfosintáctica asignada.
+4. **Palabra:** recoge la forma textual tal como aparece en el documento original.
+5. **Lema:** especifica la forma canónica o de diccionario asociada a dicha palabra.
+6. **Análisis sintáctico:** representa mediante corchetes y etiquetas la estructura de constituyentes a la que pertenece el término.
+
+Extracto de ejemplo:
+
+```text
+Ref. - est.	cat.	palabra	lema	análisis
+N05:0010.03	-	PPHS1f	She	she	[O[S[Nas:s.Nas:s]
+N05:0010.06	-	VBDZ	was	be	[Vsu.
+N05:0010.09	-	VVGv	carrying	carry	.Vsu]
+N05:0010.12	-	AT1	a	a	[Ns:o.
+N05:0010.15	-	NN1c	quirt	quirt	.Ns:o]
+```
+
+[Descarga de corpus de Susanne en web personal de Geoffrey Sampson](http://www.grsampson.net/Resources.html)
 
 ##### Corpus ADE {.unnumbered .unlisted #corpus-ade}
 
-##### Corpus Bioscope {.unnumbered .unlisted #corpus-bioscope}
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema1_pres]. Apartado "Evaluación de tareas de PLN", ejemplo de corpus "ADE".
+* Complementario
+  * [@gurulingappa2012development]
+  * [@huynh2016adverse]
+:::
+
+El **corpus ADE** (*Adverse Drug Effects*) [@gurulingappa2012development] recoge relaciones entre medicamentos y reacciones adversas extraídas de informes clínicos [@gurulingappa2012development].
+
+El repositorio público [Adverse Drug Reaction](https://github.com/trunghlt/AdverseDrugReaction) [@huynh2016adverse] emplea este corpus y facilita el acceso a su segunda versión (`ADE-Corpus-V2`).
+
+##### Corpus BioScope {.unnumbered .unlisted #corpus-bioscope}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema1_pres]. Apartado "Evaluación de tareas de PLN", ejemplo de corpus "BioScope".
+* Complementario
+  * [@vincze2008bioscope]
+:::
+
+El **corpus BioScope** [@herrero2013ddi] es un recurso de literatura biomédica etiquetado para señalar marcas de negación e incertidumbre (especulación), junto con el alcance de cada una dentro del texto.
+
+Está disponible para descarga en:
+
+[Web de presentación de BioScope](https://rgai.inf.u-szeged.hu/node/105)
 
 ##### Corpus DDI {.unnumbered .unlisted #corpus-ddi}
 
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema1_pres]. Apartado "Evaluación de tareas de PLN", ejemplo de corpus "DDI".
+* Complementario
+  * [@herrero2013ddi]
+:::
+
+El **corpus DDI** incluía anotación de medicamentos e interacciones entre ellos.
+
+La web donde esta disponible para descarga ya no está disponible, y solo se puede acceder a su versión archivada:
+
+[Web de DrugDDI en UC3M (archivada en Archive.org)](https://web.archive.org/web/20240419105213/https://hulat.inf.uc3m.es/DrugDDI/DrugDDI.html)
+
 ##### Corpus Europarl {.unnumbered .unlisted #corpus-europarl}
 
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema1_pres]. Apartado "Evaluación de tareas de PLN", ejemplo de corpus "Corpus Europarl".
+* Complementario
+  * [@koehn2005europarl]
+:::
+
+El **corpus Europarl** [@koehn2005europarl] recopila transcripciones de sesiones del Parlamento Europeo en 21 idiomas europeos —entre ellos español, inglés, francés o griego—, organizadas con correspondencia o alineación entre oraciones.
+
+Está disponible para descarga en:
+
+[Web de European Parliament Proceedings Parallel Corpus 1996-2011](http://www.statmt.org/europarl/)
+
 ##### Corpus DIANN {.unnumbered .unlisted #corpus-diann}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema1_pres]. Apartado "Evaluación de tareas de PLN", ejemplo de corpus "DIANN".
+* Complementario
+  * [@fabregat2018diann]
+:::
+
+El **corpus DIANN** [@fabregat2018diann] está orientado al ámbito biomédico y contiene menciones a discapacidades debidamente anotadas.
+
+Está disponible para descarga en:
+
+[Corpus DIANN en repositorio DIANN-IBEREVAL-2018](https://github.com/gildofabregat/DIANN-IBEREVAL-2018/tree/master/DIANN_CORPUS)
 
 ### Campaña de evaluación {.unnumbered .unlisted}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2024F2.1](../exam/2024f2/2024f2.md#1)
+[2024F2.1](../exam/2024f2/2024f2.qmd#mt-ex-2024f2-1)
 :::
 
-Una **campaña de evaluación** es...
+Una **campaña de evaluación** es una iniciativa que organiza una serie de tareas o desafíos para comparar el rendimiento de diferentes sistemas y metodologías. Para ello, establece unas condiciones comunes de experimentación, proporcionando a los participantes los datos necesarios y unos criterios de evaluación previamente definidos que permiten analizar y contrastar los resultados obtenidos.
 
-### Medidas
+Campañas de evaluación reseñables:
+
+- **TREC** (*Text REtrieval Conference*): se centra en la evaluación a gran escala de metodologías y sistemas de recuperación de información textual.
+
+- **CLEF** (*Conference and Labs of the Evaluation Forum*): fomenta la investigación, la innovación y el desarrollo de sistemas de acceso a la información, prestando especial atención al tratamiento de información multilingüe y multimodal.
+
+- **SemEval** (*Semantic Evaluation*): organiza tareas destinadas a evaluar sistemas y modelos de procesamiento y análisis semántico del lenguaje natural.
+
+- **IberEval / IberLEF** (*Iberian Languages Evaluation Forum*): promueve la evaluación de sistemas de procesamiento del lenguaje natural mediante campañas centradas en el castellano y otras lenguas ibéricas.
+
+### Medidas {#medidas}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2020F2.2](../exam/2020f2/2020f2.md#2), [2026SO.2](../exam/2026so/2026so.md#2)
+[2020F2.2](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-2), [2026SO.2](../exam/2026so/2026so.qmd#mt-ex-2026so-2)
 :::
 
 El temario introduce las siguientes medidas de evaluación de tareas de PLN:
@@ -141,10 +326,7 @@ El temario introduce las siguientes medidas de evaluación de tareas de PLN:
 - Cobertura
 - Medida-F
 - Medida-Fbeta
-
-En la asignatura también se trata la medida de exactitud, aunque esta no se introduce hasta el apartado "[POS tagging](#pos-tagging)".
-
-#### Exactitud {.unnumbered .unlisted}
+- Exactitud
 
 #### Precisión {.unnumbered .unlisted}
 
@@ -195,7 +377,34 @@ donde:
 
 * $\beta$ es un parámetro que permite ponderar la importancia relativa de la precisión y la cobertura. Cuando $\beta = 1$, la medida-Fbeta se convierte en la medida-F, que pondera por igual precisión y cobertura. Cuando $\beta > 1$, se da más importancia a la cobertura, mientras que cuando $\beta < 1$, se da más importancia a la precisión.
 
-Su utilidad es 
+Su utilidad es...
+
+#### Exactitud {.unnumbered .unlisted}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema1_pres]. Apartado "POS Tagging".
+:::
+
+La **exactitud** (en inglés, *accuracy*) mide la proporción de palabras cuya etiqueta ha sido predicha correctamente respecto al total de palabras evaluadas.
+
+La exactitud, en una tarea de clasificación binaria, se calcula como:
+
+$$ \text{accuracy} = \frac{tp + tn}{tp + tn + fp + fn} $$
+
+donde:
+
+- $tp$ son los **verdaderos positivos** (en inglés, *true positives*), es decir, los casos que el modelo predijo correctamente como positivos.
+- $tn$ son los **verdaderos negativos** (en inglés, *true negatives*), es decir, los casos que el modelo predijo correctamente como negativos.
+- $fp$ son los **falsos positivos** (en inglés, *false positives*), es decir, los casos que el modelo predijo como positivos pero que en realidad son negativos.
+- $fn$ son los **falsos negativos** (en inglés, *false negatives*), es decir, los casos que el modelo predijo como negativos pero que en realidad son positivos.
+
+Por otro lado, cuando la exactitud se calcula como una tarea de clasificación con múltiples clases, se calcula como:
+
+$$ \text{accuracy} = \frac{\text{número de etiquetas predichas correctamente}}{\text{número total de etiquetas evaluadas}} $$
+
+En un contexto del PLN como esta asignatura es más probable que cuando se hable de exactitud se pida esta segunda fórmula. Por ejemplo, para el cálculo de la exactitud de POS tagging.
 
 #### Ejemplo de cálculo de medidas {.unnumbered .unlisted #ejemplo-de-calculo-de-medidas}
 
@@ -227,27 +436,34 @@ En un caso de identificación de reseñas negativas, es más importante identifi
 
 $$ f_\beta = \frac{(1 + 1.5^2) \cdot 0.625 \cdot 0.833}{(1.5^2 \cdot 0.625) + 0.833} = \frac{(1 + 2.25) \cdot 0.625 \cdot 0.833}{(2.25 \cdot 0.625) + 0.833} = \frac{3.25 \cdot 0.625 \cdot 0.833}{1.40625 + 0.833} = \frac{1.69015625}{2.23925} \approx 0.755 $$
 
-## Baseline
+## Baseline {#baseline}
 
-Un **baseline** es una solución básica de referencia aplicada a una tarea que se emplea para evaluar sin un modelo más complejo aporta algún tipo de mejora.
+Al evaluar una tarea de PLN conviene contar con un punto de referencia que ayude a interpretar qué puntuaciones resultan razonables, ya que las cifras esperables varían notablemente según el problema abordado. Aunque comparar con trabajos previos resulta útil, no siempre existen antecedentes disponibles cuando se plantea una tarea novedosa.
 
-## Análisis de errores
+Un **baseline** es la puntuación obtenida por un sistema sencillo o elemental que aborda la tarea sin demasiada sofisticación. Su función principal es actuar como umbral mínimo para evaluar sin un modelo más complejo aporta algún tipo de mejora.
 
-En el contexto del PLN, el **análisis de errores** es el proceso de examinar y estudiar los errores que comete un modelo o sistema para identificar sus causas y encontrar formas de mejorar su rendimiento.
+Se proporciona un ejemplo donde para una tarea se define un baseline.
 
-Posibles uso del análisis de errores:
+* **Tarea:** identificar el sentido apropiado de un término ambiguo dentro de un texto dado.
+* **Baseline:** elegir sistemáticamente la acepción habitual o más común de ese término.
+* **Objetivo:** lograr que los modelos desarrollados superen el acierto de esta regla simple.
 
-- Detectar errores en los programas
-- Encontrar problemas en los datos
-- Mejorar los modelos
-- Desarrollar nuevas soluciones
+## Análisis de errores {#analisis-de-errores}
+
+En el contexto del PLN, el **análisis de errores** es el proceso de examinar y estudiar los fallos cometidos por un modelo al comparar sus predicciones con los datos de referencia, con el fin de identificar sus causas y encontrar formas de mejorar su rendimiento.
+
+Es un paso clave en cualquier desarrollo de PLN y aporta varias ventajas prácticas:
+
+* Permite **detectar fallos de implementación** en el código o en la lógica del sistema.
+* Ayuda a **identificar defectos**, ruido o sesgos en los **datos** utilizados para entrenar el modelo.
+* Sirve como guía para **diseñar nuevos** algoritmos, rasgos o representaciones de conocimiento que mejoren el rendimiento.
 
 ### Matriz de confusión {.unnumbered .unlisted}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2024F2.3](../exam/2024f2/2024f2.md#3), [2026SO.5](../exam/2026so/2026so.md#5)
+[2024F2.3](../exam/2024f2/2024f2.qmd#mt-ex-2024f2-3), [2026SO.5](../exam/2026so/2026so.qmd#mt-ex-2026so-5)
 :::
 
 Una **matriz de confusión** o **tabla de contigencia** es una tabla que permite evaluar el rendimiento de un modelo de clasificación. Para un problema con $N$ clases, se representa mediante una matriz de dimensiones $N \times N$, en la que cada celda $(x,y)$ indica cuántos elementos cuya clase real es $x$ han sido clasificados por el modelo como pertenecientes a la clase $y$.
@@ -277,29 +493,40 @@ Esta GridTable no compila en PDF, probablemente por el primer hueco vacío
 +------------+--------------+----------------+---------------+
 -->
 
-<!-- Hay otro ejemplo de clasificación multiclase en la diapositiva, que conviene añadir porque traspone los valores correctos a la izquierda y los valores predichos a la derecha -->
+En la siguiente tabla se muestra un ejemplo de matriz de confusión para un problema de clasificación con cuatro categorías, donde las filas indican la clase real y las columnas la clase asignada por el sistema:
+
+| Clase real \ Predicción | Clase 1 | Clase 2 | Clase 3 | Clase 4 | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Clase 1** | **82** | 6 | 9 | 3 | 100 |
+| **Clase 2** | 4 | **76** | 12 | 8 | 100 |
+| **Clase 3** | 2 | 9 | **85** | 4 | 100 |
+| **Clase 4** | 5 | 11 | 10 | **74** | 100 |
+
+En este ejemplo, de los 100 casos que pertenecen realmente a la **Clase 1**, el clasificador acertó 82 veces (diagonal principal), pero confundió 6 instancias con la Clase 2, 9 con la Clase 3 y 3 con la Clase 4. De igual modo, se observa que el mayor foco de error entre categorías se da entre la Clase 2 y la Clase 3 (12 ejemplos reales de la Clase 2 fueron etiquetados como Clase 3).
 
 ## Herramientas
 
 Las principales herramientas para el PLN son:
 
-- NLTK
-- spaCy
-- Stanford
-- Treetager
+- [NLTK](#nltk)
+- [spaCy](#spacy)
+- [CoreNLP](#corenlp)
+- [TreeTager](#treetager)
 - Freeling
 
-Solo las dos primeras, ambas basadas en el lenguaje Python, se tratan en la asignatura
+Solo las dos primeras, ambas basadas en el lenguaje Python, se tratan en detalle en la asignatura.
 
 ::: {.callout-tip collapse="false"}
 ## Consejo de estudio
 
-No se pide usar las herramientas para contestar a preguntas del exámen, pero sí para completar las prácticas de la asignatura. Se recomienda por tanto centrar el estudio en aquella/s herramienta/s que se pida emplear en el enunciado de las prácticas.
+Las preguntas de exámen hasta el momento no han estado basadas en la aplicación de alguna herramienta especfíca de PLN.
+
+Por el contrario, sí es necesario emplear herramientas de PLN para resolver las PECs de la asignatura. Se recomienda centrar el estudio solamente en aquella/s herramienta/s que se pidan emplear en el enunciado de las PECs.
 
 En las prácticas del curso 2026/2027 solo se pidió trabajar con spaCy.
 :::
 
-### NTLK
+### NTLK {#ntlk}
 
 **Natural Language Toolkit** (**NLTK**) es una biblioteca Python de código abierto para el PLN empleada principalmente con fines educativos.
 
@@ -307,113 +534,239 @@ Los creadores de NLTK escribieron el libro de @bird2009natural, dedicado a la ve
 
 [Página oficial de NLTK](https://www.nltk.org/)
 
-### spaCy
+### spaCy {#spacy}
 
 **spaCy** es una biblioteca Python de código abierto para el PLN empleada con fines productivos y educativos.
 
+Cuenta con modelos entrenados en [español](https://spacy.io/models/es) e [inglés](https://spacy.io/models/en).
+
+Para descargar uno de estos modelos antes de usarlo:
+
+```shell
+python -m spacy download en
+```
+
 [Página oficial de spaCy](https://spacy.io/)
+
+### CoreNLP {#corenlp}
+
+**CoreNLP** es la herramienta principal ofrecida por el Standford NLP Group.
+
+<https://stanfordnlp.github.io/CoreNLP/>
+
+El [Standford NLP Group](https://nlp.stanford.edu/) ofrece diversas herramientas con diversas funciones, entre ellas [POS tagging](#pos-tagging) y *parsing*.
+
+### TreeTagger {#treetagger}
+
+**TreeTagger** es un etiquetador de categoría gramatical (*part-of-speech tagger*) para múltiples idiomas.
+
+<http://www.cis.uni-muenchen.de/~schmid/tools/TreeTagger>
 
 ## Introducción al procesamiento del lenguaje natural
 
-<!-- Probablemente la intención en la presentación era que este apartado englobe a los siguientes, pero al llamarse igual que el tema no se le mucho sentido a hacerlo en estos apuntes. -->
+<!-- Probablemente la intención en la presentación era que este apartado englobase a los siguientes, pero al llamarse igual que el tema no se le mucho sentido a hacerlo en estos apuntes. -->
 
-En este apartado nada más se mencionan, sin definirse, algunos conceptos que estudian en otros apartados del tema:
+Existe una serie de procesos importantes relacionados con la minería de datos que se detallan en los apartados siguientes del tema:
 
-- Preprocesador de textos: [normalización](#normalizacion-de-textos), [expresiones regulares](#expresiones-regulares-introduccion-pln), [distancia de edición](#distancia-de-edicion)
+- Preprocesado de textos: [normalización](#normalizacion-de-textos), [expresiones regulares](2.qmd#expresiones-regulares), [distancia de edición](#distancia-de-edicion)
 - [POS tagging](#pos-tagging)
 - [Stemming](#stemming)
 - [Chunking](#chunking)
-- Parsing
+- [Análisis sintáctico](#analisis-sintactico) o *parsing*
 - [Desambiguación del sentido de las palabras](#desambiguacion-del-sentido-de-las-palabras)
 
 ## Expresiones regulares (introducción PLN) {#expresiones-regulares-introduccion-pln}
 
-Las expresiones regulares son apenas introducidas en este tema, pero se tratan con más extensión en el [apartado homónimo en el tema 2](2.qmd#expresiones-regulares-reconocimiento-de-entidades). En estos apuntes se posterga la explicación de este concepto a ese tema.
+Las expresiones regulares son apenas introducidas en este tema, pero se tratan con más extensión en el [apartado homónimo en el tema 2](2.qmd#expresiones-regulares-reconocimiento-de-entidades). En estos apuntes se posterga a este tema la introducción y desarrollo de este concepto.
 
 ## Normalización de textos {#normalizacion-de-textos}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
-[2023F2.1](../exam/2023f2/2023f2.md#1)
+
+[2023F2.1](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-1)
 :::
 
 La **normalización de textos** (en inglés, *text normalization*) es un proceso de transformación del texto para obtener una forma canónica. Su objetivo es uniformizar la forma del texto para facilitar su uso en procesos posteriores del procesamiento del lenguaje natural.
 
-Su objetivo es uniformizar la forma del texto para facilitar su uso en procesos posteriores del procesamiento del lenguaje natural.
-
 Las **tareas asociadas a la normalización de textos** incluyen:
 
 - [Normalización de la forma de las palabras](#normalizacion-de-palabras)
-- Segmentación o [tokenización de oraciones](#tokenizacion-de-oraciones)
-- Segmentación o [tokenización de palabras](#tokenizacion-de-palabras)
+- Tokenización o [segmentación de palabras](#segmentacion-de-palabras)
+- Tokenización o [segmentación de oraciones](#segmentacion-de-oraciones)
 
-Ejemplos de normalización de textos:
-* Unificar palabras que se refieren a una misma entidad (por ejemplo, "inteligencia artificial" e "IA" o "Telefono" y "teléfono").
-* Corregir erratas de escritura.
-* Eliminar acentos, quitar espacios repetidos o reducir todas las palabras a letras minúsculas.
 
 ### Normalización de palabras {#normalizacion-de-palabras}
 
-La **normalización de palabras** (en inglés, *word normalization*) es...
-
-### Tokenización de oraciones {.unnumbered .unlisted #tokenizacion-de-oraciones}
-
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
-* [@nlp_tema1_pres]. Apartado "Tokenización de palabras".
-* [@jurafsky2026speech3] Apartado 2.8.1 "Sentence segmentation".
+
+* [@nlp_tema1_pres]. Apartado "Normalización de palabras".
 :::
 
-La **tokenización de oraciones** (en inglés, *sentence tokenization*) o **segmentación de oraciones** (en inglés, *sentence segmentation*) es...
+La **normalización de palabras** (en inglés, *word normalization*) busca agrupar bajo una misma representación expresiones que varían en su forma superficial pero aluden al mismo referente o concepto.
 
-### Tokenización de palabras {.unnumbered .unlisted #tokenizacion-de-palabras}
 
-::: {.callout-note collapse="false"}
-## 📖Material asociado
-* [@nlp_tema1_pres]. Apartado "Tokenización de palabras".
-* [@jurafsky2009speech2]. Apartados 2.4 "Subword Tokenization: Byte-Pair Encoding", 2.7 "Simple Unix Tools for Word Tokenization" y 2.8 "Rule-based tokenization" (Text Normalization).
-* [@jurafsky2026speech3] Apartado 4.1 "Word counting in Corpora" (Text Normalization).
-:::
+* **Unificar palabras** que se refieren a una misma entidad (por ejemplo, *"inteligencia artificial"* e *"IA"* o *"Telefono"* y *"teléfono"*).
+* **Corregir erratas** de escritura.
+* **Corregir variaciones tipográficas o de formato**, como eliminar tildes o diacríticos, colapsar espacios en blanco duplicados, convertir todo el texto a minúsculas o enmendar errores ortográficos leves.
 
-La **tokenización de palabras** o **segmentación de palabras** es...
-
-## Distancia de edición {#distancia-de-edicion}
+#### Distancia de edición {#distancia-de-edicion}
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
+
 * [@nlp_tema1_pres]. Apartado "Distancia de edición".
 * [@jurafsky2026speech3] Apartado 3.11 "Minimum Edit Distance" (Edit Distance).
 * [@jurafsky2009speech2]. Apartado 2.9 "Minimum Edit Distance" (Edit Distance).
 :::
 
-::: {.callout-note collapse="false"}
-## 🎯Pregunta de exámen
-[2025F2.2](../exam/2025f2/2025f2.md#2), [2026SO.3](../exam/2026so/2026so.md#3)
-:::
+La **distancia de edición mínima** (en inglés, *minimum edit distance*) entre dos cadenas de caracteres mide el número o el coste total de las operaciones elementales necesarias para convertir una cadena en la otra. Las operaciones básicas consideradas son:
 
-La **distancia de edición** (en inglés, *edit distance*)...
+* **Inserción:** añadir un carácter en la secuencia.
+* **Borrado:** eliminar un carácter existente.
+* **Sustitución:** reemplazar un carácter por otro diferente.
 
-::: {.callout-note collapse="false"}
-## 🎯Pregunta de exámen
+A cada una de estas acciones puede asignársele un peso o coste distinto, y el objetivo consiste en hallar la secuencia de transformaciones que minimice dicho coste acumulado.
 
-[2020F2.1](../exam/2020f2/2020f2.md#1), [2020FR.1](../exam/2020fr/2020fr.md#1)
-:::
+Esta medida resulta clave para cuantificar la cercanía entre cadenas. Por ejemplo, ante una entrada mal escrita como *"camionta"*, permite determinar qué candidata está más cerca (como *"camion"*, *"camioneta"* o *"camino"*) según las operaciones requeridas.
 
-## Palabras vacías
+Entre sus aplicaciones más habituales destacan la corrección ortográfica, la extracción de información, la traducción automática y la recuperación de información.
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2022SO.2](../exam/2022so/2022so.md#2)
+[2020F2.1](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-1), [2020FR.1](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-1), [2025F2.2](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-2), [2026SO.3](../exam/2026so/2026so.qmd#mt-ex-2026so-3)
 :::
 
-### spaCy: palabras vacías
+El **algoritmo de Lehvenstein** (al que no se le da nombre en @nlp_tema1_pres) permite calcular la distancia de edición mínima entre dos palabras.
 
-## Segmentación de palabras
+Ejemplo: transformar la palabra 'INTENCIÓN' en 'EJECUCIÓN'.
 
-## Segmentación (tokenización) de oraciones
+```text
+I  N  T  E  *  N  C  I  Ó  N
+|  |  |  |  |  |  |  |  |  |
+*  E  J  E  C  U  C  I  Ó  N
+b  s  s     i  s
+```
 
-##  Análisis morfológico
+- b: borrado
+- s: sustitución
+- i: inserción
+
+Si cada operación tiene coste 1: la distancia es 5 (1 borrado + 3 sustituciones + 1 inserciones).
+Si la sustitución tiene coste 2: la distancia es 7 (1 borrado + 3 sustituciones de coste 2 + 1 inserciones).
+
+#### Palabras vacías
+
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
+
+[2022SO.2](../exam/2022so/2022so.qmd#mt-ex-2022so-2)
+:::
+
+Las **palabras vacías** (en inglés, *stopwords*) son términos funcionales (como artículos, preposiciones o conjunciones) que carecen de un significado léxico pleno por sí solos y figuran habitualmente entre los más repetidos en cualquier lengua. En numerosas tareas de PLN se filtran y descartan durante el preprocesamiento para que el modelo concentre su atención en las palabras que aportan mayor carga semántica.
+
+#### NTLK: palabras vacías {.unnumbered .unlisted}
+
+El siguiente código analiza una frase en español con NLTK y muestra cada palabra indicando si es una palabra vacía (stopword) o no:
+
+```python
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+
+texto = "La empresa tecnológica ha desarrollado una nueva aplicación para mejorar la educación"
+
+palabras = word_tokenize(texto, language='spanish')
+stop_words = stopwords.words('spanish')
+
+for palabra in palabras:
+    print(palabra, palabra.lower() in stop_words)
+```
+
+Puedes cambiar el idioma cambiando `stopwords.words('spanish')`{.python}  por `stopwords.words('english')`{.python} .
+
+#### spaCy: palabras vacías
+
+El siguiente código analiza una frase en español con spaCy y muestra cada palabra indicando si es una palabra vacía (stopword) o no, empleando un modelo pequeño de PLN en español basado en textos periodísticos:
+
+```python
+import spacy
+
+nlp = spacy.load('es_core_news_sm')
+
+doc = nlp(u'La empresa tecnológica ha desarrollado una nueva aplicación para mejorar la educación')
+
+for token in doc:
+    print(token.text, token.is_stop)
+```
+
+### Segmentación de palabras {#segmentacion-de-palabras}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* [@nlp_tema1_pres]. Apartado "Segmentación de palabras".
+* [@jurafsky2009speech2]. Apartados 2.4 "Subword Tokenization: Byte-Pair Encoding", 2.7 "Simple Unix Tools for Word Tokenization" y 2.8 "Rule-based tokenization" (Text Normalization).
+* [@jurafsky2026speech3] Apartado 4.1 "Word counting in Corpora" (Text Normalization).
+:::
+
+La **segmentación de palabras** o **tokenización de palabras** (en inglés, *word tokenization*) consiste en dividir una secuencia continua de caracteres en las unidades léxicas individuales (*tokens*) que la componen.
+
+Aunque en textos convencionales los espacios en blanco y los signos de puntuación ayudan a delimitar estas unidades, existen casos en los que las palabras aparecen unidas y el sistema debe inferir dónde realizar los cortes (como ocurre en direcciones web o etiquetas):
+
+* `tiendadelibros.es/novela-historica/autores-clasicos/` $\Rightarrow$ `tienda de libros .es novela historica autores clasicos`
+* `cursosonline.com/redessociales` $\Rightarrow$ admite varias segmentaciones posibles, como `cursos online .com redes sociales` o `cursos online .com red es sociales
+
+Herramientas como NLTK proporcionan funciones listas para tokenizar cualquier texto en palabras y signos de puntuación:
+
+```python
+import nltk
+from nltk.tokenize import word_tokenize
+
+# Descarga del recurso necesario (solo la primera vez)
+nltk.download("punkt_tab")
+
+texto = "El procesamiento del lenguaje natural analiza textos complejos."
+tokens = word_tokenize(texto, language="spanish")
+
+print(tokens)
+# ['El', 'procesamiento', 'del', 'lenguaje', 'natural', 'analiza', 'textos', 'complejos', '.']
+print("Número de tokens:", len(tokens))
+```
+
+### Segmentación (tokenización) de oraciones {#segmentacion-de-oraciones}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* [@nlp_tema1_pres]. Apartado "Segmentación (tokenización) de oraciones".
+* [@jurafsky2026speech3] Apartado 2.8.1 "Sentence segmentation".
+:::
+
+La **tokenización de oraciones** (en inglés, *sentence tokenization*) o **segmentación de oraciones** (en inglés, *sentence segmentation*) consiste en dividir un texto extenso en las distintas oraciones que lo forman.
+
+Para detectar dónde termina una oración se recurre habitualmente a los signos de puntuación finales:
+
+* Los **signos de interrogación y de exclamación** suelen indicar de forma bastante clara el cierre de un enunciado.
+* El **punto**, en cambio, resulta ambiguo, ya que puede marcar el final de una oración o formar parte de una abreviatura o sigla (por ejemplo, *"La Dra. Gómez viajó a EE. UU. ayer"*).
+
+Debido a esta ambigüedad, ambos niveles de segmentación (oraciones y palabras) suelen resolverse de manera coordinada. Los métodos habituales siguen dos estrategias principales:
+
+* Aplicar **reglas heurísticas** o **modelos de aprendizaje automático** que decidan previamente si cada punto pertenece a un *token* concreto o actúa como frontera oracional.
+* Apoyarse en **diccionarios de abreviaturas** para reconocer formas frecuentes (*Sr.*, *pág.*, *etc.*) y evitar cortes erróneos en mitad de una frase.
+
+En NLTK, esta tarea puede realizarse mediante `sent_tokenize`:
+
+```python
+from nltk.tokenize import sent_tokenize
+
+parrafo = "La Dra. Morales presentó el informe. ¿Qué resultados obtuvo? ¡Fueron excelentes!"
+oraciones = sent_tokenize(parrafo, language="spanish")
+
+print(oraciones)
+# ['La Dra. Morales presentó el informe.', '¿Qué resultados obtuvo?', '¡Fueron excelentes!']
+```
+
+##  Análisis morfológico {#analisis-morfologico}
 
 ::: {.callout-note collapse="true"}
 ## 📖Material asociado
@@ -424,9 +777,23 @@ La **distancia de edición** (en inglés, *edit distance*)...
   * [@jurafsky2026speech3]. Apartado 5.1 "Lexical Semantics".
 :::
 
-El **lema** (en inglés, *lemma*), **forma canónica** o **forma base** de una palabra es la raíz (en inglés, *stem*) que representa su significado fundamental. Por ejemplo, el lema de "corriendo" es "correr", y el lema de "mejores" es "bueno".
+La **morfología** es la rama de la lingüística encargada de estudiar la estructura interna de las palabras.
 
-## Lematización y stemming {.unnumbered .unlisted}
+El **morfema** es la unidad mínima dotada de significado.
+
+ En este marco, el **análisis morfológico** consiste en descomponer cada palabra en los morfemas que la integran. Por ejemplo, *walked* se divide en `walk` + `ed` (marca de pasado).
+
+De manera general, los morfemas se agrupan en dos grandes categorías:
+
+* **Raíces** (en inglés, *stems*): constituyen el núcleo léxico que aporta el significado fundamental de la palabra.
+* **Afijos** (prefijos y sufijos): son elementos que se adhieren a la raíz para incorporar matices gramaticales o semánticos adicionales, como el género, el número o el tiempo verbal.
+
+Ejemplos de segmentación morfológica en distintas lenguas:
+
+* **Inglés:** *book* $\rightarrow$ `book` (solo raíz); *books* $\rightarrow$ `book` + `s`
+* **Español:** *niñas* $\rightarrow$ `niñ` + `a` + `s`; *rehacer* $\rightarrow$ `re` + `hac` + `er`
+
+## Lematización y stemming {#lematizacion-y-stemming}
 
 ::: {.callout-note collapse="true"}
 ## 📖Material asociado
@@ -436,21 +803,24 @@ El **lema** (en inglés, *lemma*), **forma canónica** o **forma base** de una p
   * [@manning2008stemming]
 :::
 
-En este apartado se aclaran los conceptos de stemming y lematización.
+Para agrupar las distintas variantes flexivas o derivativas de un mismo término, el PLN recurre habitualmente a dos técnicas:
+
+* [Stemming](#stemming)
+* [Lematización](#lematizacion)
 
 ### Stemming {#stemming}
 
-**Stemming** es un proceso heurístico consiste en recortar una palabra a su raíz o forma base, eliminando los sufijos y prefijos. Por ejemplo, el stemming de "corriendo" sería "corr", y el stemming de "mejores" sería "mejor".
+El **Stemming** o **truncado** es la obtención de la raíz de una palabra mediante el recorte de los afijos de la misma. Aunque es menos preciso lingüísticamente que la lematización, resulta muy utilizado en PLN porque permite unificar de forma rápida y eficiente todas las palabras asociadas a una misma familia léxica.
 
-A menudo genera términos recortados que no son palabras reales del diccionario, por lo que se considera una técnica más aproximada que la lematización.
+Suele implementarse empleando métodos heurísticos. A menudo genera términos recortados que no son palabras reales del diccionario, por lo que se considera una técnica más aproximada que la lematización.
 
-#### Stemming en NTLK {.unnumbered .unlisted}
+#### NTLK: stemming {.unnumbered .unlisted}
 
 En NTLK, el stemming se realiza con el módulo `nltk.stem`, que incluye varios algoritmos de stemming, como el algoritmo de Porter, el algoritmo de Lancaster y el algoritmo de Snowball, siendo el primero el más utilizado.
 
 El uso de estos stemmers ofrece la ventaja sobre la construcción manual de expresiones regulaes que son capaces de manejar casos irregulares.
 
-Existen stemmers específicos para cada idioma
+Existen stemmers específicos para cada idioma.
 
 A continuación se muestra un ejemplo de uso del `PorterStemmer` en NLTK para realizar stemming en inglés:
 
@@ -478,7 +848,7 @@ for original, raiz in zip(tokens, raices):
 ```
 El algoritmo Snowball, basado en el algoritmo de Porter, se implementa en NTLK como `SnowballStemmer` para inglés, español, francés o alemán, entre otros.
 
-Se muestra un ejemplo de uso del `SnowballStemmer` en NLTK para realizar stemming en español:
+Se muestra también un ejemplo de uso del `SnowballStemmer` en NLTK para realizar stemming en español:
 
 ```python
 import nltk
@@ -505,7 +875,11 @@ for original, raiz in zip(tokens, raices):
 
 ### Lematizador
 
-la **lematización** es una técnica que emplea vocabularios y análisis morfológico exhaustivo para eliminar únicamente las terminaciones flexivas y extraer el lema exacto de una palabra. Por ejemplo, el lema de "alcanzado" es "alcanzar" y el de "millones" es "millón".
+El **lema** (en inglés, *lemma*), **forma canónica** o **forma base** de una palabra es la forma de una palabra que se emplea como representante en diccionarios.
+
+Por ejemplo, el lema de "corriendo" es "correr", y el lema de "mejores" es "bueno". Para contrastarlo con el concepto de lema y empleando el mismo ejemplo, la raíz de "corriendo" es "corr", y la raíz de "mejores" es "mejor".
+
+La **lematización** es el proceso de identificación del lema de cada palabra atendiendo a su categoría gramatical y contexto.
 
 Un **lematizador** es un programa que reduce una palabra a su lema.
 
@@ -536,20 +910,136 @@ for token in doc:
 
 ## POS tagging {#pos-tagging}
 
-Las palabras de las oraciones se pueden clasificar en clases, como sustantivos, adjetivos o verbos, entre otros.
+Las palabras de las oraciones se pueden clasificar en función de su categoría léxica, como sustantivos, adjetivos o verbos, entre otros.
 
-El **etiquetado gramatical** (en inglés ***part-of-speech (POS) tagging**) es el proceso de etiquetación de palabras de una oración con su categoría léxica, en base a su definición y contexto.
+El **etiquetado gramatical** (en inglés ***part-of-speech (POS) tagging**) es el proceso de asignación de las palabras de una oración a su categoría léxica, en base a su definición y contexto.
 
 En el apartado del [corpus de Brown](#corpus-de-brown) se podía ver un ejemplo.
 
+Aplicaciones del etiquetado gramatical en PLN:
+
+* [Reconocimiento de entidades nombradas / NER](#ner)
+* [Desambiguación del sentido de las palabras](#desambiguacion-del-sentido-de-las-palabras) (resolución de la ambigüedad léxica)
+* [Análisis sintáctico](#analisis-sintactico) o *parsing*
+
+### Enfoques principales
+
+Para resolver el etiquetado gramatical se emplean habitualmente tres grandes familias de métodos:
+
+* **Sistemas basados en reglas:** aplican patrones lingüísticos y condiciones manuales sobre la palabra y su entorno.
+* **Modelos estadísticos:** estiman la probabilidad de las combinaciones de palabras y etiquetas a partir de un corpus previamente anotado.
+* **Aprendizaje automático:** entrenan clasificadores supervisados sobre características extraídas del texto y las etiquetas de referencia.
+
+### Evaluación del etiquetado
+
+El rendimiento de un etiquetador se mide de forma habitual mediante:
+
+* Exactitud
+* Métricas por etiqueta
+
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
-[2022SO.3](../exam/2022so/2022so.md#3), [2026SO.2](../exam/2026so/2026so.md#2)
+[2022SO.3](../exam/2022so/2022so.qmd#mt-ex-2022so-3), [2026SO.2](../exam/2026so/2026so.qmd#mt-ex-2026so-2)
 :::
 
-La **exactitud** (en inglés, *accuracy*) es...
+Para calcular la [exactitud]{#exactitud} de etiquetado gramatical, fracción de palabras cuya etiqueta coincide con la anotación correcta respecto al total de palabras evaluadas.
+
+Para calcular las métricas por etiqueta en etiquetado gramatical se debe calcular la [precisión]{#precision}, [cobertura]{#cobertura} y [medida-F]{#medida-f} de forma individual para cada categoría del inventario de etiquetas.
+
+#### Ejemplo de evaluación de *POS tagging*
+
+A continuación se muestra la salida de un etiquetador frente a la anotación de referencia (*gold standard*) para 10 palabras:
+
+| Palabra | *Gold standard* | Etiquetador | Acierto |
+| :--- | :---: | :---: | :---: |
+| `Japan` | `NNP` | `NNP` | Sí |
+| `approves` | `VBZ` | `VBZ` | Sí |
+| `new` | `JJ` | `JJ` | Sí |
+| `budget` | `NN` | `NN` | Sí |
+| `for` | `IN` | `IN` | Sí |
+| `clean` | `JJ` | `NN` | No |
+| `energy` | `NN` | `NN` | Sí |
+| `projects` | `NNS` | `VBZ` | No |
+| `in` | `IN` | `IN` | Sí |
+| `Asia` | `NNP` | `NNP` | Sí |
+
+Al valorar la exatitud, se puede decir que el sistema acierta en 8 de las 10 palabras evaluadas:
+
+$$\text{Accuracy} = \frac{8}{10} = 0{,}80 \quad (80\%)$$
+
+Respecto a las métricas para la etiqueta `NN`, se calcula la precisión, cobertura y F1 sobre la categoría `NN`:
+
+* **Verdaderos positivos ($tp$):** palabras que son `NN` en el *gold standard* y el etiquetador predice como `NN` $\rightarrow$ `budget` y `energy` ($tp = 2$).
+* **Falsos positivos ($fp$):** palabras que **no** son `NN` en el *gold standard*, pero el etiquetador predice como `NN` $\rightarrow$ `clean` (era `JJ`, $fp = 1$).
+* **Falsos negativos ($fn$):** palabras que **sí** son `NN` en el *gold standard*, pero el etiquetador asigna otra etiqueta $\rightarrow$ ninguna en este ejemplo ($fn = 0$).
+
+A partir de estos valores:
+
+$$\text{Precisión } (P) = \frac{tp}{tp + fp} = \frac{2}{2 + 1} = \frac{2}{3} \approx 0{,}667$$
+
+$$\text{Cobertura } (R) = \frac{tp}{tp + fn} = \frac{2}{2 + 0} = \frac{2}{2} = 1{,}00$$
+
+$$F_1 = \frac{2 \cdot P \cdot R}{P + R} = \frac{2 \cdot \frac{2}{3} \cdot 1}{\frac{2}{3} + 1} = \frac{\frac{4}{3}}{\frac{5}{3}} = \frac{4}{5} = 0{,}80$$
+
+### NTLK: POS tagging
+
+#### POS tagging con NLTK en inglés {.unnumbered .unlisted}
+
+NLTK incluye etiquetadores preentrenados para inglés, por lo que basta con segmentar la frase y llamar a `pos_tag()`:
+
+```python
+import nltk
+
+tokens = nltk.word_tokenize("The quick brown fox jumps over the lazy dog")
+etiquetas = nltk.pos_tag(tokens)
+print(etiquetas)
+# [('The', 'DT'), ('quick', 'JJ'), ('brown', 'JJ'), ('fox', 'NN'),
+#  ('jumps', 'VBZ'), ('over', 'IN'), ('the', 'DT'), ('lazy', 'JJ'), ('dog', 'NN')]
+```
+
+#### POS tagging con NLTK en español {.unnumbered .unlisted}
+
+A diferencia del inglés, NLTK no dispone de un modelo de POS tagging preentrenado listo para usar en español, por lo que es necesario entrenarlo sobre un corpus anotado (como CESS-ESP).
+
+Según el contexto que se considere al asignar la etiqueta, se distinguen distintas estrategias de entrenamiento:
+
+* **Unigramas**: selecciona la etiqueta más probable para cada palabra atendiendo únicamente a la palabra en sí.
+* **Bigramas**: selecciona la etiqueta teniendo en cuenta tanto la palabra actual como la etiqueta asignada a la palabra anterior (y suele apoyarse en un etiquetador de respaldo o backoff cuando no encuentra el contexto exacto).
+
+Ejemplo con etiquetador de bigramas entrenado sobre cess_esp:
+
+```python
+from nltk import BigramTagger as bt
+from nltk.corpus import cess_esp as cess
+
+# Carga las oraciones etiquetadas del corpus CESS-ESP
+oraciones_etiquetadas = cess.tagged_sents()
+
+# Entrena el etiquetador de bigramas
+etiquetador_bi = bt(oraciones_etiquetadas, backoff=None)
+
+frase = "La nueva biblioteca abre sus puertas mañana ."
+print(etiquetador_bi.tag(frase.split(" ")))
+```
 
 ### spaCy: POS tagging
+
+La librería spaCy permite cargar modelos lingüísticos ya entrenados para distintos idiomas (como `es_core_news_sm` en español) y extraer de una sola pasada varias propiedades de cada token:
+
+```python
+import spacy
+
+nlp = spacy.load("es_core_news_sm")
+doc = nlp("Repsol anunció una inversión de 450 millones de euros en energías renovables este año")
+
+for token in doc:
+    print(token.text, token.lemma_, token.pos_, token.tag_)
+```
+
+Al inspeccionar cada token del documento procesado:
+
+* `token.pos_` devuelve la etiqueta gramatical de grano grueso (categoría general, como NOUN, VERB o ADJ).
+* `token.tag_` devuelve la etiqueta de grano fino (con mayor detalle morfológico según el esquema del modelo).
 
 ## Chunking
 
@@ -560,39 +1050,357 @@ La **exactitud** (en inglés, *accuracy*) es...
 * [@bird2009natural] Apartado 7.2 "Chunking".
 :::
 
+El ***chunking*** o **fragmentación superficial** consiste en segmentar y etiquetar secuencias contiguas de palabras que forman unidades sintácticas o semánticas mayores que un *token* aislado.
+
+Se denomina ***chunk*** a cada una de las secuencias obtenidas en el proceso de *chuncking*.
+
+Un **NP-chunks** (*noun phrase chunk*) o **chunk nominales** es una unidad más acotada que las frases nominales completas de un análisis sintáctico profundo que no contienen otros NP-chunks anidados en su interior ni incorporan sintagmas preposicionales ni cláusulas subordinadas que modifiquen al núcleo nominal.
+
+**NP-chunking** o extracción de frases nominales sería un tipo de procesos dentro de *chunking*.
+
+Ejemplo de segmentación en *chunks* nominales:
+
+> `[ The/DT renewable/JJ energy/NN ]` `sector/NN` `in/IN` `[ Northern/NNP Europe/NNP ]` `is/VBZ` `expanding/VBG` `rapidly/RB` `as/IN` `[ major/JJ utilities/NNS ]` `invest/VBP` `heavily/RB` `in/IN` `[ wind/NN farms/NNS ]` `./.`
+
+(por ejemplo, la preposición *in* queda fuera en los NP-chunks `in/IN [ Northern/NNP Europe/NNP ]` o `in/IN [ wind/NN farms/NNS ]`).
+
+Maneras de desarrollo de un sistema de *chunking*:
+
+* Definición de una **gramática de chunks** basada en expresiones regulares aplicadas sobre las secuencias de [etiquetado gramatical](#pos-tagging).
+* Entrenamiento **modelos de aprendizaje automático** (clasificadores o secuenciadores) a partir de datos anotados con etiquetas de *chunk*.
+
 ### Chunking con expresiones regulares
-## Análisis sintáctico
+
+```python
+import nltk
+
+oracion = [
+    ("a", "DT"),
+    ("bright", "JJ"),
+    ("red", "JJ"),
+    ("train", "NN"),
+    ("arrived", "VBD"),
+    ("at", "IN"),
+    ("the", "DT"),
+    ("station", "NN"),
+]
+
+gramatica = "NP: {<DT>?<JJ>*<NN>}"
+analizador_chunks = nltk.RegexpParser(gramatica)
+resultado = analizador_chunks.parse(oracion)
+print(resultado)
+```
+
+La salida esperada será:
+
+```text
+(S
+  (NP a/DT bright/JJ red/JJ train/NN)
+  arrived/VBD
+  at/IN
+  (NP the/DT station/NN))
+```
+
+## Análisis sintáctico {#analisis-sintactico}
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
-* [@nlp_tema1_pres]
-* [@jurafsky2009speech2]. Capítulo 17 "Sequence Labelling for parts of Speech and Named Entities", apartado 18.5 "Ambiguity" y 18.6 "CKY Parsing: A Dynamic Programming Approach" (Syntactic Parsing).
-* [@jurafsky2026speech3]. Capítulo 19 "Context-Free Grammars and Constituency Parsing".
+* Básico:
+  * [@nlp_tema1_pres]. Apartado "Análisis sintáctico".
 :::
 
-### Análisis sintáctico con NTLK
-### Técnicas frecuentes
-## Análisis de constituyentes
-### Análisis de constituyenes: PCFGs
+El **análisis sintáctico** (en inglés, *parsing*) es el proceso de determinación de la estructura gramatical de una oración y las relaciones que guardan entre sí sus componentes. La representación resultante varía según el formalismo o tipo de gramática adoptado.
+
+Las **aplicaciones del análisis sintático en PLN** son:
+
+* Servir como paso intermedio previo a la interpretación o análisis semántico.
+* Apoyar la recuperación y formulación de respuestas en sistemas de búsqueda de respuestas (*question answering*).
+* Facilitar la identificación de hechos y relaciones en sistemas de extracción de información.
+* Contribuir a otras aplicaciones como la traducción automática o el resumen de textos.
+
+Uno de los principales obstáculos del análisis sintáctico es la **ambigüedad estructural**, que se produce cuando una misma oración admite más de un árbol de análisis válido bajo una única gramática (por ejemplo, al decidir a qué sintagma se adjunta un complemento preposicional o un modificador).
+
+Ejemplo de árboles de varios árboles de análisis válidos bajo una misma gramática:
+
+```{=mermaid}
+graph TB;
+    A(Oración)-->B(Suj)
+    A-->C(Pred);
+    B-->D(Art);
+    D-->L(El);
+    B-->E(Sust);
+    E-->M(policía);
+    C-->F(V)
+    F-->I(vió)
+    C-->G(CD)
+    G-->J(al ladrón)
+    C-->H(CC)
+    H-->K(Con los prismáticos)
+```
+
+```{=mermaid}
+graph TB;
+    A(Oración)-->B(Suj)
+    A-->C(Pred);
+    B-->D(Art);
+    D-->L(El);
+    B-->E(Sust);
+    E-->M(policía);
+    C-->F(V)
+    F-->I(vió)
+    C-->G(CD)
+    G-->J(al ladrón)
+    G-->K(con los prismáticos)
+```
+
+### Análisis de constituyentes {#analisis-de-constituyentes}
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
-* [@nlp_tema1_pres]
+* Básico:
+  * [@nlp_tema1_pres]. Apartado "Análisis de constituyentes".
+:::
+
+El **análisis de constituyentes** es el proceso de división de forma jerárquica de una oración gramaticalmente válida en unidades sintácticas o constituyentes (como sintagmas nominales, verbales o preposicionales), siguiendo un conjunto de reglas gramaticales.
+
+Un **analizador sintáctico de constituyentes** es un algoritmo o programa que construye la estructura jerárquica (habitualmente un árbol sintáctico) para una oración dada según una gramática.
+
+Para este tipo de análisis se emplean con frecuencia las **gramáticas independientes del contexto** o **CFG** (*Context-Free Grammar*), denominado así porque cada regla se aplica a un único símbolo no terminal sin depender del contexto léxico o sintáctico (es decir, las palabras anteriores o posteriores) en el que aparezca.
+
+Formalmente, una CFG se define mediante una tupla de cuatro elementos:
+
+* **Conjunto de símbolos terminales ($\Sigma$):** representa las unidades léxicas finales del lenguaje (las palabras o *tokens* que aparecen en las oraciones).
+* **Conjunto de símbolos no terminales ($N$):** representa las categorías sintácticas o agrupaciones intermedias (por ejemplo, `S` para oración, `NP` para sintagma nominal, `VP` para sintagma verbal).
+* **Símbolo inicial ($S \in N$):** el símbolo no terminal del que parte la derivación de una oración completa.
+* **Conjunto de producciones o reglas ($R$):** reglas de reescritura de la forma:
+
+$$A \rightarrow \alpha \quad \text{donde } A \in N \text{ y } \alpha \in (\Sigma \cup N)^*$$
+
+En esta notación, $(\Sigma \cup N)^*$ indica cualquier secuencia finita (incluida la cadena vacía) formada por símbolos terminales y no terminales.
+
+### Análisis sintáctico con NTLK
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico:
+  * [@nlp_tema1_pres]. Apartado "Análisis sintáctico con NTLK".
+:::
+
+```python
+import nltk
+from nltk import CFG
+
+gramatica = CFG.fromstring("""
+    S -> NP VP
+    PP -> P NP
+    NP -> Det N | Det N PP | 'She'
+    VP -> V NP | VP PP
+    Det -> 'a' | 'the'
+    N -> 'bird' | 'binoculars'
+    V -> 'spotted'
+    P -> 'with'
+""")
+
+print("Símbolo inicial:", gramatica.start())
+print("Producciones:")
+for regla in gramatica.productions():
+    print(" ", regla)
+
+oracion = ["She", "spotted", "a", "bird", "with", "the", "binoculars"]
+analizador = nltk.ChartParser(gramatica)
+
+for i, arbol in enumerate(analizador.parse(oracion), start=1):
+    print(f"\n--- Árbol {i} ---")
+    print(arbol)
+```
+
+Salida esperada:
+
+```text
+--- Árbol 1 ---
+(S
+  (NP She)
+  (VP
+    (VP (V spotted) (NP (Det a) (N bird)))
+    (PP (P with) (NP (Det the) (N binoculars)))))
+
+--- Árbol 2 ---
+(S
+  (NP She)
+  (VP
+    (V spotted)
+    (NP (Det a) (N bird) (PP (P with) (NP (Det the) (N binoculars))))))
+```
+
+### Análisis de constituyentes: PCFGs
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* [@nlp_tema1_pres]. Apartado "Análisis de constituyenes: PCFGs"
 * [@bird_nltk_book]. Subapartado 8.6.3 "[Weighted Grammar](https://www.nltk.org/book/ch08.html#weighted-grammar)".
 * [@bird2009natural] Apartado 8.6 Grammar Development, subapartado "Weighted Grammar".
 ::: 
 
-## Análisis de dependencias
-## spaCy
-### Token, POS tag, análisis
-### Más detalles
-### Personalización
+Aunque una gramática independiente del contexto (CFG) puede generar varios árboles sintácticos válidos para una misma oración, algunas de esas interpretaciones resultan gramaticalmente posibles pero muy poco plausibles en la práctica (como la lectura en la que el elefante lleva puesto el pijama).
+
+Las **gramáticas libres de contexto probabilísticas** o **PCFG** (*Probabilistic Context-Free Grammars*) extienden las CFG asignando a cada regla de producción una probabilidad de ocurrencia, de modo que la suma de las probabilidades de todas las reglas que expanden un mismo símbolo no terminal es igual a $1$:
+
+$$\text{VP} \rightarrow \text{V NP} \quad (0{,}3)$$
+
+$$\text{VP} \rightarrow \text{VP PP} \quad (0{,}7)$$
+
+* **Probabilidad de cada árbol:** la probabilidad de un árbol de análisis se obtiene multiplicando las probabilidades de todas las reglas aplicadas en su derivación (o sumando sus logaritmos en implementaciones prácticas).
+* **Selección del análisis más probable:** frente a la ambigüedad estructural, el analizador busca la derivación o árbol con mayor probabilidad total, que suele ser el que interesa seleccionar en la mayoría de aplicaciones.
+
+#### NTLK: PCFGs
+
+```python
+import nltk
+from nltk import PCFG
+
+gramatica_pcfg = PCFG.fromstring("""
+    S -> NP VP [1.0]
+    PP -> P NP [1.0]
+    NP -> Det N [0.55] | Det N PP [0.25] | 'She' [0.20]
+    VP -> V NP [0.65] | VP PP [0.35]
+    Det -> 'a' [0.5] | 'the' [0.5]
+    N -> 'bird' [0.5] | 'binoculars' [0.5]
+    V -> 'spotted' [1.0]
+    P -> 'with' [1.0]
+""")
+
+oracion = ["She", "spotted", "a", "bird", "with", "the", "binoculars"]
+analizador_viterbi = nltk.ViterbiParser(gramatica_pcfg)
+
+for arbol in analizador_viterbi.parse(oracion):
+    print(arbol)
+    print("Probabilidad:", arbol.prob())
+```
+
+Con las probabilidades asignadas a las reglas, `ViterbiParser` selecciona la interpretación más probable (en este caso, adjuntar `with the binoculars` al sintagma verbal `VP`, ya que `VP -> V NP [0.65] * VP -> VP PP [0.35] * NP -> Det N [0.55]` supera a la adjunción nominal `NP -> Det N PP [0.25]`):
+
+```text
+(S
+  (NP She)
+  (VP
+    (VP (V spotted) (NP (Det a) (N bird)))
+    (PP (P with) (NP (Det the) (N binoculars))))) (p=0.00310969)
+Probabilidad: 0.0031096875
+```
+
+## Análisis de dependencias {#analisis-de-dependencias}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico:
+  * [@nlp_tema1_pres]. Apartado "Análisis de dependencias".
+:::
+
+El **análisis de dependencias** es un enfoque alternativo de análisis sintáctico que representa la estructura de una oración a partir de las relaciones binarias directas entre sus palabras (*cabeza* o núcleo regente y *dependiente*), en lugar de agruparlas en sintagmas o nodos intermedios abstractos.
+
+![Ejemplo de análisis de constituyentes para la oración «Laura bought a red book at the store»](images/analisis-dependencias.jpg){width="85%" #fig-analisis-dependencias}
+
+* **Relaciones etiquetadas:** los arcos dirigidos van desde la palabra regente hacia la dependiente y suelen incorporar una etiqueta que identifica su función sintáctica (`SBJ`, `OBJ`, `DETMOD`, `NMOD`, `PMOD`, etc.).
+* **Entrenamiento sobre *treebanks*:** los modelos suelen aprenderse a partir de corpus anotados específicamente con árboles de dependencias (*dependency treebanks*).
+* **Sin gramática explícita:** por lo general no emplea un conjunto cerrado de reglas de reescritura como el análisis de constituyentes.
+* **Palabras en nodos internos:** todas las palabras de la oración forman parte directamente de los nodos del árbol (incluidos los nodos internos), a diferencia del análisis de constituyentes, donde las palabras aparecen únicamente en los nodos hoja.
+
+En el ejemplo de la @fig-analisis-dependencias (*«Laura bought a red book at the store»*):
+
+* El verbo `bought` actúa como raíz de la oración y rige directamente al sujeto (`SBJ` $\rightarrow$ `Laura`) y al objeto directo (`OBJ` $\rightarrow$ `book`).
+* El sustantivo `book` tiene como dependientes al determinante `a` (`DETMOD`) y al modificador adjetival `red` (`NMOD`).
+* El complemento preposicional de lugar se vincula mediante `at` hasta `store` (`PMOD`), palabra que a su vez rige al determinante `the` (`DETMOD`).
+
+## spacy: procesamiento lingüistico integrado
+
+### spaCy: Token, POS tag, análisis
+
+A diferencia del enfoque modular de NLTK, donde cada tarea se suele configurar y ejecutar paso a paso, spaCy aplica un *pipeline* preentrenado sobre el texto y adjunta a cada objeto `Token` la información obtenida en distintas etapas del procesamiento (segmentación, lematización, etiquetado gramatical y análisis de dependencias).
+
+```python
+import spacy
+
+nlp = spacy.load("es_core_news_sm")
+doc = nlp(
+    "Repsol anunció un beneficio neto de 1.250 millones de euros en el tercer trimestre"
+)
+
+for token in doc:
+    print(
+        token.text,
+        token.lemma_,
+        token.pos_,
+        token.tag_,
+        token.dep_,
+        token.shape_,
+        token.is_alpha,
+        token.is_stop,
+    )
+```
+
+Según la documentación de la API de Token en spaCy, los atributos más habituales en este tipo de inspecciones son:
+
+* `token.text`: cadena de texto original del token tal como aparece en el documento.
+* `token.lemma_`: forma canónica o lema de la palabra (por ejemplo, verbos en infinitivo o sustantivos en singular según el modelo).
+* `token.pos_`: categoría gramatical (POS tag) de grano grueso (etiquetas universales como NOUN, VERB, ADJ, ADP, etc.).
+* `token.tag_`: etiqueta morfosintáctica de grano fino, con mayor especificación según el conjunto de etiquetas del modelo.
+* `token.dep_`: relación sintáctica de dependencia que vincula al token con su palabra regente/cabeza (por ejemplo, sujeto, objeto o raíz).
+* `token.shape_`: patrón tipográfico o de mayúsculas/minúsculas del token (por ejemplo, Xxxxx para una palabra con inicial mayúscula o dddd para cuatro dígitos).
+* `token.is_alpha`: booleano (True/False) que indica si el token está formado exclusivamente por caracteres alfabéticos (sin dígitos ni puntuación).
+* `token.is_stop`: booleano (True/False) que indica si el token figura en la lista de stopwords (palabras vacías) del modelo.
+
+*(Nota: en spaCy los atributos terminados en guion bajo, como `lemma_`, `pos_`, `tag_` o `dep_`, devuelven cadenas de texto legibles, mientras que los atributos sin guion bajo equivalentes devuelven identificadores numéricos internos del vocabulario).*
+
+¿Quieres que este apartado lo dejemos justo después de ver el análisis de dependencias (como cierre integrador del bloque sintáctico) o prefieres ubicarlo en otro punto de tu esquema?
+
+### spaCy: más detalles
+
+En este apartado se habla sobre la arquitectura de spaCy.
+
+La API de spaCy se organiza en torno a dos grandes tipos de elementos que trabajan de forma coordinada al procesar un texto:
+
+* **Contenedores (*containers*):** objetos que almacenan texto y anotaciones lingüísticas, reflejando la jerarquía natural del lenguaje (un documento contiene oraciones, y cada oración agrupa *tokens*). Los más relevantes son **`Doc`** (todo el documento tokenizado) y **`Token`** (cada unidad léxica individual con sus atributos y anotaciones, como su categoría gramatical).
+* **Componentes del *pipeline*:** etapas de procesamiento que reciben un objeto `Doc`, lo enriquecen con nueva información y lo devuelven. Ejemplos habituales son el etiquetador gramatical (**`tagger`** / *POS tagger*), el analizador sintáctico (**`parser`**) o el reconocedor de entidades nombradas (**`ner`**).
+
+El objeto `Doc` y acceso a `Token`
+
+Un objeto **`Doc`** reúne la secuencia ordenada de objetos **`Token`** generada al tokenizar un texto. Cada *token* ocupa una posición indexada **empezando en `0`**, lo que permite consultar *tokens* concretos o rangos (*slices*) dentro del documento.
+
+```python
+import spacy
+
+nlp = spacy.load("es_core_news_sm")
+doc = nlp("La empresa presentó hoy sus resultados anuales.")
+
+print("Primer token:", doc[0].text, "| POS:", doc[0].pos_)
+print("Tercer token:", doc[2].text, "| Lema:", doc[2].lemma_)
+```
+
+### spaCy: Personalización
+
+Las propiedades y componentes de spaCy pueden configurarse para adaptar el procesamiento a necesidades concretas de un dominio o texto. Un ejemplo habitual es definir un tokenizador personalizado (custom tokenizer) para imponer reglas propias de segmentación o forzar que ciertas cadenas se traten como tokens específicos (por ejemplo, códigos, siglas o expresiones técnicas), tal como se detalla en la documentación oficial de spaCy sobre tokenización (custom tokenizer).
+
+Al cargar un modelo en **spaCy**, se ejecuta por defecto una cadena o *pipeline* de componentes de PLN —como el etiquetador gramatical (**`tagger`**), el analizador sintáctico (**`parser`**) o el reconocedor de entidades nombradas (**`ner`**)— sobre el texto de entrada.
+
+Esta cadena puede **personalizarse** según las necesidades del análisis, por ejemplo desactivando componentes que no se necesiten (lo cual ahorra tiempo de cómputo). Al cargar el modelo mediante el parámetro `disable`, se omite la ejecución de esos componentes específicos:
+
+```python
+import spacy
+
+nlp = spacy.load("es_core_news_sm", disable=["parser"])
+doc = nlp("La compañía amplió su plantilla en Madrid.")
+
+for token in doc:
+    print(token.text, token.pos_, token.dep_)
+```
+
+Al desactivar `parser`, el pipeline se ejecuta sin el analizador de dependencias; por tanto, al procesar un texto con esta instancia de `nlp`, los tokens no recibirán etiquetas de dependencia sintáctica (`token.dep_` quedará vacío).
 
 ## Desambiguación del sentido de las palabras {#desambiguacion-del-sentido-de-las-palabras}
 
 ::: {.callout-note collapse="true"}
 ## 📖Material asociado
-* [@nlp_tema1_pres]
+* [@nlp_tema1_pres]. Apartado "Desambiguación del sentido de las palabras".
 * [@jurafsky2009speech2]. Apartado capítulo 20 "Computational Lexical Semantics". (Word Senses and Wordnet).
 * [@jurafsky2026speech3] Apartado 10.1.1 "Contextual Embeddings and Word Sense" y Capítulo 23 "Lexicons for Sentiment, Affect, and Connotation" (Word Senses and Wordnet).
 :::
@@ -606,7 +1414,7 @@ Las palabras pueden tener múltiples significados, y el significado correcto dep
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2022F2.1](../exam/2022f2/2022f2.md#1)
+[2022F2.1](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-1)
 :::
 
 La **desambiguación del sentido de las palabras** (en inglés, *word send disambiguation*, **WSD**) es el proceso de determinar el significado correcto de una palabra en un contexto específico, cuando la palabra tiene múltiples significados posibles.
@@ -624,7 +1432,7 @@ Las aplicaciones del WSD incluyen, entre otras:
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2025SO.1](../exam/2025so/2025so.md#1)
+[2025SO.1](../exam/2025so/2025so.qmd#mt-ex-2025so-1)
 :::
 
 Las técnicas o métodos de WSD se clasifican en las siguientes categorías:
@@ -654,6 +1462,13 @@ Otros ejemplos no mencionados en la asignatura son la antonimia, meronimia, holo
 
 ### WordNet {.unnumbered .unlisted}
 
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* [@nlp_tema1_pres]. Apartado "WordNet".
+* [@jurafsky2009speech2]. Apartado capítulo 20 "Computational Lexical Semantics". (Word Senses and Wordnet).
+* [@jurafsky2026speech3] Apartado 10.1.1 "Contextual Embeddings and Word Sense" y Capítulo 23 "Lexicons for Sentiment, Affect, and Connotation" (Word Senses and Wordnet).
+:::
+
 **WordNet** es una base de datos lingüística que organiza las palabras de un idioma según su significado y las relaciones que existen entre ellas. Su objetivo es ayudar a los sistemas informáticos a comprender mejor el vocabulario y el significado de las palabras.
 
 El proyecto fue originalmente desarrollado en la Universidad de Princeton para el idioma inglés y, si bien no recibe más mantenimiento, está disponible en [wordnet.princeton.edu](https://wordnet.princeton.edu/). Existen versiones alternativas de WordNet que pueden incluir otros idiomas.
@@ -682,6 +1497,8 @@ Los **glosses** son pequeñas descripciones que ayudan a comprender el significa
 
 ### WSD basada en diccionarios {#wsd-basada-en-diccionarios}
 
+La WSD se trata en ocasiones con métodos supervisados, pero con frecuencia se ayuda de diccionarios y tesauros.
+
 En la asignatura, la WSD basada en diccionarios y bases de conocimiento léxico se centra en el algoritmo de Lesk.
 
 #### WSD: algoritmo de Lesk {#wsd-algoritmo-de-lesk}
@@ -689,7 +1506,7 @@ En la asignatura, la WSD basada en diccionarios y bases de conocimiento léxico 
 ::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico
-  * [@nlp_tema1_pres]
+  * [@nlp_tema1_pres]. Apartado "WSD: algoritmo de Lesk".
 * Complementario
   * [@jurafsky2009speech2]. Apartado 20.4.1 "The Lesk Algorithm"
 :::
@@ -697,7 +1514,7 @@ En la asignatura, la WSD basada en diccionarios y bases de conocimiento léxico 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2024SO.3](../exam/2024so/2024so.md#3)
+[2024SO.3](../exam/2024so/2024so.qmd#mt-ex-2024so-3)
 :::
 
 El **algoritmo de Lesk** es un método de desambiguación del sentido de las palabras basado en diccionarios y bases de conocimiento léxico. Su objetivo es determinar el significado correcto de una palabra en un contexto específico, comparando las definiciones de los posibles sentidos de la palabra con el contexto en el que aparece.

@@ -18,11 +18,11 @@ SPDX-License-Identifier: CC-BY-4.0
   * Expresiones regulares
   * Normalización de textos
     * Normalización de palabras
-  * Distancia de edición
-  * Palabras vacías
-    * spaCy: palabras vacías
-  * Segmentación de palabras
-  * Segmentación (tokenización) de oraciones
+      * Distancia de edición
+      * Palabras vacías
+        * spaCy: palabras vacías
+    * Segmentación de palabras
+    * Segmentación (tokenización) de oraciones
   * Análisis morfológico
   * Lematización y stemming
     * Stemming
@@ -33,15 +33,15 @@ SPDX-License-Identifier: CC-BY-4.0
   * Chunking
     * Chunking con expresiones regulares
   * Análisis sintáctico
+    * Análisis de constituyentes
     * Análisis sintáctico con NTLK
-    * Técnicas frecuentes
-  * Análisis de constituyentes
     * Análisis de constituyenes: PCFGs
-  * Análisis de dependencias
-  * spaCy
-    * Token, POS tag, análisis
-    * Más detalles
-    * Personalización
+    * Técnicas frecuentes
+    * Análisis de dependencias
+  * spaCy: procesamiento lingüístico integrado
+    * spaCy: pToken, POS tag, análisis
+    * spaCy: pMás detalles
+    * spaCy: pPersonalización
   * Desambiguación del sentido de las palabras
     * WSD basada en diccionarios
     * WSD: algoritmo de Lesk
