@@ -293,7 +293,7 @@ En la siguiente tabla se muestra una representación típica a nivel de *token* 
 | `Castro` | `PROPN` | `I-NP` | `Xx` | `I-PER` |
 | `.` | `PUNCT` | `O` | `.` | `O` |
 
-![Ejemplo de clasificador secuencial basado en ventana deslizante](images/ner-clasificador-ejemplo.webp)
+![Ejemplo de clasificador secuencial basado en ventana deslizante](images/ner-clasificador-ejemplo.jpg)
 
 ### NER en NTLK
 
