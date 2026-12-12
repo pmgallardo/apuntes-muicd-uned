@@ -31,6 +31,14 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 [2022SO.5](../exam/2022so/2022so.qmd#mt-ex-2022so-5), [2022SO.6](../exam/2022so/2022so.qmd#mt-ex-2022so-6), [2024SO.6](../exam/2024so/2024so.qmd#mt-ex-2024so-6), [2026SO.5](../exam/2026so/2026so.qmd#mt-ex-2026so-5), [2026SO.6](../exam/2026so/2026so.qmd#mt-ex-2026so-6)
 :::
 
+Dentro del aprendizaje automático, la **clasificación** (aprendizaje supervisado) y el **clustering** (aprendizaje no supervisado) son técnicas fundamentales para extraer conocimiento a partir de información textual no estructurada:
+
+* **Organización lógica del texto:** ambas tareas buscan estructurar u organizar de forma lógica el contenido textual para facilitar análisis posteriores o servir como base para ellos.
+* **Representación previa:** en ambos casos, el punto de partida consiste en transformar el texto en una representación numérica o de rasgos adecuada para el algoritmo.
+* **Diferencia clave (*clustering* vs. clasificación):**
+  * **Clustering (agrupamiento):** las categorías o grupos (*clusters*) no se conocen *a priori*; se descubren mediante técnicas de **aprendizaje no supervisado** a partir de la similitud entre documentos.
+  * **Clasificación:** las clases o etiquetas están **previamente definidas** y se aprenden mediante técnicas de **aprendizaje supervisado** a partir de ejemplos etiquetados.
+
 ## Clustering {#clustering}
 
 ::: {.callout-note collapse="false"}
@@ -39,12 +47,43 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 [2020F2.5](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-5), [2020FR.5](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-5), [2026F2.6](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-6)
 :::
 
+El **clustering** parte de un conjunto de $n$ objetos (documentos) descritos mediante $p$ variables o rasgos y busca organizar dichos objetos en grupos o *clusters* sin etiquetas previas (aprendizaje no supervisado):
+
+* **Objetivo y descubrimiento de patrones:** agrupar los objetos de modo que los elementos de un mismo *cluster* sean más similares entre sí que respecto a los de otros *clusters*, descubriendo patrones latentes sin conocimiento previo de los grupos.
+* **Cohesión y separación (aislamiento):** una agrupación de calidad logra alta **cohesión** interna (objetos muy afines dentro del mismo grupo) y buen **aislamiento** externo (diferenciación clara frente al resto de grupos).
+* **Sensibilidad al criterio, rasgos y granularidad:** los mismos textos pueden agruparse según distintos criterios (temática, longitud, estructura) y niveles de granularidad (alta con pocos grupos amplios o baja con muchos grupos compactos), por lo que es clave elegir rasgos pertinentes al objetivo (palabras en agrupaciones temáticas, entidades nombradas, sintagmas, etc.), un esquema de pesado y una función de similitud o distancia (exigida explícitamente por algunos algoritmos).
+
+![Evaluación de clustering: cohesión y aislamiento](images/clustering.jpeg)
+
+Entradas, formatos matriciales y salidas del clustering:
+
+* **Entradas:** el conjunto de $n$ objetos a agrupar y, de forma opcional según el algoritmo, el número $k$ de *clusters* deseados.
+* **Formatos habituales de entrada:**
+  * **Matriz rasgo-documento (o objeto-variable) $\text{MR}_{n \times p}$:** cada fila $i \in \{1,\dots,n\}$ representa un objeto y cada columna $j \in \{1,\dots,p\}$ un rasgo, conteniendo $\text{MR}(i,j)$ el valor de la variable $j$ en el objeto $i$.
+  * **Matriz de distancias o diferencias $\text{MD}_{n \times n}$ (o de similitud):** almacena en $\text{MD}(i,j)$ la distancia o diferencia entre los objetos $i$ y $j$, obtenida directamente o a partir de la matriz de rasgos mediante una métrica de distancia o similitud.
+* **Salidas:** una partición en $k$ *clusters* de objetos y/o una estructura jerárquica de agrupación.
+
 ### Tipos
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 [2023F2.5](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-5), [2024SO.5](../exam/2024so/2024so.qmd#mt-ex-2024so-5), [2025F2.5](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-5)
 :::
+
+Según el criterio de asignación de pertenencia, la estructura resultante y el mecanismo de agrupación, los métodos de clustering se clasifican de distintas maneras:
+
+* **Asignación**
+  * **Agrupamiento duro (*hard* o exclusivo):** cada objeto pertenece o no a un *cluster* y se asigna a uno solo de forma excluyente (por ejemplo, la partición generada por *K-means*).
+  * **Agrupamiento suave (*soft* o solapado):** en lugar de realizar una asignación excluyente a un único grupo, se asigna a cada objeto un grado o probabilidad de pertenencia a uno o varios *clusters* (por ejemplo, *fuzzy K-means* o agrupamiento borroso).
+* **Estructura resultante y familias de algoritmos**
+  * **Según la estructura de los grupos:**
+    * **No jerárquicos:** devuelven los $n$ objetos repartidos en $k$ grupos independientes, sin relaciones jerárquicas explícitas entre ellos.
+    * **Jerárquicos:** organizan los $n$ objetos en una jerarquía anidada de grupos, construible de **abajo a arriba** (*aglomerativos*) o de **arriba a abajo** (*divisivos*).
+    * **Basados en modelos:** asumen que los datos proceden de modelos estadísticos o distribuciones de probabilidad estándar y buscan el ajuste más verosímil a los datos.
+
+#### Modelos de conectividad {.unnumbered .unlisted}
+
+  * **Modelos de conectividad:** parten de la idea de que los puntos más cercanos en el espacio son más similares entre sí que los más distantes; incluyen los métodos **jerárquicos** (enfoque aglomerativo —partiendo de grupos unitarios que se fusionan al crecer la distancia/umbral— o divisivo —partiendo de un único grupo que se escinde—). Son sencillos de interpretar, dependen de una elección subjetiva de la función de distancia y presentan limitaciones de escalabilidad en conjuntos muy grandes.
 
 #### Modelos de centroides {.unnumbered .unlisted}
 
@@ -53,14 +92,164 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 [2022F2.5](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-5)
 :::
 
-### Evaluación
+  * **Modelos de centroides:** son algoritmos iterativos en los que la similitud de un punto se mide por su proximidad al **centroide** (representante prototípico) de cada *cluster*. Requieren fijar de antemano el número de *clusters* $k$ (por lo que conviene contar con conocimiento previo del dominio) y convergen iterativamente hacia un óptimo local; el exponente característico de esta familia es **K-means**.
+
+#### Modelos distribucionales {.unnumbered .unlisted}
+
+  * **Modelos distribucionales:** estiman la probabilidad de que los puntos de un *cluster* procedan de una misma distribución estadística (por ejemplo, normal o gaussiana). Pueden sufrir **sobreajuste (*overfitting*)** si se ajustan en exceso a los datos de entrenamiento, perdiendo capacidad de generalización ante nuevas observaciones. Un ejemplo representativo es el ajuste mediante **maximización de expectativas (*Expectation-Maximization*, EM)** con mezclas de distribuciones gaussianas multivariantes (disponible en `scikit-learn` a través de `mixture`).
+
+#### Modelos basados en densidad {.unnumbered .unlisted}
+
+  * **Modelos basados en densidad:** identifican regiones de mayor densidad de puntos en el espacio de datos separadas por zonas de menor densidad, agrupando los puntos pertenecientes a una misma región densa sin exigir formas geométricas convexas previas. Entre los algoritmos más habituales destacan **DBSCAN** (disponible en `scikit-learn` como `sklearn.cluster.DBSCAN`) y **OPTICS**.
+
+#### Algoritmos no jerárquicos
+
+Los **algoritmos no jerárquicos** (o de partición) asumen habitualmente conocido el número de *clusters* $k$ y buscan una división de los objetos en grupos disjuntos de alta calidad:
+
+* **Planteamiento general:** se define una medida de calidad o adecuación de la partición y se busca aquella asignación de objetos que optimice dicho criterio (minimizar heterogeneidad/falta de cohesión $H(C_r)$ de cada *cluster* $C_r$, maximizar su separación $I(C_r)$ respecto al resto, o combinar ambas).
+* **Coste computacional:** hallar una partición óptima de $n$ objetos en $k$ grupos puede implicar un elevado coste computacional según el criterio elegido, y determinadas formulaciones cuando $k$ no está fijado de antemano resultan **NP-completas**.
+
+##### Partición: Algoritmos iterativos de reubicación
+
+Dentro de los algoritmos no jerárquicos de partición, los **algoritmos iterativos de reubicación** buscan dividir un conjunto de $n$ objetos en $c$ *clusters* disjuntos optimizando un criterio de calidad o competencia de la partición. Su funcionamiento se articula en dos fases fundamentales: partir de una **partición inicial** y aplicar un **conjunto de transformaciones** sucesivas sobre dicha partición hasta alcanzar un estado de equilibrio en el que ninguna modificación posible mejore el criterio de evaluación fijado.
+
+Para construir la **partición inicial** existen diversas estrategias habituales:
+
+* Asignar los objetos a los distintos *clusters* de manera aleatoria.
+* Obtener una agrupación previa mediante un método de clustering jerárquico.
+* Partir de una representación espacial de los datos, fijar $c$ puntos representativos (centros o centroides) y asignar cada objeto al centroide más cercano.
+
+A partir de esa configuración inicial, la fase de **transformaciones** refina los grupos de forma iterativa; por ejemplo, reasignando cada objeto al grupo cuyo centroide resulte más cercano y recalculando posteriormente el centroide de cada grupo. Este procedimiento sigue un esquema general bien definido:
+
+1. Seleccionar $c$ representantes (centroides) para generar una partición inicial en $c$ grupos.
+2. Para cada documento $D_i$, asignarlo al *cluster* cuyo centroide presente mayor similitud (o menor distancia).
+3. Recalcular todos los centroides a partir de los nuevos miembros asignados a cada grupo.
+4. Repetir los pasos 2 y 3 hasta que no se produzcan cambios en la partición durante toda una iteración o hasta alcanzar un número máximo de iteraciones prefijado.
+
+Los algoritmos basados en la identificación y actualización de un centroide para cada grupo reciben el nombre genérico de ***k-means* (*k*-medias) o *c-means***, existiendo numerosas variantes dentro de esta familia y de los algoritmos no jerárquicos en general (puede observarse su comportamiento visualmente mediante animaciones interactivas como la disponible en <http://alekseynp.com/viz/k-means.html>). En este contexto, el **centroide** representa la posición media de todos los puntos de un *cluster*, pudiendo distinguirse entre:
+
+* **Centroide teórico:** el punto o vector medio calculado aritméticamente a partir de todos los elementos del *cluster* (que no tiene por qué coincidir con ningún documento real de la colección).
+* **Centroide real** (también denominado *medoide* en ciertas variantes): el objeto concreto perteneciente al *cluster* que se encuentra más próximo al centroide teórico.
+
+#### Algoritmos jerárquicos
+
+Los **algoritmos jerárquicos** producen como salida una estructura anidada o jerarquía de *clusters* en lugar de una partición plana única, representación arbórea que recibe el nombre de **dendograma** (*dendrogram*). Este tipo de estructura resulta especialmente útil porque permite inspeccionar y cortar la agrupación en distintos niveles de **granularidad** o **abstracción**, admitiendo tanto estrategias **aglomerativas** (de abajo a arriba) como **divisivas** (de arriba a abajo).
+
+En la representación gráfica habitual del dendograma, el **eje $X$** sitúa los objetos agrupados, mientras que el **eje $Y$** recoge la **distancia** o **similitud** en el espacio de datos; de este modo, la altura de cada unión o bifurcación en el árbol resulta significativa, ya que refleja el grado de proximidad o disimilitud al que se fusionan o separan los distintos grupos.
+
+![Clustering jerárquico](clustering-jerarquico.jpg)
+
+La determinación del número óptimo de *clusters* puede realizarse inspeccionando directamente la estructura visual del **dendrograma**. Este valor se calcula contando el número de líneas verticales del árbol que son intersecadas por una línea horizontal trazada a través del tramo de **máxima distancia vertical** libre, es decir, el mayor intervalo vertical que puede cruzarse sin cortar ningún punto de fusión o agrupación.
+
+Por ejemplo, en un dendrograma donde la línea horizontal de corte se sitúa atravesando el mayor salto vertical disponible (como un segmento máximo $AB$) y corta cuatro ramas verticales del árbol, la elección óptima corresponderá a **$4$ *clusters***.
+
+![Dendograma](clustering-dendograma.jpg)
+
+##### Aglomerativos
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema4_pres]
+* Complementario
+  * Libro de recuperación de información de Stanford / Manning, Raghavan y Schütze. Apartado [Hierarchical Agglomerative Clustering (HAC)](https://nlp.stanford.edu/IR-book/html/htmledition/hierarchical-agglomerative-clustering-1.html)
+:::
+
+Los métodos de **clustering jerárquico aglomerativo** (*Hierarchical Agglomerative Clustering*, *HAC*) parten de una situación inicial en la que existen tantos *clusters* como objetos (cada objeto constituye un grupo unitario) y van fusionando iterativamente los grupos más similares según el criterio o medida adoptada, hasta que todos los elementos quedan reunidos en un único *cluster* raíz. En los algoritmos más habituales, en cada etapa se fusionan pares de *clusters*, generando así **árboles binarios** de agrupación.
+
+Para agrupar conjuntos en lugar de puntos aislados, la noción de distancia entre objetos individuales se extiende a la distancia entre subconjuntos o *clusters*, dando lugar a la denominada **métrica de enlace o de conexión** (*linkage metric*):
+
+$$d(C_1, C_2) = \text{operación}\{d(x, y) \mid x \in C_1,\; y \in C_2\}$$
+
+Entre las principales métricas de enlace destacan:
+
+* **Enlace simple (*single link*):** la operación es el **mínimo** de las distancias entre pares de elementos de ambos *clusters* (distancia entre los miembros más cercanos de $C_1$ y $C_2$).
+* **Enlace promedio (*average link*):** la operación es el **promedio** (media) de las distancias entre todos los pares formados por un elemento de $C_1$ y otro de $C_2$.
+* **Enlace completo (*complete link*):** la operación es el **máximo** de las distancias entre pares de elementos de ambos *clusters* (distancia entre los miembros más alejados de $C_1$ y $C_2$).
+
+
+El procedimiento algorítmico general del *clustering* jerárquico aglomerativo sigue los siguientes pasos:
+
+1. Calcular la **matriz de distancias** entre todos los objetos y tratar cada objeto inicial como un *cluster* independiente.
+2. Localizar el par de *clusters* más similares (en las primeras iteraciones, los objetos o grupos más próximos), fusionarlos en un único *cluster* y **actualizar la matriz de distancias** para reflejar la nueva agrupación.
+3. Si únicamente resta un *cluster* global, detener el algoritmo; en caso contrario, regresar al **paso 2**.
+
+##### Divisivos
+
+A diferencia del enfoque aglomerativo, los métodos de **clustering jerárquico divisivo** (*top-down* o de arriba abajo) siguen el recorrido inverso sobre la jerarquía:
+
+* Parten de un **único *cluster* raíz** que agrupa a todos los objetos de la colección.
+* En cada iteración, seleccionan un *cluster* y lo dividen (habitualmente en **dos subgrupos**, generando árboles binarios, aunque la partición binaria no siempre resulta adecuada en todos los dominios).
+* El proceso continúa hasta que cada *cluster* queda reducido a un único objeto (hoja del árbol).
+
+Comparativa frente al enfoque aglomerativo y ventajas:
+
+La estrategia divisiva presenta diferencias sustanciales respecto a la aglomerativa:
+
+* **Complejidad conceptual:** suele ser conceptualmente más compleja, ya que dividir un grupo exige emplear un segundo algoritmo o criterio de partición para decidir cómo escindir los elementos.
+* **Eficiencia con jerarquías parciales:** resulta más eficiente cuando no interesa desplegar la jerarquía completa hasta las hojas individuales, sino detener la división en un nivel intermedio de granularidad.
+* **Visión global frente a local:** mientras que los métodos aglomerativos toman decisiones iniciales guiados por proximidades locales sin contemplar aún el conjunto global, los algoritmos divisivos disponen de la **información completa sobre la distribución global** al realizar las particiones de alto nivel.
+
+Esquema general del algoritmo divisivo:
+
+El funcionamiento iterativo de un método jerárquico divisivo puede sintetizarse en tres pasos:
+
+1. **Seleccionar un *cluster* para dividir**, recurriendo por ejemplo a alguna de estas alternativas:
+   * Elegir el *cluster* que contenga mayor número de objetos.
+   * Elegir el *cluster* cuya división permita optimizar una función criterio determinada.
+2. **Particionar el *cluster* seleccionado**, normalmente dividiéndolo en $2$ subgrupos.
+3. Si aún existen *clusters* formados por más de $1$ objeto, volver al **paso 1**; en caso contrario, finalizar.
+
+#### Topic model
+
+Un **modelo de temas** (*Topic Model*) es un modelo estadístico orientado a descubrir los «temas» latentes sobre los que trata una colección de documentos, permitiendo también realizar tareas de *clustering*. Parte del supuesto de que, cuando un documento aborda un tema determinado, las palabras vinculadas a ese tema aparecerán con frecuencias distintas según su grado de asociación temática. Dado que un mismo texto puede tratar múltiples asuntos, cada documento puede modelarse como una composición en distintas proporciones (por ejemplo, un $X\%$ de un tema, un $Y\%$ de otro, etc.), identificando tanto los temas globales del corpus como la proporción temática concreta de cada documento.
+
+##### LDA
+
+*Latent Dirichlet Allocation* (LDA) [Blei et al., 2003]
+
+Dentro de esta familia, ***Latent Dirichlet Allocation* (LDA)** [Blei et al., 2003] constituye uno de los modelos estadísticos generativos más habituales para el modelado de temas:
+
+* **Modelo generativo y mixtura temática:** concibe cada documento como una mixtura de varios temas latentes y estima la distribución de temas asociada a cada documento.
+* **Polisemia y coocurrencia temática:** una misma palabra puede pertenecer a distintos temas con diferentes probabilidades y rodeada de distintas palabras vecinas según el tema.
+* **Parámetro de entrada y recursos:** requiere fijar de antemano el número de temas o grupos a extraer. Como recursos complementarios, se señala la videoclase de uno de sus autores en <http://videolectures.net/mlss09uk_blei_tm/> y guías prácticas para su implementación con *Gensim* (como la disponible en <https://www.machinelearningplus.com/nlp/topic-modeling-gensim-python/>).
+
+### Evaluación {#clustering-evaluacion}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 [2023SO.6](../exam/2023so/2023so.qmd#mt-ex-2023so-6), [2025SO.5](../exam/2025so/2025so.qmd#mt-ex-2025so-5)
 :::
 
+Para valorar la calidad de los resultados obtenidos en *clustering*, se distinguen dos grandes familias de métricas de evaluación: **medidas internas (o intrínsecas)** y **medidas externas (o extrínsecas)**.
+
+#### Medidas internas o intrínsecas
+
+Las **medidas internas o intrínsecas** evalúan la agrupación recurriendo únicamente a los propios datos y objetos agrupados, sin información externa de referencia. Por lo general, otorgan mejores puntuaciones a las particiones que logran alta similitud o cohesión dentro de cada *cluster* y baja similitud o buena separación entre *clusters* distintos.
+
+* **Ventajas:** permiten comparar distintos algoritmos de *clustering* y estimar el número óptimo de *clusters* a partir exclusivamente de la estructura de los propios datos, sin necesidad de etiquetas o referencias adicionales.
+* **Limitaciones y sesgos:** presentan como inconveniente que una puntuación interna elevada no garantiza necesariamente utilidad práctica o eficacia en la aplicación final para el usuario; además, suelen estar sesgadas hacia algoritmos que comparten el mismo modelo geométrico o función de optimización (como *k-means*).
+* **Ejemplos habituales:** métricas centradas en cohesión y separación de grupos, tales como el **índice de Silhouette** (<https://en.wikipedia.org/wiki/Silhouette_(clustering)>) y el **índice de Davies–Bouldin** (<https://en.wikipedia.org/wiki/Davies%E2%80%93Bouldin_index>).
+
+#### Medidas externas o extrínsecas
+
+Las **medidas externas o extrínsecas** miden el grado de concordancia entre los *clusters* generados por el algoritmo y una partición de referencia o *gold standard* (o *benchmark*). Idealmente, este *gold standard* es elaborado por varios jueces humanos con un elevado nivel de acuerdo entre anotadores, permitiendo cuantificar qué tan bien se ajusta la salida algorítmica a los grupos de referencia.
+
+* **Disponibilidad de referencia:** el principal inconveniente práctico es que las colecciones *gold standard* son escasas y no cubren todos los dominios o aplicaciones del *clustering* debido al alto coste y esfuerzo que implica anotar manualmente las agrupaciones.
+* **Métricas basadas en precisión, cobertura y medida-$F$:** se emplean **precisión**, **cobertura (*recall*)** y su media armónica (**medida-$F$**), pudiendo agregarse los resultados en escenarios multiclase de dos modos:
+  * ***Microaveraging*:** calcula los indicadores a partir de la suma global de todos los valores individuales (aciertos, falsos positivos y falsos negativos) en el conjunto.
+  * ***Macroaveraging*:** calcula primero los valores por categoría o grupo y obtiene después el promedio total entre ellas.
+* **Índice de Rand ajustado (*Adjusted Rand Index*, ARI):** mide la similitud entre dos particiones o asignaciones de forma ajustada por azar, siendo invariante frente a permutaciones en las etiquetas o identificadores de los *clusters* (<https://en.wikipedia.org/wiki/Rand_index>).
+
 ### Herramientas
+
+* [Algoritmos de clustering en Python](https://machinelearningmastery.com/clustering-algorithms-with-python/)
+* [CLUTO](http://glaros.dtc.umn.edu/gkhome/views/cluto/)
+* [Carrot](https://carrotsearch.com/)
+* [Weka](https://www.cs.waikato.ac.nz/ml/weka/)
+* [jLDADMM](https://sourceforge.net/projects/jldadmm/): paquete Java para *topic model* en textos medianos y cortos.
+* [Text Mining Tools and Methods de Illinois Library](https://guides.library.illinois.edu/c.php?g=405110&p=2757864)
+* [Twitter-LDA](https://github.com/minghui/Twitter-LDA): algoritmo LDA orientado a textos cortos e informales.
 
 ## Clasificación {#clasificacion}
 
@@ -68,6 +257,26 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 ## 🎯Pregunta de exámen
 [2023SO.5](../exam/2023so/2023so.qmd#mt-ex-2023so-5), [2024F2.6](../exam/2024f2/2024f2.qmd#mt-ex-2024f2-6), [2026F2.5](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-5)
 :::
+
+La **clasificación automática de documentos** consiste en asignar a un documento —o a un fragmento del mismo— una etiqueta correspondiente a un conjunto, grupo o categoría previamente definido. En términos formales, dado un conjunto de categorías predeterminadas $C = \{c_1, c_2, \dots, c_j\}$ y un documento $d_j$, un sistema de clasificación busca determinar la pertenencia de cada par $(d_j, c_i)$ (habitualmente mediante una decisión booleana $\text{T}$/*true* o $\text{F}$/*false* en clasificación binaria/multietiqueta, o eligiendo la categoría más probable en clasificación multiclase).
+
+Desde los años 90, este ámbito se apoya fundamentalmente en el **Aprendizaje Automático Supervisado** (*supervised machine learning*), cuyo objetivo es inducir las reglas o características que debe satisfacer un texto para pertenecer a cada categoría a partir de una colección inicial de documentos ya clasificados (etiquetados).
+
+Descriptores de clase, aprendizaje y partición del corpus:
+
+El proceso de construcción y validación de un clasificador se articula en torno a los siguientes elementos clave:
+
+* **Descriptor de clase:** reúne las características o patrones distintivos que debe cumplir un documento para ser asignado a una clase concreta.
+* **Flujo de entrenamiento y clasificación:** tras representar los documentos y aprender los descriptores de cada categoría durante la fase de entrenamiento, el sistema conforma un **clasificador** capaz de categorizar documentos nuevos no vistos.
+* **Importancia del volumen de datos etiquetados:** es necesario contar con ejemplos de entrenamiento para cada categoría; por lo general, a mayor cantidad de documentos etiquetados, mayor información disponible y mejor aprendizaje esperado (siempre que la calidad y representatividad de las etiquetas sean adecuadas).
+* **Aprendizaje semisupervisado:** aprovecha también datos no etiquetados para refinar una estimación o modelo inicial construido a partir de los ejemplos etiquetados disponibles.
+* **División del corpus:** el aprendizaje supervisado y semisupervisado divide habitualmente el corpus en, al menos, dos subconjuntos diferenciados:
+  * **Subcolección de entrenamiento (*training set*):** empleada para estudiar las características de cada clase, extraer los descriptores correspondientes y ajustar el clasificador.
+  * **Subcolección de prueba o *test* (*test set*):** reservada para evaluar objetivamente la capacidad de generalización y la calidad del clasificador ya entrenado.
+
+En el marco del aprendizaje semisupervisado, suele situarse la **supervisión distante** (*distant supervision*), un término ya introducido en el tema 2. Este enfoque parte de un conjunto de entrenamiento etiquetado habitualmente reducido junto con una colección mucho mayor de documentos sin etiquetar. A ello se suma un **operador externo** —como una regla, una heurística o una base de conocimiento— que asigna etiquetas a una muestra de los documentos no etiquetados, asumiendo de partida que este etiquetado automático introducirá **ruido** (errores). Finalmente, el algoritmo de clasificación se entrena combinando ambos conjuntos etiquetados para predecir la etiqueta de nuevos ejemplos.
+
+En **minería de textos**, la clasificación automática supervisada se aplica a una amplia variedad de tareas, entre las que destacan el reconocimiento y clasificación de entidades nombradas, el etiquetado morfosintáctico y sintáctico, la desambiguación del sentido de las palabras, el análisis de sentimientos (identificación de la polaridad), la clasificación temática de documentos, la detección de *spam* y el filtrado de documentos, entre otras.
 
 ### Tipos
 
@@ -77,6 +286,26 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 [2020F2.6](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-6), [2025SO.6](../exam/2025so/2025so.qmd#mt-ex-2025so-6)
 :::
 
+La clasificación automática de documentos admite distintas taxonomías según el número de etiquetas asignables, el tipo de salida producida o el alcance de las características empleadas:
+
+* Clasificación Singlelabel / multilabel
+* Clasificación hard / ranking classification
+* Clasificación fastfeature / fullfeature classification
+
+#### Clasificación Singlelabel / multilabel
+
+Se habla de **clasificación *singlelabel* (monoetiqueta)** cuando cada documento de la colección debe recibir una y solo una categoría asignada de entre las disponibles. Un caso particular de este enfoque es la **clasificación binaria**, que asigna un valor $\text{T}$ o $\text{F}$ a cada documento (por ejemplo, en polaridad positiva o negativa, asignar $\text{T}$ si el texto es positivo y $\text{F}$ en caso contrario).
+
+Por su parte, en la **clasificación *multilabel* (multietiqueta)** un mismo documento puede asociarse a un número variable de categorías, desde $0$ hasta el total de clases existentes. La lógica binaria también puede aplicarse aquí asignando un valor $\text{T}$ o $\text{F}$ a cada par documento-categoría.
+
+#### Clasificación hard / ranking classification
+
+Para determinar la relación entre un documento y las categorías, el sistema puede optar por decidir directamente si el documento pertenece o no a cada categoría (**hard classification**), devolviendo un conjunto no ordenado de documentos asociados a cada clase, o bien ordenar las categorías según el grado de adecuación o afinidad del documento a cada una (**ranking classification**).
+
+#### Clasificación fastfeature / fullfeature classification
+
+Atendiendo a la procedencia de la información utilizada durante el proceso de clasificación, se distingue entre **fastfeature classification**, cuando únicamente se consideran rasgos internos del propio documento sin recurrir a información externa, y **fullfeature classification**, cuando se incorporan características adicionales externas al documento, como por ejemplo el texto ancla de los enlaces salientes.
+
 ### Algoritmos
 
 ::: {.callout-note collapse="false"}
@@ -85,6 +314,88 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 [2025F2.1](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-1)
 :::
 
+Algoritmos de clasificación tratados en la asignatura:
+
+- [Clasificadores probabilísticos (Naïve Bayes)](#clasificador-probabilistico-naive-bayes)
+- Árboles de decisión
+- Máquinas de vectores de soporte (Support Vector Machine)
+- Basados en redes neuronales artificiales
+- Basados en aprendizaje profundo
+
+#### Clasificadores probabilísticos (Naïve Bayes) {#clasificador-probabilistico-naive-bayes}
+
+#### Clasificador probabilístico *Naïve Bayes*
+
+El clasificador **Naïve Bayes** se fundamenta en la teoría de la decisión de Bayes y en el cálculo de probabilidades condicionadas. Desde este enfoque, el problema de la clasificación se reduce a estimar las **probabilidades *a posteriori*** de cada clase $c_k$ dado un documento $\vec{d_j}$, eligiendo finalmente aquella categoría que maximice dicha probabilidad.
+
+Aplicando el teorema de Bayes, la probabilidad *a posteriori* de la clase $c_k$ dado el documento $\vec{d_j}$ se expresa como:
+
+$$P(c_k \mid \vec{d_j}) = \frac{P(c_k) \, P(\vec{d_j} \mid c_k)}{P(\vec{d_j})}$$
+
+Para evaluar esta expresión es necesario estimar previamente la probabilidad *a priori* de cada clase $P(c_k)$, la probabilidad *a priori* del documento $P(\vec{d_j})$ (constante respecto a las distintas clases) y la probabilidad condicionada del documento dada una clase $P(\vec{d_j} \mid c_k)$. Al asumir el principio de **independencia condicional entre rasgos** (*naïve*), la verosimilitud de un documento dada una clase se descompone como el producto de las probabilidades condicionadas de cada rasgo $t_i$ presente en el documento:
+
+$$P(c_k \mid \vec{d_j}) \propto P(c_k) \prod_{i=1}^{N_j} P(t_i \mid c_k)$$
+
+donde $N_j$ representa el número de rasgos presentes en $\vec{d_j}$. La diferencia entre las distintas variantes de *Naïve Bayes* reside precisamente en la función estadística empleada para estimar la probabilidad condicional de cada rasgo respecto a una clase, $P(t_i \mid c_k)$, siendo las distribuciones **gaussianas** y **multinomiales** algunas de las más utilizadas en la literatura.
+
+#### Árboles de decisión
+
+Un **árbol de decisión** es un modelo predictivo jerárquico en el que los nodos internos representan términos o rasgos, las ramas salientes reflejan los pesos o condiciones asociadas a dichos rasgos —formando conjunciones de características a lo largo de cada camino— y las hojas se corresponden con las categorías o etiquetas de clase. Para clasificar un documento, el árbol se recorre de arriba a abajo desde la raíz hasta alcanzar una hoja, momento en el que se asigna la categoría correspondiente.
+
+Cuando la variable objetivo toma valores continuos (habitualmente números reales) en lugar de categorías discretas, estos modelos se denominan **árboles de regresión**. Entre los algoritmos clásicos y más conocidos de esta familia destacan **ID3** (*Iterative Dichotomiser 3*), **C4.5** (sucesor de ID3), **CART** (*Classification And Regression Tree*), **CHAID** (*Chi-square Automatic Interaction Detection*) y **MARS**.
+
+#### Máquinas de vectores de soporte (Support Vector Machine - SVM)
+
+Introdujo las **máquinas de vectores de soporte** (*SVM*) en la clasificación automática de textos Thorsten Joachims. Estos modelos operan en un espacio vectorial de dimensión $|T|$, donde $|T|$ es el número de términos presentes en la colección, buscando para cada categoría una **hipersuperficie de decisión** que separe los ejemplos positivos de los negativos. Para determinar dicha frontera se apoyan en un subconjunto crítico de ejemplos de entrenamiento denominados **vectores de soporte**, eligiendo de entre todas las hipersuperficies posibles aquella que maximiza el **margen** entre clases.
+
+Cuando las categorías no son linealmente separables en el espacio original de dimensión $|T|$, las *SVM* recurren a una **función de *kernel*** para proyectar implícitamente los datos hacia un espacio de mayor dimensionalidad $|T'| > |T|$ donde sí resulten linealmente separables. Entre las funciones de *kernel* más habituales se encuentran:
+
+* **Lineal:** $K(x_i, x_j) = x_i^T \cdot x_j$
+* **Polinomial:** $K(x_i, x_j) = (\gamma \cdot x_i^T \cdot x_j + r)^d$, con $\gamma > 0$
+* **Base radial (*Radial Basis Function*, RBF):** $K(x_i, x_j) = e^{-\gamma \cdot \|x_i - x_j\|^2}$, con $\gamma > 0$
+* **Sigmoidea:** $K(x_i, x_j) = \tanh(\gamma \cdot x_i^T \cdot x_j + r)$[cite: 10]
+
+En estas expresiones, $r$, $d$ y $\gamma$ son parámetros configurables para cada *kernel*, donde $d$ toma un valor entero y los restantes son números reales[cite: 10].
+
+#### Basados en redes neuronales artificiales
+
+Las **redes neuronales artificiales** (*Artificial Neural Networks*, ANN) constituyen una familia de modelos computacionales de reconocimiento de patrones ampliamente empleada en tareas de clasificación y regresión. Están formadas por unidades o **neuronas** interconectadas mediante enlaces que transmiten señales: cada neurona recibe valores reales, los multiplica por **pesos** que pueden incrementar o inhibir la activación de las neuronas siguientes y aplica una **función de activación** (no lineal, limitadora o de umbral) antes de propagar la salida. Al organizar estas neuronas en múltiples capas, la información de entrada se transforma progresivamente hasta generar los valores de salida, permitiendo modelar relaciones muy complejas.
+
+Desde el punto de vista teórico, una red neuronal cuenta con capacidad de aproximación universal para aprender la forma de cualquier función, siempre que disponga de la arquitectura y la potencia computacional suficientes. Entre los modelos y algoritmos más representativos de este ámbito se encuentran el **Perceptron**, los **Multilayer Perceptrons (MLP)**, el entrenamiento mediante **Back-Propagation** y **Stochastic Gradient Descent**, las **Hopfield Networks** y las **Radial Basis Function Networks (RBFN)** (referencia general: <https://es.wikipedia.org/wiki/Red_neuronal_artificial>).
+
+##### Deep learning
+
+Los métodos de **aprendizaje profundo** (*Deep Learning*) representan una evolución moderna de las redes neuronales artificiales que aprovecha las capacidades computacionales actuales para entrenar arquitecturas profundas, mucho más grandes y complejas, compuestas por múltiples capas de procesamiento.
+
+Modelos y arquitecturas más habituales de aprendizaje profundo:
+
+* Convolutional Neural Network (CNN)
+* Recurrent Neural Networks (RNNs)
+* Long Short-Term Memory Networks (LSTMs)
+* Stacked Auto-Encoders
+* Deep Boltzmann Machine (DBM)
+* Deep Belief Networks (DBN)
+
+###### Transformers
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema4_pres]
+* Complementario
+  * [Tutorial sobre los *transformers* y su uso en Python en tareas de PLN](https://huggingface.co/learn/nlp-course/chapter1/1) 
+:::
+
+Los **Transformers** son arquitecturas de aprendizaje profundo construidas en torno a codificadores (*encoders*) y decodificadores (*decoders*) que incorporan una capa especializada de **auto-atención** (*self-attention*). Este mecanismo permite identificar qué partes de una secuencia resultan más relevantes y modelar relaciones contextuales entre palabras evaluando en memoria «todos contra todos los *tokens*» para calcular puntuaciones de atención. Mientras el **codificador** procesa la secuencia de entrada y la resume en un vector de contexto de longitud fija, el **decodificador** recorre los pasos temporales de salida apoyándose en ese contexto para generar la secuencia objetivo. A diferencia de arquitecturas previas como las *LSTM*, los *Transformers* superan las dificultades para retener secuencias extensas, operan sobre el texto de forma independiente al orden posicional directo mediante las capas de atención —lo que resulta muy eficaz para fenómenos complejos como la **correferencia**— y permiten un alto grado de **paralelización** sobre *GPUs*.
+
+Al emplear el codificador y el decodificador de forma independiente o combinada, surgen distintas familias de modelos:
+
+* **Modelos solo codificador (*encoder-only*, como BERT, DistilBERT o RoBERTa):** denominados modelos de **autocodificación** (*auto-encoding*), suelen utilizar atención **bidireccional** y resultan idóneos para tareas que exigen comprender la secuencia completa, como la clasificación de oraciones o el reconocimiento de entidades nombradas.
+* **Modelos solo decodificadores (*decoder-only*, como GPT, GPT-2, Transformer XL o modelos conversacionales como ChatGPT):** conocidos como modelos **autorregresivos** (*auto-regressive*), en cada paso restringen la atención únicamente a los *tokens* anteriores, lo que los hace especialmente adecuados para tareas generativas como la generación de texto.
+* **Modelos codificador-decodificador o secuencia a secuencia (*seq2seq*, como BART, mBART, Marian o T5):** combinan ambas componentes y son apropiados para tareas generativas condicionadas a una entrada dada, como la traducción automática o la generación de resúmenes.
+
+Los modelos *Transformer* preentrenados se entrenan inicialmente como modelos de lenguaje sobre grandes volúmenes de texto en crudo mediante **aprendizaje autosupervisado** (*self-supervised learning*), donde la señal o el objetivo de aprendizaje se deriva automáticamente de los propios datos de entrada sin requerir anotaciones manuales. Aunque este proceso otorga una «comprensión estadística» de la lengua, puede resultar insuficiente para resolver directamente tareas concretas. Por ello, se recurre al **aprendizaje por transferencia** mediante **ajuste fino (*fine-tuning*) supervisado**, partiendo del modelo general preentrenado y realizando un entrenamiento adicional sobre un conjunto de datos anotado específico para la tarea objetivo (por ejemplo, clasificación). Entrenar a gran escala un *Large Language Model* (*LLM*) exige, no obstante, cantidades muy elevadas de datos y recursos computacionales.
+
 ### Evaluación (clasificación)
 
 ::: {.callout-note collapse="false"}
@@ -92,6 +403,29 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 
 [2020FR.6](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-6)
 :::
+
+Para evaluar un sistema de clasificación automática, se contrasta la salida producida por el modelo frente a un conjunto de referencia o *gold standard*[cite: 11]. A partir de una **tabla de contingencia** (matriz de confusión) se definen las funciones de evaluación generales aplicables a cualquier clasificador[cite: 11]:
+
+| | Datos Positivos | Datos Negativos |
+| :--- | :---: | :---: |
+| **Asignaciones Positivas** | $\text{TP}$ | $\text{FP}$ |
+| **Asignaciones Negativas** | $\text{FN}$ | $\text{TN}$ |
+[cite: 11]
+
+Donde se distinguen cuatro casos elementales:
+
+* **$\text{TP}$ (verdaderos positivos):** instancias positivas asignadas correctamente como positivas.
+* **$\text{TN}$ (verdaderos negativos):** instancias negativas asignadas correctamente como negativas.
+* **$\text{FP}$ (falsos positivos):** instancias negativas asignadas erróneamente como positivas.
+* **$\text{FN}$ (falsos negativos):** instancias positivas asignadas erróneamente como negativas.[cite: 11]
+
+Entre las métricas básicas derivadas de esta tabla figuran la **exactitud (*accuracy*)**, denotada como $\hat{A}$, y el **error**, denotado como $\hat{E}$, definidas mediante las siguientes expresiones[cite: 11]:
+
+$$\hat{A} = \frac{(\text{TP} + \text{TN})}{(\text{TP} + \text{TN} + \text{FP} + \text{FN})}$$
+
+$$\hat{E} = 1 - \hat{A} = \frac{(\text{FP} + \text{FN})}{(\text{TP} + \text{TN} + \text{FP} + \text{FN})}$$[cite: 11]
+
+Asimismo, en la evaluación de sistemas de clasificación se emplean habitualmente la **Precisión**, la **Cobertura** (*recall*) y la **medida-$F$**.
 
 Medidas utilizadas para la evaluación de la clasificación:
 
@@ -107,17 +441,31 @@ Medidas utilizadas para la evaluación de la clasificación:
 [2026SO.5](../exam/2026so/2026so.qmd#mt-ex-2026so-5)
 :::
 
-En el contexto de la clasificación, la **exactitud** $\hat{A}$ (en inglés, *accuracy*) se calcula con la fórmula:
+En el contexto de la clasificación binaria, la **exactitud** $\hat{A}$ (en inglés, *accuracy*) se calcula con la fórmula:
 
 $$\hat{A} = \frac{TP + TN}{TP + TN + FP + FN}$$
 
-La exactitud se presentó también en el [tema 1]() con una fórmula más simple.
+La exactitud se presentó también en el [tema 1](1.qmd).
 
 El **error** $\hat{E}$ se representa con la fórmula:
 
 $$\hat{E} = 1 - \hat{A} = \frac{FP + FN}{TP + TN + FP + FN}$$
 
 ## Herramientas clustering y clasificación
+
+* [Lista de software para minería de textos](https://en.wikipedia.org/wiki/List_of_text_mining_software)
+* En Data Mining Free Tools hay una Listado de herramientas de data mining que incuyen
+algoritmos de clasificación supervisada (https://sci2s.ugr.es/keel/links.php#sub10)
+* Top 27 Free Software fot Text Analysis, text Mining, Text Analytics
+(https://www.predictiveanalyticstoday.com/top-free-software-for-text-analysis-text-mining-text-
+analytics/)
+* Librerías para clustering y clasificación: Matlab, R, Weka, Gensim, scikit-learn
+* Plataformas de deep learning:
+  * [TensorFlow](https://www.tensorflow.org/) 
+  * [Keras](https://keras.io/). Redes neuronales en Python, funciona con TensorFlow (y quizás CNTK y Theano).
+  * [PyTorch](https://pytorch.org/)
+  * [Transformers](https://huggingface.co/transformers/)
+  * [GPT-2](https://openai.com/blog/gpt-2-1-5b-release/)
 
 ## Bibliografía
 

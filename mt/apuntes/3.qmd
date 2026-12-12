@@ -30,6 +30,19 @@ SPDX-License-Identifier: CC-BY-4.0
 Este capítulo está organizado empleando la misma estructura que la presentación del @nlp_tema3_pres.
 
 ## Conceptos preliminares
+
+## Representación de documentos
+
+### Conceptos preliminares
+
+Para que los algoritmos de minería de textos y procesamiento del lenguaje natural puedan operar sobre un documento, es necesario transformar el texto bruto en una representación estructurada mediante la extracción de sus **características o rasgos** (*features*).
+
+* **Diversidad de formatos de representación:** un mismo contenido textual puede modelarse a distintos niveles de abstracción, tales como secuencias o cadenas de caracteres, unidades léxicas (*tokens* o palabras), árboles o estructuras sintácticas, grafos de relaciones o representaciones lógicas basadas en predicados.
+* **Fidelidad al contenido:** la representación elegida debe preservar la información semántica y estructural relevante para descubrir el conocimiento buscado en cada caso.
+* **Adecuación algorítmica:** debe ajustarse al formato de entrada, las suposiciones y los requisitos computacionales de los modelos o algoritmos posteriores.
+* **Dependencia de la tarea y el dominio:** distintas tareas de minería de textos (clasificación, agrupamiento, recuperación de información, extracción) y distintos géneros o dominios textuales pueden exigir esquemas de representación diferentes.
+* **Referencia clásica:** el trabajo de Hotho et al. (2005) sienta las bases conceptuales de la minería de textos y sistematiza los principales modelos de representación documental.
+
 ## Modelos de representación
 
 ::: {.callout-note collapse="false"}
@@ -37,6 +50,30 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 
 [2020F2.4](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-4), [2023SO.4](../exam/2023so/2023so.qmd#mt-ex-2023so-4), [2024SO.4](../exam/2024so/2024so.qmd#mt-ex-2024so-4), [2026F2.4](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-4)
 :::
+
+Entre los modelos de representación de documentos más habituales en minería de textos y procesamiento del lenguaje natural destacan:
+
+* **Modelo del espacio vectorial (*Vector Space Model*, VSM):** representa los documentos y consultas como vectores en un espacio geométrico a partir de sus términos o rasgos y sus pesos asociados.
+* **Modelo probabilístico de tópicos (*Probabilistic Topic Model*):** modela los documentos como mezclas probabilísticas de temas latentes, donde cada tema es a su vez una distribución de probabilidad sobre el vocabulario.
+* **Modelo estadístico del lenguaje (*Statistical Language Model*):** estima la probabilidad de aparición de secuencias de palabras o unidades lingüísticas en un corpus.
+* **Modelos semánticos vectoriales (*Vector Semantic Models*):** representan palabras o unidades textuales en espacios vectoriales densos donde la geometría captura relaciones semánticas y contextuales.
+
+En el desarrollo de este tema el foco principal se sitúa en el **modelo del espacio vectorial** y en los **modelos semánticos vectoriales**, complementándose con nociones básicas del resto de enfoques.
+
+Definición formal de un modelo vectorial de documentos:
+
+Un modelo de representación vectorial de documentos puede formalizarse mediante la cuádrupla $\langle X, B, \mu, F \rangle$:
+
+* **$X$ (Vocabulario):** conjunto de objetos o cadenas (como *tokens*, palabras o $n$-gramas) que conforman el vocabulario del espacio de representación.
+* **$B$ (Álgebra):** estructura algebraica que generaliza y regula las operaciones y relaciones entre los objetos del espacio.
+* **$\mu$ (Métrica o función de medida):** función que cuantifica la distancia (o similitud) entre objetos o vectores.
+* **$F$ (Función de pesado):** función que asigna a cada objeto o rasgo su proyección o peso sobre la recta real ($\mathbb{R}$).
+
+Principios operativos del enfoque vectorial:
+
+* **Documentos como conjuntos de rasgos pesados:** cada documento se modeliza a partir de un conjunto de rasgos textuales (cadenas de caracteres, *tokens*, palabras, $n$-gramas, etc.) que pueden ponderarse individualmente según su relevancia.
+* **Representación en un espacio euclídeo y similitud semántica:** los documentos se proyectan como vectores en un espacio euclídeo, de modo que medir la distancia o el ángulo entre vectores permite estimar su similitud como aproximación a su cercanía semántica.
+* **Elección de la métrica $\mu$:** para evaluar distancias o similitudes entre vectores pueden emplearse distintas funciones $\mu$; la **distancia euclídea** y la **similitud del coseno** figuran entre las más extendidas, junto con otras alternativas según la tarea y la naturaleza de los datos.
 
 ### Vectorial
 
@@ -54,22 +91,118 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
   * [@jurafsky2026speech3]. Apartado 11.1.1 "Representing documents as vectors" (Representación de documentos como vectores).
 :::
 
+Un modelo vectorial de documentos puede formalizarse mediante la cuádrupla $\langle X, B, \mu, F \rangle$, donde cada componente cumple un papel específico en la construcción del espacio y en la comparación de textos:
+
+* **$X$ (Vocabulario):** conjunto de objetos o cadenas (como *tokens*, palabras o $n$-gramas) que definen el espacio de rasgos.
+* **$B$ (Álgebra):** estructura algebraica que generaliza y regula las relaciones y operaciones sobre dichos objetos.
+* **$\mu$ (Métrica o función de medida):** función que determina la distancia o similitud entre elementos o vectores.
+* **$F$ (Función de pesado):** función que proyecta cada objeto del espacio sobre la recta real ($\mathbb{R}$) asignándole un peso numérico.
+
+En la práctica, cada documento se modeliza como un conjunto de rasgos textuales (cadenas de caracteres, *tokens*, palabras, $n$-gramas, etc.) que pueden ponderarse de forma individual:
+
+* **Proyección geométrica y cercanía semántica:** los documentos se representan como vectores dentro de un espacio euclídeo, de modo que calcular la distancia o el ángulo entre dos vectores permite estimar su similitud como aproximación a su cercanía semántica.
+* **Selección de métricas ($\mu$):** para medir distancias o similitudes pueden emplearse distintas funciones $\mu$, destacando por su uso extendido la **distancia euclídea** y la **similitud del coseno**, junto con otras métricas alternativas según el problema.
+
+![Modelo de representación vectorial](modelo-representacion-vectorial.jpg)
+
+Modelo del espacio vectorial (VSM) [Salton, 1975]:
+
+El **modelo del espacio vectorial** (*Vector Space Model*, VSM), propuesto por Gerard Salton en 1975, establece un marco algebraico para representar textos como vectores numéricos a partir de sus términos constitutivos:
+
+* **Principio de independencia entre rasgos:** se asume que los rasgos o términos que aparecen en un mismo texto son estadísticamente independientes entre sí y pueden cuantificarse de manera individual.
+* **Invariancia respecto al orden:** no se considera el orden secuencial ni la estructura sintáctica en que aparecen los rasgos; el contenido semántico de un documento se aproxima mediante la combinación aditiva de los rasgos que contiene.
+* **Compromiso entre rigor lingüístico y eficiencia:** aunque estas hipótesis simplifican en exceso la naturaleza del lenguaje natural, reducen drásticamente la complejidad computacional sin degradar de forma sustancial el rendimiento en numerosas tareas de recuperación y minería de textos.
+
+Formulación matemática del documento como vector:
+
+Cada término o rasgo $i$ del vocabulario ($i = 1, \dots, n$) se asocia a un vector de la base canónica $\vec{t_i}$:
+
+$$\vec{t_1} = (1, 0, \dots, 0), \quad \vec{t_i} = (0, \dots, 1, \dots, 0), \quad \vec{t_n} = (0, \dots, 0, 1)$$
+
+De este modo, un documento $d_j$ se expresa como una **combinación lineal** de dichos vectores base, donde cada coeficiente $t_{ij}$ refleja la relevancia o peso del rasgo $i$ en el documento $j$, obtenido mediante una función de pesado $F$:
+
+$$\vec{d_j} = t_{1j}\vec{t_1} + t_{2j}\vec{t_2} + \dots + t_{nj}\vec{t_n} = (t_{1j}, t_{2j}, \dots, t_{nj})$$
+
+En consecuencia, especificar una representación dentro del VSM equivale a definir la función de asignación de pesos $F(t_i, d_j) = t_{ij}$ que determina cada componente del vector $\vec{d_j}$. Dos representaciones $\vec{d_j}$ y $\vec{d'_j}$ de un mismo documento sobre idéntico vocabulario serán distintas si y solo si difieren en al menos una de sus coordenadas:
+
+$$\vec{d_j} \neq \vec{d'_j} \iff \{i \mid t_{ij} \neq t'_{ij}\} \neq \emptyset$$
+
+Representación mediante bolsa de palabras (*Bag of Words*, BoW):
+
+* **Vectorización por vocabulario:** el enfoque de **bolsa de palabras** (*Bag of Words*, BoW) es una de las materializaciones más básicas del VSM; cada documento se codifica mediante un vector de dimensión igual al tamaño del vocabulario $|V|$, cuyas componentes se calculan aplicando la función de pesado elegida.
+* **Matriz término-documento (*term-document matrix*):** una colección completa de documentos se organiza habitualmente como una matriz en la que las **filas** corresponden a los términos del vocabulario y las **columnas** representan cada uno de los documentos de la colección.
+
+La siguiente tabla muestra un subconjunto de filas (términos) de una matriz término-documento construida sobre cuatro obras de Shakespeare (documentos), donde cada celda indica la frecuencia con la que aparece el término de la fila en la obra correspondiente de la columna (ejemplo adaptado de @jurafsky2026speech3:
+
+| Término | As You Like It | Twelfth Night | Julius Caesar | Henry V |
+| :--- | :---: | :---: | :---: | :---: |
+| `battle` | 1 | 0 | 7 | 13 |
+| `good` | 114 | 80 | 62 | 89 |
+| `fool` | 36 | 58 | 1 | 4 |
+| `wit` | 20 | 15 | 2 | 3 |
+
+* **Interpretación geométrica:** en este ejemplo reducido a cuatro términos, cada obra (columna) puede interpretarse como un punto o vector en un espacio de cuatro dimensiones (una por cada rasgo del vocabulario considerado).
+* **Similitud en Recuperación de Información (*Information Retrieval*):** estas matrices surgieron originalmente para estimar la similitud entre documentos; textos temáticamente afines tienden a compartir términos con frecuencias parecidas, lo que se refleja en la proximidad de sus vectores correspondientes.
+* **Alta dimensionalidad y dispersión (*sparsity*):** en colecciones reales de gran tamaño, tanto el vocabulario como el número de documentos pueden alcanzar cientos de miles o millones de elementos, generando matrices muy dispersas en las que la mayoría de las celdas toman valor cero.
+
+#### Limitaciones
+
+A pesar de su sencillez y eficacia en numerosas aplicaciones, el modelo del espacio vectorial clásico presenta varias limitaciones estructurales:
+
+* **Alta dimensionalidad y dispersión (*sparsity*):** en colecciones documentales extensas, la representación genera vectores de dimensión muy elevada y extremadamente dispersos (compuestos mayoritariamente por ceros), dado que cada documento contiene solo una pequeña fracción del vocabulario total. Para mitigar este problema se recurre a técnicas de selección o reducción de características (*feature selection* y *dimensionality reduction*).
+* **Pérdida del orden y de la correlación local entre términos:** al tratar cada término de forma aislada, se ignora el contexto secuencial y la dependencia entre palabras adyacentes. Como alternativa parcial, algunos enfoques incorporan **$n$-gramas** (secuencias contiguas de $n$ caracteres o palabras) o unidades multipalabra (*multi-word expressions*) previamente identificadas.
+* **Ausencia de relaciones semánticas entre términos:** el modelo no captura por sí mismo fenómenos como la sinonimia o la polisemia, tratando palabras semánticamente próximas como dimensiones ortogonales independientes. Para superar esta carencia se han propuesto métodos basados en la coaparición latente, como la **Indexación Semántica Latente** (*Latent Semantic Indexing*, LSI, fundamentada en el *Latent Semantic Analysis*, LSA), así como representaciones enriquecidas mediante ontologías y recursos léxicos (Hotho et al., 2001).
+
 ### Probabilística
+
+::: {.callout-note collapse="flase"}
+## 📖Material asociado
+
+* Básico
+  * [@nlp_tema3_pres]
+* Complementario
+  * [Topic model algorithms](https://en.wikipedia.org/wiki/Topic_model#Algorithms) en Wikipedia.
+:::
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 [2023F2.4](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-4)
 :::
 
+Los **modelos probabilísticos de temas** (*Probabilistic Topic Model*) representan cada documento como una mezcla probabilística de temas latentes, entendiendo cada **tema** como una distribución de probabilidad definida sobre el vocabulario:
+
+* **Frecuencias condicionadas al tema:** si un documento aborda un tema determinado, es esperable que aparezcan con mayor frecuencia palabras características de ese ámbito (por ejemplo, *«carrocería»*, *«llantas»* o *«volante»* en textos sobre automóviles), mientras que las palabras funcionales o de uso general (*«el»*, *«de»*, *«es»*) se distribuyen de forma más homogénea entre distintos temas.
+* **Composición multitemática:** habitualmente un documento combina varios temas en distintas proporciones; así, un texto compuesto en un 80 % por el tema de coches tenderá a presentar un volumen notablemente superior de términos asociados a ese ámbito frente a otros temas secundarios.
+* **Descubrimiento estadístico de temas:** un modelo temático analiza las estadísticas léxicas de una colección de documentos para inferir de forma automática tanto los grupos de palabras que configuran los temas como la proporción temática de cada documento.
+* **Ventajas y limitaciones:** este enfoque supera la rigidez de tratar un único término (palabra o frase) como unidad temática aislada, aunque sigue teniendo dificultades para modelar temas complejos, variaciones de vocabulario o la ambigüedad contextual del significado de las palabras.
+* **Algoritmos de referencia:** entre los métodos más conocidos de modelado temático destacan la **Indexación Semántica Latente Probabilística** (*Probabilistic Latent Semantic Indexing*, **pLSI**) y la **Asignación Latente de Dirichlet** (*Latent Dirichlet Allocation*, **LDA**). También otras otras utilizan representaciones basadas en ontologías [Hotho et al 2001]
 
 ### Estadística
 
 ::: {.callout-note collapse="flase"}
 ## 📖Material asociado
-* [Language model](https://en.wikipedia.org/wiki/Language_model) en Wikipedia.
-* [@jurafsky2009speech2]. Tema 4 "N-grams" (Modelos de lenguaje N-gram).
-* [@jurafsky2026speech3]. Tema 3 "N-gram Language Models" (Modelos de lenguaje N-gram).
+* Básico
+  * [@nlp_tema3_pres]
+* Complementario
+  * [Language model](https://en.wikipedia.org/wiki/Language_model). Wikipedia.
+  * [N-gram](https://en.wikipedia.org/wiki/N-gram). Wikipedia.
+  * [@jurafsky2009speech2]. Tema 4 "N-grams" (Modelos de lenguaje N-gram).
+  * [@jurafsky2026speech3]. Tema 3 "N-gram Language Models" (Modelos de lenguaje N-gram).
 :::
+
+Un **modelo estadístico del lenguaje** (*Statistical Language Model*) define una distribución de probabilidad sobre secuencias de palabras o caracteres, asignando verosimilitud a la aparición de distintas cadenas lingüísticas:
+
+* **Aplicaciones en PLN y minería de textos:** resulta fundamental en tareas como el reconocimiento de voz, la traducción automática, la clasificación y el enrutamiento de documentos, el reconocimiento óptico de caracteres (OCR), la recuperación de información, el reconocimiento de escritura a mano y la corrección ortográfica.
+* **Modelos de $n$-gramas:** uno de los enfoques más extendidos es el modelo de **$n$-gramas**, que asume que la probabilidad de cada palabra (o carácter) depende únicamente de las $n - 1$ unidades anteriores (o de una ventana de contexto de tamaño acotado).
+* **Aproximación de la probabilidad de una secuencia:** dada una secuencia de palabras $w_1, w_2, \dots, w_m$, su probabilidad conjunta $P(w_1, w_2, \dots, w_m)$ se descompone mediante la regla de la cadena y se aproxima mediante una ventana de contexto previa:
+
+$$P(w_1, w_2, \dots, w_m) = \prod_{i=1}^{m} P(w_i \mid w_1, \dots, w_{i-1}) \approx \prod_{i=1}^{m} P(w_i \mid w_{i-n+1}, \dots, w_{i-1})$$
+
+* **Relación con la bolsa de palabras (*Bag of Words*):** cuando el orden y la dependencia respecto a palabras anteriores se omiten por completo (modelo unigrama / sin contexto secuencial previo), la representación se equipara conceptualmente a un enfoque de **bolsa de palabras** (*Bag of Words*).
+
+| Ámbito / Modelo | Unidad | Secuencia de ejemplo | Secuencia de 1-gramas (*unigram*) | Secuencia de 2-gramas (*bigram*) | Secuencia de 3-gramas (*trigram*) |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| Modelo de lenguaje de $n$-gramas por palabra | palabra | `... no hay duda de que ...` | `..., no, hay, duda, de, que, ...` | `..., no hay, hay duda, duda de, de que, ...` | `..., no hay duda, hay duda de, duda de que, ...` |
 
 ### Semánticos vectoriales
 
@@ -88,6 +221,144 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 [2020FR.4](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-4), [2022F2.4](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-4), [2024F2.4](../exam/2024f2/2024f2.qmd#mt-ex-2024f2-4), [2025SO.4](../exam/2025so/2025so.qmd#mt-ex-2025so-4)
 :::
 
+
+
+
+
+Los **modelos semánticos vectoriales** (*Vector Semantic Model*) desplazan el foco desde la representación de documentos completos hacia la modelización geométrica del significado de las palabras a partir de su uso contextual:
+
+* **Hipótesis distribucional:** se fundamentan en la hipótesis distribucional (Joos, 1950), según la cual las palabras que aparecen en contextos similares tienden a poseer significados semejantes.
+* **Similitud distribucional y semántica:** vinculan la semejanza en la distribución contextual de dos términos con su proximidad semántica; así, palabras sinónimas o afines suelen compartir entornos léxicos parecidos, mientras que las diferencias de significado se reflejan en divergencias entre sus contextos de aparición.
+* **Representación espacial de palabras:** cada palabra se asocia a un vector y se representa como un punto dentro de un espacio semántico multidimensional.
+
+
+
+A diferencia de la matriz término-documento del modelo vectorial clásico (donde las columnas son documentos), los modelos semánticos vectoriales construyen habitualmente una **matriz palabra-palabra** (o **término-contexto**), en la que tanto las filas como las columnas corresponden a términos:
+
+* **Dimensionalidad y celdas:** para un vocabulario $V$, la matriz tiene dimensión $|V| \times |V|$, donde cada celda registra la frecuencia (o peso asociado) de coaparición entre la palabra objetivo de la fila y la palabra de contexto de la columna en un corpus.
+* **Definición del contexto:** es necesario fijar el tamaño del contexto alrededor de la palabra objetivo, delimitando habitualmente una ventana de un número determinado de palabras precedentes y siguientes.
+* **Referencia bibliográfica:** en Jurafsky y Martin (2019, cap. 6, sección 6.3.3) se muestra un ejemplo ilustrativo de matriz término-contexto construida sobre textos de Wikipedia.
+
+
+
+Para cuantificar la similitud semántica entre dos palabras representadas por sus vectores $\mathbf{v}$ y $\mathbf{w}$ (de longitud $N$), se emplea habitualmente la **similitud del coseno**:
+
+$$\text{cosine}(\mathbf{v}, \mathbf{w}) = \frac{\mathbf{v} \cdot \mathbf{w}}{|\mathbf{v}||\mathbf{w}|} = \frac{\sum_{i=1}^{N} v_i w_i}{\sqrt{\sum_{i=1}^{N} v_i^2}\sqrt{\sum_{i=1}^{N} w_i^2}}$$
+
+* **Interpretación geométrica del rango:** el coseno oscila entre `1` para vectores con la misma dirección, `0` para vectores ortogonales y `-1` para vectores en direcciones opuestas; cuando los vectores contienen valores de frecuencia o pesos no negativos, su valor se sitúa en el intervalo $[0, 1]$.
+
+
+
+Representar cada palabra como un vector de dimensión igual a todo el vocabulario suele producir vectores muy **dispersos** (con gran cantidad de ceros). Sin embargo, es posible acotar el número de dimensiones de modo que la mayoría de sus componentes sean distintas de cero, generando **vectores densos** —habitualmente de tamaños como `256`, `512` o `1024`—.
+
+* **Limitación de la frecuencia bruta:** emplear frecuencias simples en matrices término-contexto no suele ser adecuado para medir asociaciones semánticas, ya que palabras muy frecuentes (artículos, determinantes, preposiciones o verbos auxiliares) aparecen en todo tipo de contextos y aportan escasa discriminación sobre una palabra objetivo concreta.
+* **Ponderación con TF-IDF:** en lugar de frecuencias brutas suele utilizarse **TF-IDF**, que ajusta el peso de los términos atendiendo a su relevancia relativa y compensa el hecho de que ciertas palabras sean habituales de forma general en toda la colección.
+
+
+
+* **Palabras más similares a un término objetivo:** se calcula la similitud del coseno entre el vector de la palabra objetivo y los vectores del resto del vocabulario, se ordenan los resultados y se seleccionan las $k$ palabras con mayor puntuación.
+* **Similitud entre documentos mediante centroides:** dado un documento compuesto por $k$ palabras con vectores $\mathbf{w}_1, \mathbf{w}_2, \dots, \mathbf{w}_k$, su representación agregada o **centroide** $\mathbf{d}$ se obtiene promediando dichos vectores:
+
+$$\mathbf{d} = \frac{\mathbf{w}_1 + \mathbf{w}_2 + \dots + \mathbf{w}_k}{k}$$
+
+Calculando el vector centroide de dos documentos puede estimarse su similitud semántica mediante el **coseno** entre ambos centroides.
+
+
+
+Una alternativa habitual a TF-IDF en matrices de coocurrencia es la **Información Mutua Puntual Positiva** (**PPMI**, *Positive Pointwise Mutual Information*):
+
+* **Fundamento del PMI:** la *Pointwise Mutual Information* (PMI) compara la frecuencia conjunta observada de dos eventos ($x$ e $y$) con la frecuencia que cabría esperar bajo el supuesto de independencia estadística. Dado que el logaritmo puede arrojar valores negativos (cuando coocurren menos de lo esperado por azar), se emplea **PPMI**, truncando en `0` los valores negativos para evitar estimaciones ruidosas en pares poco frecuentes.
+* **Formulación sobre una matriz de coocurrencia:** sea una matriz de coocurrencia $F$ con $W$ filas (palabras) y $C$ columnas (contextos), donde $f_{ij}$ denota el número de veces que la palabra $w_i$ aparece en el contexto $c_j$ (véase un ejemplo detallado en Jurafsky y Martin, 2019, cap. 6, sección 6.7):
+
+$$p_{ij} = \frac{f_{ij}}{\sum_{i=1}^{W}\sum_{j=1}^{C} f_{ij}}, \qquad p_{i*} = \frac{\sum_{j=1}^{C} f_{ij}}{\sum_{i=1}^{W}\sum_{j=1}^{C} f_{ij}}, \qquad p_{*j} = \frac{\sum_{i=1}^{W} f_{ij}}{\sum_{i=1}^{W}\sum_{j=1}^{C} f_{ij}}$$
+
+$$\text{PPMI}_{ij} = \max\left(\log_2 \frac{p_{ij}}{p_{i*} p_{*j}},\, 0\right)$$
+
+
+
+
+La idea central de la semántica vectorial consiste en representar cada palabra como un punto en un espacio semántico multidimensional; estas representaciones vectoriales también se denominan **representaciones distribuidas**.
+
+* **Origen del término *embedding*:** los vectores que representan palabras se llaman *embeddings* (o embebidos) porque cada palabra queda «embebida» o proyectada en un espacio vectorial concreto.
+* **Aprendizaje no supervisado:** los modelos semánticos vectoriales resultan especialmente prácticos porque sus representaciones pueden aprenderse automáticamente a partir de grandes volúmenes de texto sin necesidad de anotación o supervisión manual.
+* **Aplicaciones habituales:** hoy en día constituyen una forma estándar de representación en múltiples tareas de procesamiento del lenguaje natural, como el análisis de opinión (*sentiment analysis*), la generación de texto, los sistemas conversacionales o *chatbots* (incluidos sistemas de respuesta a preguntas) y muchas otras.
+
+Uso de *embeddings* y familias principales:
+
+* **Entrenamiento propio o modelos preentrenados:** para trabajar con representaciones distribuidas, es posible entrenar un modelo de vectores desde cero sobre un corpus propio o bien reutilizar modelos preentrenados ya disponibles.
+* **Dimensionalidad reducida y densidad:** estas representaciones emplean vectores densos de dimensión acotada (muy inferior al tamaño total del vocabulario), logrando que la mayoría de sus coordenadas sean distintas de cero.
+* **Modelos clásicos de *word embeddings*:** entre los marcos más conocidos destacan **word2vec** (Google), **GloVe** (Stanford; Pennington et al., 2014) y **fastText** (desarrollado originalmente en Facebook).
+
+#### Word2vec
+
+Word2vec [Mikolov et al., 2013]
+
+**Word2vec** es una técnica y herramienta para entrenar y utilizar *word embeddings* basada en **modelos predictivos**:
+
+* **Enfoque predictivo:** a diferencia de los métodos basados en conteos globales de coocurrencia, los modelos predictivos aprenden vectores pequeños y densos prediciendo una palabra a partir de su contexto vecino (o viceversa) sobre un corpus sin etiquetar; la intuición subyacente es que la capacidad de predecir el contexto de aparición de un término refleja su comportamiento semántico en ese entorno.
+* **Estructura geométrica:** el entrenamiento busca situar cerca en el espacio multidimensional los vectores de palabras con usos o significados similares.
+* **Arquitectura neuronal:** word2vec emplea una red neuronal superficial (de dos capas: proyección/oculta y salida) que recibe el corpus textual, genera los *word embeddings* correspondientes y permite emplearlos tanto para analizar relaciones léxicas como para alimentar redes neuronales más profundas.
+
+Word2vec implementa dos arquitecturas neuronales complementarias para aprender representaciones vectoriales a partir del contexto:
+
+* **CBOW (*Continuous Bag of Words*):** predice la palabra objetivo a partir de las palabras que rodean su ventana de contexto.
+* ***Skip-gram*:** realiza el proceso inverso; a partir de una palabra objetivo, predice las palabras que aparecen en su ventana de contexto.
+* **Exploración práctica:** existen demostraciones interactivas de *word embeddings* (como las colecciones de modelos de *word2vec* disponibles en el portal de *labs* de la Biblioteca Estatal de Dinamarca) que permiten inspeccionar términos más similares, medir similitud entre pares de palabras y evaluar analogías léxicas.
+
+#### FastText
+
+*FastText* [Bojanowski et al., 2017]
+
+**FastText** es una extensión de Word2vec que incorpora información subléxica representando cada palabra como la suma de los vectores asociados a sus $n$-gramas de caracteres (junto con la propia palabra delimitada por marcadores de inicio y fin):
+
+* **Composición por $n$-gramas de caracteres:** el vector de una palabra se obtiene agregando los vectores de sus $n$-gramas de caracteres; por ejemplo, para *«apple»* se consideran subcadenas como `<ap`, `app`, `appl`, `apple>`, `ppl`, `pple`, `ple>`, etc.
+* **Ventajas frente a palabras fuera de vocabulario (OOV):** al apoyarse en subunidades morfológicas o de caracteres, mejora la representación de palabras poco frecuentes y permite construir vectores para términos nuevos o ausentes del vocabulario original (*out-of-vocabulary*).
+
+#### Modelos contextualizados
+
+Las representaciones preentrenadas pueden clasificarse en **independientes del contexto** (*context-independent* o estáticas) y **contextualizadas** (*contextualized*), pudiendo estas últimas ser **unidireccionales** o **bidireccionales** respecto al entorno lingüístico:
+
+* **Modelos independientes del contexto:** enfoques como *word2vec* o *GloVe* asignan una única representación vectorial fija a cada palabra, con independencia de la oración en la que aparezca (por ejemplo, *«banco»* como entidad financiera y *«banco»* como asiento comparten exactamente el mismo vector).
+* **Modelos contextualizados:** calculan la representación de cada palabra en función del resto de palabras de la oración en la que se inserta:
+  * **Unidireccionales:** condicionan la representación únicamente a las palabras anteriores (contexto izquierdo).
+  * **Bidireccionales:** incorporan tanto las palabras anteriores como las siguientes (contexto izquierdo y derecho).
+
+Entre los primeros modelos contextualizados de referencia destacan  (Google) y , propuestos inicialmente para el inglés:
+
+* **Desambiguación dinámica según el contexto:** en una oración como *«I accessed the bank account»*, un modelo bidireccional como BERT o ELMo representa *«bank»* atendiendo tanto al contexto previo (*«I accessed the»*) como al posterior (*«account»*).
+* **Variabilidad entre oraciones:** si la misma palabra aparece en otra oración con un sentido distinto (por ejemplo, vinculada a la orilla de un río o a un asiento), su vector contextualizado cambiará de forma acorde al nuevo contexto.
+
+
+Los modelos contextualizados mencionados en la asignatura son:
+
+| Modelo | Idioma | Promotor |
+| - | - | - |
+| [ELMo](#elmo) | Español | - |
+| [BERT](#bert) | Inglés | Google |
+| mBERT | Multilingüe | Google |
+| RigoBERTa | Español | IIC de la UAM |
+| BETO | Español | DCC de la Universidad de Chile |
+
+##### ELMo
+
+<https://allennlp.org/elmo>
+
+**ELMo** (*Embeddings from Language Models*) define una red neuronal profunda capaz de generar representaciones vectoriales contextualizadas dinámicamente a medida que recibe textos de entrada:
+
+* **Arquitectura recurrente profunda:** se construye sobre una arquitectura de aprendizaje profundo de dos capas, cada una articulada en subniveles con redes neuronales recurrentes de memoria a largo y corto plazo (**RNN LSTM**).
+* **Lectura bidireccional lineal (**biLSTM**):** para obtener los *embeddings*, procesa el texto de forma secuencial tanto de izquierda a derecha como de derecha a izquierda mediante un modelo bidireccional del lenguaje (**biLSTM**).
+
+##### BERT
+
+<https://arxiv.org/pdf/1810.04805.pdf>
+
+**BERT** (*Bidirectional Encoder Representations from Transformers*) modifica el planteamiento secuencial de las redes recurrentes para capturar dependencias contextuales de forma global:
+
+* **Atención global y bidireccionalidad implícita:** en lugar de recorrer la secuencia por separado de izquierda a derecha y de derecha a izquierda para combinar ambos sentidos, analiza todas las palabras de la secuencia simultáneamente, resolviendo de forma implícita la bidireccionalidad.
+* **Arquitectura Transformer:** la captura de dependencias y relaciones entre palabras se apoya en la estructura **Transformer**, más eficiente para modelar relaciones a distancia que las arquitecturas secuenciales puras.
+* **Modelado de lenguaje enmascarado (*Masked Language Modeling*, MLM):** en lugar de limitarse a predecir la siguiente palabra a partir de un único sentido, enmascara un porcentaje de las palabras de entrada (en torno al 15 %) y aprende a predecirlas utilizando conjuntamente el contexto anterior y posterior.
+* **Versatilidad en tareas de PLN:** permite abordar múltiples escenarios, ya sea mediante ajuste o uso directo como entrada en tareas supervisadas (como clasificación o comparación de similitud entre pares de textos), o bien mediante preentrenamiento para extraer *embeddings* contextualizados reutilizables en tareas posteriores.
+
 ## Funciones de pesado
 
 ::: {.callout-note collapse="false"}
@@ -96,8 +367,138 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 [2023SO.4](../exam/2023so/2023so.qmd#mt-ex-2023so-4), [2025F2.4](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-4), [2026SO.4](../exam/2026so/2026so.qmdmd#mt-ex-2026so-4)
 :::
 
+Las **funciones de pesado** (*term weighting functions*) concretan la función de proyección $F$ dentro de la definición formal $\langle X, B, \mu, F \rangle$ del modelo vectorial de representación de documentos, asignando a cada rasgo o término un valor numérico que expresa su relevancia.
+
+Atendiendo al alcance de los datos empleados para calcular el peso de un rasgo en un documento, suelen distinguirse dos grandes categorías:
+
+* **Funciones locales:** calculan el peso de un rasgo utilizando exclusivamente la información contenida en el propio documento (por ejemplo, la frecuencia de aparición del término dentro de ese texto).
+* **Funciones globales:** incorporan estadísticas de toda la colección documental para ponderar la relevancia de un rasgo en un documento concreto; para computarlas de forma eficiente suele recurrirse a un **índice o fichero invertido** (*inverted index*) que almacena las frecuencias y apariciones de cada rasgo a lo largo de los documentos de la colección.
+
+### Funciones locales de pesado
+
+Ejemplos habituales de **funciones locales** de pesado:
+
+* **Binaria:** indica únicamente presencia o ausencia del rasgo $t_i$ en el documento $d_j$:
+
+$$F : \quad \text{Bin}(\vec{t_i}, \vec{d_j}) = \begin{cases} 1, & \text{si el rasgo } t_i \text{ aparece en } d_j \\ 0, & \text{si no aparece} \end{cases}$$
+
+* **Frecuencia (*term frequency*):** asigna directamente el número de apariciones $f_{ij}$ del rasgo $t_i$ dentro del documento $d_j$:
+
+$$F : \quad \text{TF}(\vec{t_i}, \vec{d_j}) = f_{ij}, \quad \text{frecuencia del rasgo } t_i \text{ en } d_j$$
+
+* **Frecuencia compensada (*weighted term frequency*):** normaliza la frecuencia bruta $f_{ij}$ dividiéndola entre la suma total de frecuencias de todos los términos presentes en el documento $d_j$ para compensar diferencias en la longitud de los textos:
+
+$$F : \quad \text{WTF}(\vec{t_i}, \vec{d_j}) = \frac{f_{ij}}{\sum_{t_p \in d_j} f_{pj}}$$
+
+* **Frecuencia Aumentada Normalizada (*Augmented Normalized Term Frequency*):** suaviza la influencia de la longitud de los documentos dividiendo la frecuencia del rasgo por la frecuencia máxima observada en el documento $d_j$:
+
+$$F : \quad \text{ANTF}(\vec{t_i}, \vec{d_j}) = 0{,}5 + 0{,}5 \frac{f_{ij}}{\max(\{f_{pj} \mid t_p \in d_j\})}$$
+
+* **Normalización logarítmica:** amortigua el crecimiento lineal de las frecuencias altas aplicando una transformación logarítmica (sumando `1` para evitar $\log_2(0)$ cuando $f_{ij} = 0$):
+
+$$F : \quad L(\vec{t_i}, \vec{d_j}) = \log_2(f_{ij} + 1)$$
+
+### Funciones globales de pesado
+
+Ejemplos habituales de **funciones globales** de pesado:
+
+* **Frecuencia inversa del documento (*Inverse Document Frequency*, IDF):** mide cuán específico o poco común es un término en el conjunto de documentos, penalizando los rasgos que aparecen en muchos textos:
+
+$$\text{IDF}(\vec{t_i}, \vec{d_j}) = \log\left(\frac{N}{1 + \text{df}(t_i)}\right)$$
+
+donde $\text{df}(t_i)$ es el número de documentos de la colección en los que aparece el rasgo $t_i$ y $N$ es el número total de documentos; se suma `1` en el denominador para evitar divisiones por cero si el término no figura en la colección.
+
+* **Frecuencia del término por frecuencia inversa del documento (TF-IDF):** combina la frecuencia local del término en el documento con su especificidad global en la colección, siendo una de las ponderaciones más empleadas en recuperación y minería de textos:
+
+$$F : \quad \text{TF-IDF}(\vec{t_i}, \vec{d_j}) = f_{ij} \times \log\left(\frac{N}{\text{df}(t_i)}\right)$$[cite: 10]
+
+* **Frecuencia del término por frecuencia inversa de documento (TF-IDF) — interpretación y propiedades:**
+
+$$F : \quad \text{TF-IDF}(\vec{t_i}, \vec{d_j}) = f_{ij} \times \log\left(\frac{N}{\text{df}(\vec{t_i})}\right)$$
+
+  * Se obtiene un valor elevado de **TF-IDF** cuando el término presenta una **frecuencia alta en el documento concreto** ($f_{ij}$) y una **baja frecuencia documental en el corpus completo** ($\text{df}(\vec{t_i})$), lo que indica que es característico de ese texto frente al resto.
+  * Asumiendo que el cociente del IDF es $\ge 1$ (cuando $\text{df}(\vec{t_i}) \le N$), tanto **IDF** como **TF-IDF** toman valores no negativos ($\ge 0$); a medida que un término aparece en un número mayor de documentos de la colección, su peso TF-IDF tiende a reducirse hacia `0`.
+
+* **Frecuencia inversa probabilística (*Probabilistic Inverse Frequency*, PIF):** pondera la especificidad de un término comparando el número de documentos en los que no aparece ($N - \text{df}(\vec{t_i})$) frente a aquellos en los que sí ocurre ($\text{df}(\vec{t_i})$):
+
+$$F : \quad \text{PIF}(\vec{t_i}, \vec{d_j}) = \log\left(\frac{N - \text{df}(\vec{t_i})}{\text{df}(\vec{t_i})}\right)$$
+
+* **Función normal:** calcula un factor de normalización global a partir de la suma de las frecuencias cuadráticas del rasgo $\vec{t_i}$ a lo largo de todos los documentos $d_h$ de la colección $C$:
+
+$$F : \quad \text{N}(\vec{t_i}, \vec{d_j}) = \sqrt{\frac{1}{\sum_{d_h \in C} f_{ij}^2}}$$
+
+* **Frecuencia global por frecuencia inversa de documento (GF-IDF):** sustituye la frecuencia local en un único documento por la frecuencia global total del rasgo en toda la colección ($\text{gf}(\vec{t_i}) = \sum_{d_j \in C} f_{ij}$), dividida por su frecuencia documental $\text{df}(\vec{t_i})$:
+
+$$F : \quad \text{GF-IDF}(\vec{t_i}, \vec{d_j}) = \frac{\text{gf}(\vec{t_i})}{\text{df}(\vec{t_i})}, \qquad \text{donde } \text{gf}(\vec{t_i}) = \sum_{d_j \in C} f_{ij}$$[cite: 11]
+
 ## Funciones de selección y reducción de rasgos
+
+La **selección de rasgos** (*feature selection*) consiste en transformar un texto en el conjunto de características o rasgos que permitirán representarlo, mientras que la **reducción de rasgos** busca disminuir la alta dimensionalidad que suelen alcanzar estas representaciones en colecciones voluminosas:
+
+* **Preprocesamiento textual:** las transformaciones básicas iniciales se enmarcan habitualmente en el preprocesamiento del texto, que incluye operaciones como:
+  * **Tokenización:** segmentación del texto en unidades léxicas (*tokens*).
+  * **Normalización léxica:** homogeneización de formas (por ejemplo, minúsculas o tratamiento de acentos y puntuación).
+  * **Truncado (*stemming*):** reducción de palabras a su raíz morfológica o tronco mediante reglas heurísticas.
+  * **Lematización:** obtención del lema canónico de cada palabra atendiendo a su categoría gramatical y contexto.
+  * **Eliminación de palabras vacías (*stopwords*):** filtrado de términos de alta frecuencia y bajo valor discriminativo.
+* **Criterios de filtrado y reducción:** permiten asignar una ponderación a los rasgos para ordenarlos y conservar un subconjunto del vocabulario inicial, ya sea fijando un **umbral mínimo de peso** o estableciendo a priori una **dimensión objetivo**.
+* **Orientación a la tarea:** con frecuencia, las funciones de selección y reducción son funciones *orientadas a tarea*, diseñadas o evaluadas en función de la tarea analítica posterior (clasificación, agrupamiento, recuperación, etc.).
+
+Uso de funciones de pesado en la selección de rasgos:
+
+Las funciones de pesado vistas anteriormente pueden reutilizarse como criterio para seleccionar rasgos y construir un vocabulario reducido:
+
+* **Funciones locales:** seleccionan los rasgos con mayor peso dentro de cada documento individual para conformar un vocabulario acotado.
+* **Funciones globales:** seleccionan los rasgos con mayor peso a escala de toda la colección documental para definir el subconjunto reducido de términos.
+
+### Selección de características/rasgos en aprendizaje automático
+
+En el contexto del aprendizaje automático (*machine learning*), la selección de características persigue depurar el espacio de entrada para mejorar el comportamiento de los modelos predictivos:
+
+* **Objetivos principales:**
+  * **Reducir el sobreajuste (*overfitting*):** eliminar características redundantes o irrelevantes ayuda a filtrar el ruido y mejora la generalización del modelo.
+  * **Mejorar la precisión:** al descartar variables espurias o ruidosas, el modelo suele centrarse en patrones más informativos.
+  * **Reducir el tiempo de entrenamiento:** un menor número de rasgos disminuye el coste computacional y acelera el ajuste de los algoritmos.
+
+#### Selección univariante
+
+* **Selección univariante:** evalúa cada característica de forma individual mediante pruebas estadísticas para identificar aquellas con mayor relación respecto a la variable objetivo. En `scikit-learn`, la clase `SelectKBest` permite seleccionar las $k$ mejores variables a partir de distintos contrastes estadísticos, como la prueba de **chi-cuadrado** ($\chi^2$).
+
+#### Importancia de las características
+
+* **Importancia de las características (*feature importance*):** estima la relevancia de cada rasgo a partir de las puntuaciones de importancia proporcionadas por el propio modelo (a mayor puntuación, mayor peso o utilidad predictiva respecto a la variable de salida). En `scikit-learn`, modelos basados en árboles como `ExtraTreesClassifier` exponen el atributo `feature_importances_`, lo que permite ordenar y extraer las $X$ características más relevantes.
+
+### Funciones orientadas a tareas: clasificación
+
+En tareas de **clasificación supervisada**, la selección de rasgos puede apoyarse en criterios que miden cuánta información aporta un término para discriminar entre categorías predefinidas[cite: 12]:
+
+* **Ganancia de información (*Information Gain*, IG):** evalúa la calidad o capacidad discriminativa de un rasgo $\vec{t_i}$ en un problema de clasificación. Sea $c_j$ ($\forall j = 1, \dots, m$) un conjunto de categorías preestablecidas, $P(c_j)$ la probabilidad *a priori* de la clase $c_j$, y $P(\vec{t_i})$ y $P(\overline{\vec{t_i}})$ las probabilidades *a priori* de que el rasgo $\vec{t_i}$ esté presente o ausente, respectivamente[cite: 12]:
+
+$$F : \quad \text{IG}(\vec{t_i}) = -\sum_{j=1}^{m} P(c_j)\log P(c_j) + P(\vec{t_i})\sum_{j=1}^{m} P(c_j \mid \vec{t_i})\log P(c_j \mid \vec{t_i}) + P(\overline{\vec{t_i}})\sum_{j=1}^{m} P(c_j \mid \overline{\vec{t_i}})\log P(c_j \mid \overline{\vec{t_i}})$$
+
+* **Información mutua (*Mutual Information*, MI):** empleada tradicionalmente en el modelado estadístico del lenguaje y en selección de rasgos para capturar dependencias entre términos y clases. Suele resumirse sobre el conjunto de $m$ clases de dos maneras[cite: 12]:
+  * **Valor medio o «global»** ($\text{MI}_{\text{avg}}(\vec{t_i})$): promedia la información específica de clase ponderada por $P(c_j)$.
+  * **Valor máximo** ($\text{MI}_{\text{max}}(\vec{t_i})$): toma la mayor información obtenida entre todas las clases.
+
+Denotando $A$ como el número de documentos de la clase $c_j$ en los que aparece el rasgo $t_i$, $B$ como el número de documentos en los que no aparece, $C$ como el total de documentos pertenecientes a la clase $c_j$ y $N$ como el número total de documentos[cite: 12]:
+
+$$I(\vec{t_i}, c_j) = \log P(\vec{t_i} \mid c_j) - \log P(\vec{t_i})$$
+
+$$F : \quad \text{MI}_{\text{avg}}(\vec{t_i}) = \sum_{j=1}^{m} P(c_j) I_{\text{avg}}(\vec{t_i}, c_j) \approx \sum_{j=1}^{m} P(c_j) \log \frac{A \times N}{(A + C) \times (A + B)}$$
+
+$$F : \quad \text{MI}_{\text{max}}(\vec{t_i}) = \max_{j=1,\dots,m}\{I_{\max}(\vec{t_i}, c_j)\} \approx \max_{j=1,\dots,m}\left\{\log \frac{A \times N}{(A + C) \times (A + B)}\right\}$$
+
 ## Enlaces de interés
+
+* [Gensim](https://radimrehurek.com/gensim/): biblioteca Python que incluye implementaciones para el cálculo de los modelos de representación más habituales en PLN.
+  * Descripción de la libreria: https://en.wikipedia.org/wiki/Gensim
+  * Web oficial: 
+* [scikit-learn](https://scikit-learn.org): biblioteca Python para aprendizaje automático enfocada a tareas de clasificación, agrupamiento, reducción de la dimensionalidad, etc.
+* Word2vec: [implementación](https://code.google.com/archive/p/word2vec/) y [*embeddings* preentrenados en español](https://crscardellino.github.io/SBWCE/)
+* [FastText](https://fasttext.cc/docs/en/crawl-vectors.html): *embeddings* preentrenados para 157 lenguas:
+* Tutorial de [cómo generar embeddings con Python y Gensim](https://machinelearningmastery.com/develop-word-embeddings-python-gensim/)
+* [Huggingface](https://huggingface.co/): plataforma de recursos de aprendizaje automático con modelos preentrenados y conjuntos de datos.
+* [Flair](https://github.com/flairNLP/flair) : entorno de desarrollo para diversas tareas de PLN que inclute modelos preentrenados.
 
 ## Bibliografía
 

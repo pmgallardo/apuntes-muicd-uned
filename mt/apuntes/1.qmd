@@ -142,7 +142,7 @@ Ejemplos de corpus:
 
 - Corpus de Brown
 - [Corpus SUSANNE](#corpus-susanne)
-- Corpus ADE
+- [Corpus ADE](#corpus-ade)
 - Corpus BioScope
 - Corpus DDI
 - Corpus Europarl
@@ -598,7 +598,7 @@ Las **tareas asociadas a la normalización de textos** incluyen:
 
 ### Normalización de palabras {#normalizacion-de-palabras}
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 
 * [@nlp_tema1_pres]. Apartado "Normalización de palabras".
@@ -613,7 +613,7 @@ La **normalización de palabras** (en inglés, *word normalization*) busca agrup
 
 #### Distancia de edición {#distancia-de-edicion}
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 
 * [@nlp_tema1_pres]. Apartado "Distancia de edición".
@@ -703,7 +703,7 @@ for token in doc:
 
 ### Segmentación de palabras {#segmentacion-de-palabras}
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * [@nlp_tema1_pres]. Apartado "Segmentación de palabras".
 * [@jurafsky2009speech2]. Apartados 2.4 "Subword Tokenization: Byte-Pair Encoding", 2.7 "Simple Unix Tools for Word Tokenization" y 2.8 "Rule-based tokenization" (Text Normalization).
@@ -736,7 +736,7 @@ print("Número de tokens:", len(tokens))
 
 ### Segmentación (tokenización) de oraciones {#segmentacion-de-oraciones}
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * [@nlp_tema1_pres]. Apartado "Segmentación (tokenización) de oraciones".
 * [@jurafsky2026speech3] Apartado 2.8.1 "Sentence segmentation".
@@ -1043,7 +1043,7 @@ Al inspeccionar cada token del documento procesado:
 
 ## Chunking
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * [@nlp_tema1_pres].
 * [@bird_nltk_book]. Apartado 7.2 "[Chunking](https://www.nltk.org/book/ch07.html#chunking)".
@@ -1103,7 +1103,7 @@ La salida esperada será:
 
 ## Análisis sintáctico {#analisis-sintactico}
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico:
   * [@nlp_tema1_pres]. Apartado "Análisis sintáctico".
@@ -1155,7 +1155,7 @@ graph TB;
 
 ### Análisis de constituyentes {#analisis-de-constituyentes}
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico:
   * [@nlp_tema1_pres]. Apartado "Análisis de constituyentes".
@@ -1180,7 +1180,7 @@ En esta notación, $(\Sigma \cup N)^*$ indica cualquier secuencia finita (inclui
 
 ### Análisis sintáctico con NTLK
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico:
   * [@nlp_tema1_pres]. Apartado "Análisis sintáctico con NTLK".
@@ -1234,7 +1234,7 @@ Salida esperada:
 
 ### Análisis de constituyentes: PCFGs
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * [@nlp_tema1_pres]. Apartado "Análisis de constituyenes: PCFGs"
 * [@bird_nltk_book]. Subapartado 8.6.3 "[Weighted Grammar](https://www.nltk.org/book/ch08.html#weighted-grammar)".
@@ -1290,7 +1290,7 @@ Probabilidad: 0.0031096875
 
 ## Análisis de dependencias {#analisis-de-dependencias}
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico:
   * [@nlp_tema1_pres]. Apartado "Análisis de dependencias".

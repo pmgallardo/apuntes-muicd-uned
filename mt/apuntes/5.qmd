@@ -25,11 +25,31 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Este capítulo está organizado empleando la estructura de la presentación @nlp_tema5_pres.
 
-## Minería de opinión y análisis de sentimientos
+De entre las aplicaciones posibles de las tareas estudiadas en los temas anteriores, se pone el foco en [análisis de sentimientos](#mineria-de-opinion-y-analisis-de-sentimientos) y [análisis de tendencias](#analisis-de-tendencias).
+
+## Minería de opinión y análisis de sentimientos  {#mineria-de-opinion-y-analisis-de-sentimientos}
 
 ### Introducción
 
+En la práctica, los términos **minería de opinión** (*opinion mining*) y **análisis de sentimientos** (*sentiment analysis*) suelen emplearse de forma intercambiable. Su propósito es extraer información de carácter subjetivo —como opiniones, valoraciones, emociones o actitudes— dirigidas hacia un evento, producto, entidad o cualquiera de sus atributos. Habitualmente se formula como un problema de clasificación que asigna a un texto una **polaridad** positiva, negativa o neutra, aunque en ocasiones se expresa mediante escalas graduadas (por ejemplo, de $1$ a $5$ estrellas en reseñas de películas o productos).
+
+A pesar de su interés, se trata de una tarea intrínsecamente compleja —incluso para anotadores humanos—, ya que la interpretación depende de factores culturales, del contexto y de la experiencia o perspectiva de cada persona. Esta dificultad tiende a acentuarse cuanto más breve e informal es el texto analizado.
+
+La minería de opinión constituye un apoyo relevante para la **toma de decisiones** en múltiples ámbitos:
+
+* Selección de servicios o productos (como restaurantes o dispositivos móviles).
+* Definición y ajuste de estrategias de *marketing* empresarial.
+* Análisis y estimación de tendencias en contextos electorales.
+* Detección temprana de eventos emergentes de interés para los usuarios.
+* Seguimiento de interacciones sociales y evolución de la satisfacción según segmentos demográficos o geográficos (por edad, zona, etc.).
+
 ### Retos y dificultades
+
+El análisis automático de sentimientos presenta diversos desafíos lingüísticos y semánticos que dificultan una correcta asignación de polaridad:
+
+* **Identificación de entidades y aspectos (ambigüedad):** resulta necesario determinar con precisión tanto la entidad sobre la que recae la opinión como sus distintos aspectos o atributos específicos (por ejemplo, en el caso de un hotel: la ubicación, la limpieza, el servicio, el ruido o las habitaciones).
+* **Dependencia contextual de la polaridad léxica:** una misma palabra puede adquirir una orientación positiva o negativa según el atributo evaluado; así, el adjetivo *«largo»* expresa una valoración positiva aplicado a la duración de la batería de un ordenador portátil, pero negativa cuando describe el tiempo de arranque del mismo equipo.
+* **Coexistencia de opiniones contrapuestas en un mismo enunciado:** dentro de una misma oración o reseña pueden combinarse valoraciones positivas y negativas dirigidas a distintos planos. Por ejemplo, en la frase *«aunque el servicio no es bueno, me gusta este restaurante»*, la valoración global hacia el restaurante es positiva, mientras que la valoración específica sobre el servicio resulta negativa.
 
 ### Enfoques
 
@@ -38,9 +58,44 @@ Este capítulo está organizado empleando la estructura de la presentación @nlp
 [2022F2.6](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-6), [2025F2.6](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-6)
 :::
 
+Enfoques de la minería de opinión:
+
+- Semántico
+- Aprendizaje supervisado
+
+#### Semántico
+
+En la minería de opinión se distinguen principalmente dos grandes aproximaciones [1], siendo la primera de ellas el **enfoque semántico** (basado en lexicones o diccionarios). Este paradigma se fundamenta en el empleo de diccionarios de términos anotados previamente con una valoración semántica de polaridad u opinión. Para calcular la orientación de un texto, el sistema realiza primero un preprocesamiento lingüístico —que comprende la segmentación en palabras (*tokenización*), la eliminación de palabras vacías de contenido (*stop words*) y la normalización léxica— y, posteriormente, consulta la presencia de los términos resultantes en el diccionario para agregar sus puntuaciones mediante una suma de valores de polaridad.
+
+Además de la consulta léxica directa, estos sistemas suelen incorporar reglas o mecanismos de tratamiento contextual más o menos sofisticados para modular la puntuación base: por un lado, consideran **términos modificadores** (como *«muy»*, *«poco»* o *«demasiado»*) que intensifican o atenúan la polaridad de las palabras a las que acompañan; por otro, identifican **términos inversores o negadores** (como *«no»* o *«tampoco»*) capaces de invertir el signo de la polaridad dentro de su ámbito de influencia. Entre los recursos léxicos disponibles para este enfoque en español destaca **SentiWordNet** (<https://github.com/aesuli/SentiWordNet>), así como adaptaciones traducidas al español a partir de lexicones ingleses (<http://danigayo.info/PFCblog/index.php?entry=entry130117-183114>).
+
+Desde una perspectiva crítica, la principal ventaja del enfoque semántico radica en su interpretabilidad y facilidad de ajuste, ya que muchos errores de clasificación pueden corregirse de manera relativamente sencilla ampliando o refinando las entradas del diccionario. Sin embargo, su principal inconveniente es el elevado coste de construcción y adaptación, pues elaborar un diccionario específico y exhaustivo para cada dominio de aplicación exige un considerable trabajo manual (un análisis detallado de esta metodología aplicada a tuits en español puede consultarse en [2]).
+
+#### Aprendizaje supervisado
+
+El segundo gran enfoque en minería de opinión es el **aprendizaje supervisado**, en el que se entrena un clasificador a partir de una colección de textos previamente anotados con polaridad. En este proceso, cada documento suele representarse mediante un vector de palabras (*bag of words*), *n-gramas* o *skip-grams*, complementado con características semánticas orientadas a capturar la estructura sintáctica de palabras o frases, así como fenómenos como la intensificación, la negación, la subjetividad o la ironía.
+
+Frente al enfoque léxico o semántico, su principal ventaja reside en que construir el analizador de sentimientos resulta relativamente directo una vez se dispone de la colección anotada. Como contrapartida, estos modelos suelen comportarse como una «caja negra» en la que enmendar errores o incorporar conocimiento nuevo exige habitualmente ampliar el corpus etiquetado y reentrenar el sistema; además, la anotación manual de textos demanda un esfuerzo humano considerable, un cuello de botella que los esquemas semisupervisados pueden ayudar a mitigar.
+
+La llegada de las arquitecturas basadas en **Transformers** y los *embeddings* contextuales ha elevado de forma notable el rendimiento respecto a los modelos supervisados clásicos de análisis de sentimientos. En particular, han impulsado avances significativos en la determinación de la polaridad asociada a **aspectos concretos de una entidad** [5], un escenario complejo dado que distintos atributos pueden mostrar una polaridad distinta a la valoración global asignada a la entidad en su conjunto (como referencia práctica, se señala la descripción de análisis de sentimientos con BERT en <https://www.youtube.com/watch?v=8N-nM3QW7O0>).
+
 ### Demos
 
-## Análisis de tendencias
+##### Recursos, demostraciones y campañas de evaluación
+
+Como herramienta práctica para observar el comportamiento de estos modelos sobre textos breves similares a un tuit, existe una demostración interactiva disponible en <https://text2data.com/Demo> que permite estimar la polaridad de forma automática. Para profundizar en el tratamiento específico del análisis de sentimientos según el registro discursivo, conviene consultar la bibliografía de referencia relativa tanto a textos formales [1] como a medios sociales (*social media*) [3, 4].
+
+En el ámbito de la evaluación estandarizada en español, destaca la campaña **TASS 2020** (<http://tass.sepln.org/2020/>), dedicada al análisis de sentimientos en tuits en lengua española, cuyo resumen metodológico y resultados comparativos pueden consultarse en <http://ceur-ws.org/Vol-2664/tass_overview.pdf>.
+
+## Análisis de tendencias {#analisis-de-tendencias}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema5_pres]
+* Complementario
+  * [@sun2019utilizing]
+:::
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
@@ -49,7 +104,42 @@ Este capítulo está organizado empleando la estructura de la presentación @nlp
 
 ### Introducción
 
+Las **tendencias** (*trends*) son temas candentes que despiertan un interés extraordinario, por lo general de carácter temporal, dentro de una comunidad de usuarios en una red social. Conviene distinguir con claridad entre un tema candente y un tema que mantiene una popularidad constante a lo largo del tiempo: únicamente los primeros constituyen tendencias en sentido estricto, mientras que los segundos representan intereses recurrentes o estables. Habitualmente, una tendencia emerge de forma repentina —por ejemplo, a raíz de una noticia de última hora—, alcanza un pico de atención durante un periodo limitado y posteriormente decae hasta que deja de comentarse.
+
+Desde un punto de vista computacional, la **detección de tendencias** (*trend detection*) consiste en identificar aquellos temas que un gran número de usuarios comparte de manera simultánea; fuera del entorno estricto de las redes sociales, esta labor resulta análoga a la **detección de eventos** (*event detection*). En consecuencia, el objetivo no reside en localizar términos que sean simplemente frecuentes en términos absolutos, sino en detectar términos cuya frecuencia experimenta un **crecimiento súbito** respecto a instantes temporales anteriores en los que apenas tenían presencia.
+
+### Técnicas
+
+La mayoría de las aproximaciones para la detección de tendencias se apoyan en técnicas de **clustering** para agrupar mensajes o documentos emergentes. Entre ellas, la más extendida es **LDA (*Latent Dirichlet Allocation*)**, un método de *topic modelling* orientado a descubrir temas latentes, aunque también se emplean algoritmos como **k-means** o **LSH (*Locality Sensitive Hashing*)**.
+
+Como alternativa al *clustering*, existen métodos centrados en el **análisis de frecuencias**, cuyo propósito es identificar términos cuya aparición crece de manera repentina. Para ello es necesario mantener en memoria un historial de frecuencias previas, descartando como tendencia aquellos términos que ya presentaban una frecuencia elevada en periodos anteriores. Una medida habitual en este enfoque es la **divergencia de Kullback-Leibler (*Kullback-Leibler Divergence*, KLD)**, que compara la distribución de frecuencia del término en el instante actual, $P(i)$, frente a su distribución en momentos anteriores, $Q(i)$:
+
+$$D_{\text{KL}}(P \parallel Q) = \sum_{i} P(i) \log \left( \frac{P(i)}{Q(i)} \right)$$
+
+Un valor elevado de $D_{\text{KL}}(P \parallel Q)$ indica una desviación significativa respecto al comportamiento histórico y sugiere que el término constituye una tendencia emergente.
+
+Al diseñar o clasificar un sistema de detección de tendencias, suelen considerarse tres características fundamentales:
+
+* **Temporalidad:** el procesamiento puede ejecutarse en tiempo real (*online*) sobre un flujo continuo de datos (*stream*) o de forma diferida (*offline*) sobre una colección histórica previamente recopilada.
+* **Paradigma de aprendizaje:** puede abordarse mediante **aprendizaje supervisado** —entrenando el modelo con ejemplos conocidos de tendencias previas— o mediante **aprendizaje no supervisado**, sin necesidad de etiquetas anteriores.
+* **Alcance o tipo de tendencias:** el sistema puede orientarse a la detección abierta de cualquier fenómeno emergente o restringirse a un dominio específico (por ejemplo, acontecimientos noticiosos).
+
+Al analizar o diseñar un sistema de detección de tendencias, suelen distinguirse tres dimensiones principales. En cuanto a la **temporalidad**, el análisis puede ejecutarse en directo (*online*) sobre un flujo continuo de datos (*stream*) o de forma diferida (*offline*) sobre una colección previamente almacenada. Respecto al **paradigma de aprendizaje**, el enfoque puede ser **supervisado** —entrenado a partir de un conjunto de tendencias conocidas— o **no supervisado**. Finalmente, atendiendo al **tipo de tendencias**, el sistema puede abordar la detección abierta de cualquier fenómeno emergente o acotarse a una tipología concreta, como por ejemplo las noticias.
+
 ### Aplicaciones
+
+La detección de tendencias encuentra aplicaciones prácticas en distintos escenarios donde identificar picos tempranos de actividad resulta clave:
+
+* **Emergencias:** facilita el seguimiento de la situación sobre el terreno (*situational awareness*) ante incidentes o crisis en curso.
+* **Noticias:** permite detectar de forma temprana noticias de alto impacto antes de que se consoliden en los canales convencionales.
+* **Gestión de reputación:** posibilita identificar cambios o tendencias en la percepción positiva o negativa hacia una marca o empresa.
+
+### Herramientas
+
+Entre las herramientas de código abierto orientadas a la detección de temas y eventos en Twitter destacan *Twitter topic detection* en Python (<https://github.com/heerme/twitter-topics>) y *Event detection and clustering for Twitter* (<https://github.com/harshil93/Event-Detection-and-Clustering-for-Twitter>).
+
+
+
 
 ## Bibliografía
 

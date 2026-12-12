@@ -14,125 +14,777 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 
 ## Extracción de información
 
+La **extracción de información** (*information extraction*, IE) es la rama del PLN que trata la transformación de transformar texto libre o no estructurado en datos estructurados (campos, tablas o registros) que puedan almacenarse, consultarse o analizarse automáticamente.
+
+Para lograrlo, el proceso se apoya en dos tareas complementarias:
+
+* **Identificación de elementos clave:** localizar y extraer automáticamente menciones o fragmentos relevantes dentro del texto.
+* **Integración relacional:** vincular esos datos extraídos según las relaciones semánticas o contextuales que mantienen entre sí.
+
+Un ejemplo de extracción de la información podría ser a partir de una nota clínica redactada en lenguaje natural:
+
+> *«Paciente varón de 86 años con antecedentes de TBC pulmonar, refiere F no cuantificada desde hace dos semanas, así como tos esporádica productiva y perdida de peso.»*
+
+El sistema puede normalizar y estructurar la información en campos o entidades:
+
+* **Documento:** Informe de urgencias
+* **Sexo:** hombre
+* **Edad:** 86
+* **Antecedentes:** Tuberculosis pulmonar
+* **Síntomas:**
+  * Fiebre no cuantificada
+  * Tos esporádica productiva
+  * Pérdida de peso
+* **Tiempo:** dos semanas
+
 ### Tareas y subtareas
 
+Tareas y subtareas relacionadas con la extracción de información:
+
+- [Reconocimiento de entidades](#reconocimiento-de-entidades)
+- [Extracción de relaciones](#extraccion-de-relaciones)
+- [Reconocimiento de expresiones temporales](#expresiones-temporales)
+- [Extracción de sucesos](#extraccion-de-sucesos)
+- [Rellenado de plantillas](#rellenado-de-plantillas)
+
+Estas subtareas serán desarrolladas a lo largo del tema.
+
 ## Reconocimiento de entidades {#reconocimiento-de-entidades}
+
+Una **entidad nombrada** (en inglés, *named entity*) es, en sentido estricto, una expresión que designa mediante un nombre propio un referente concreto del mundo real (como personas, organizaciones o lugares), así como expresiones de entidades como fechas, horas o cantidades.
+
+Por extensión, en dominios especializados (por ejemplo, el ámbito financiero), también se considera entidad cualquier expresión que identifica conceptos pertenecientes a una clase relevante, tales como: pagos, instrumentos financieros y sectores económicos.
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2022F2.3](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-3), [2022SO.1](../exam/2022so/2022so.qmd#mt-ex-2022so-1), [2025F2.3](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-3), [2026F2.2](../exam/2026f2/2026f2.qmd#mt-ex-2026f-2)
+[2022SO.1](../exam/2022so/2022so.qmd#mt-ex-2022so-1)
 :::
 
-El reconocimiento de nombre de entidades (en inglés, *name entity recognition*, **NER**)
+El **reconocimiento de entidades** (en inglés, *name entity recognition*, **NER**), también conocido como **identificación de entidades**, es la tarea que tiene como como objetivo localizar el segmento o secuencia de palabras que conforma la entidad dentro del texto y asignarle la categoría o clase correspondiente (como personas, organizaciones, lugares, fechas o cantidades).  
 
-### ejemplo (MUC-7)
+Suele dividirse en dos subprocesos:
 
-### Dificultades
+* **Detección (identificación del segmento):** delimitar qué palabras forman una entidad, sin asignar aún su categoría.
+  * *Ejemplo:* `La CEO Marta Ruiz anunció` $\rightarrow$ `[Marta Ruiz]: ENTIDAD`
+* **Clasificación (asignación de categoría):** determinar el tipo o clase semántica de la entidad detectada.
+  * *Ejemplo:* `La CEO Marta Ruiz anunció` $\rightarrow$ `[Marta Ruiz]: PERSONA`
 
-### Fuentes de información
+Métodos para afrontar NER:
 
-### Diccionarios
+- [Diccionarios](#ner-diccionarios)
+- [Reglas](#ner-reglas)
+- [Aprendizaje automático](#ner-aprendizaje-automatico)
+- [Deep learning](#ner-deep-learning)
+- [Transformers](#ner-transformers)
 
-### Reglas
+### NER: ejemplo (MUC-7)
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Complementario
+  * Nancy A. Chinchor. [Overview of MUC-7](https://aclanthology.org/M98-1001/)
+:::
+
+En las conferencias **MUC-7** (*Message Understanding Conference 7*), las entidades nombradas se anotaban mediante etiquetas SGML/XML como `<ENAMEX>` (para entidades nombradas: personas, organizaciones y lugares) y `<TIMEX>` (para [expresiones temporales](#expresiones-temporales):
+
+```xml
+The <ENAMEX TYPE="LOCATION">U.K.</ENAMEX> satellite television broadcaster said its subscriber base
+grew <NUMEX TYPE="PERCENT">17.5 percent</NUMEX> during <TIMEX TYPE="DATE">the past
+year</TIMEX> to 5.35 million
+```
+
+### NER: Dificultades {#ner-dificultades}
+
+Principales dificultades que se encuentran en NER: El reconocimiento automático de entidades nombradas presenta diversos retos que :
+
+* **Inventario abierto y muy extenso:** el número de posibles entidades (nombres de personas, empresas, productos, lugares o términos especializados) es demasiado amplio como para recogerlas todas de forma exhaustiva en un diccionario.
+* **Actualización constante:** continuamente surgen nuevas entidades (nuevas organizaciones, fármacos, marcas o personajes públicos) y otras dejan de utilizarse o cambian de denominación.
+* **Variabilidad morfológica y ortográfica:** una misma entidad puede aparecer escrita de múltiples formas en los textos (con o sin nombre de pila, orden invertido, variantes tipográficas o errores de escritura).
+* **Uso frecuente de siglas y abreviaturas:** en muchos contextos las entidades se mencionan mediante acrónimos o formas abreviadas (por ejemplo, `ONU`, `BCE` o `Dr.`), lo que aumenta la ambigüedad frente a otras palabras o entidades distintas.
+
+Todo esto impide resolverlo únicamente mediante listas cerradas o diccionarios.
+
+### NER: Fuentes de información {#ner-fuentes-de-informacion}
+
+Factores que incluyen Para identificar correctamente una entidad nombrada (o un concepto especializado) y determinar su categoría, los sistemas de NER combinan dos tipos principales de evidencia lingüística:
+
+* La **estructura interna** de la propia expresión: rasgos ortográficos, morfológicos o léxicos presentes dentro del candidato a entidad (como mayúsculas iniciales, títulos de cortesía, sufijos societarios o patrones numéricos).
+  * *Ejemplo:* en `Dra. Navarro`, el tratamiento `Dra.` seguido de un apellido con mayúscula inicial indica que se trata de una entidad de tipo persona (`PERSON`).
+* El **contexto sintáctico y semántico:** las palabras y construcciones que rodean a la entidad en la oración, que aportan pistas decisivas cuando la forma interna no basta o resulta ambigua.
+  * *Ejemplo:* en *«Su cargo como directora financiera de Industrias del Norte S.A.»*, la estructura *«directora financiera de...»* funciona como un fuerte indicio contextual de que `Industrias del Norte S.A.` corresponde a una organización (`ORGANIZATION`).
+
+### NER: Diccionarios {#ner-diccionarios}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Complementario
+  * General Architecture for Text Engineering (GATE). Capítulo 13 "[Gazetters](https://gate.ac.uk/sale/tao/splitch13.html)"
+:::
+
+En el contexto del NER, un **diccionario** o ***gazetteer*** es un recurso léxico compuesto por listas estructuradas de nombres propios (habitualmente topónimos o nombres de lugares, aunque por extensión también se emplean listas de personas, organizaciones o términos de un dominio) que sirven como apoyo para detectar y desambiguar entidades en el texto.
+
+Un *gazetteer* geográfico suele recoger:
+
+* **Variantes denominativas:** las distintas formas de nombrar una misma localización (nombres oficiales, exónimos, abreviaturas o variantes históricas).
+* **Información descriptiva asociada:** datos políticos (país, región, división administrativa), geográficos (coordenadas, tipo de accidente geográfico, población) y geológicos detallados que ayudan a identificar y contextualizar la entidad.
+
+Se pueden encontrar ejemplos de diccionarios en el capítulo 13 "[Gazetters](https://gate.ac.uk/sale/tao/splitch13.html)" de la web General Architecture for Text Engineering (GATE).
+
+### NER: Reglas {#ner-reglas}
+
+Una estrategia clásica para el NER consiste en definir reglas o patrones lingüísticos y ortográficos diseñados específicamente para capturar el tipo de entidad que se desea extraer.
+
+Se suelen emplear [expresiones regulares](#expresiones-regulares-reconocimiento-de-entidades) que, en muchos casos, se redactan y ajustan manualmente a partir del conocimiento del dominio.
+
+Este enfoque ofrece buenos resultados cuando las entidades buscadas siguen una estructura predecible o comparten un patrón común (por ejemplo, fechas, códigos postales, identificadores fiscales, números de teléfono o referencias normalizadas).
 
 ### Expresiones regulares (reconocimiento-de-entidades) {#expresiones-regulares-reconocimiento-de-entidades}
 
-Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.qmd#expresiones-regulares-introduccion-pln) con el mismo nombre. En estos apuntes se tratan en su totalidad en este apartado.
+Esta materia es introducido someramente en el [apartado homónimo del tema 1](1.qmd#expresiones-regulares-introduccion-pln). En estos apuntes se tratan en su totalidad en este apartado.
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * [@nlp_tema2_pres]
 * [@jurafsky2026speech3]. Tema 2, apartado 2.1. "Regular Expressions" (Regular Expressions).
 * [@jurafsky2009speech2]. Tema 2, apartado 2.6 "Regular Expressions" (Regular Expressions).
 :::
 
-Las **expresiones regulares** (*regular expressions* o *regex*) constituyen un lenguaje formal diseñado para definir y localizar patrones de caracteres dentro de un texto. Resultan un recurso clave en múltiples tareas de PLN —como la limpieza, segmentación o extracción de información— y, por defecto, diferencian entre letras mayúsculas y minúsculas.
-
-<!-- En el tema 1 se menciona solo esto de expresiones regulares:
-
-Lenguaje formal para especificar patrones de texto.
-Herramienta fundamental en muchas tareas de PLN.
-Distinguen mayúsculas y minúsculas
--->
-
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 [2023F2.2](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-2), [2023SO.2](../exam/2023so/2023so.qmd#mt-ex-2023so-2), [2024F2.2](../exam/2024f2/2024f2.qmd#mt-ex-2024f2-2), [2024SO.2](../exam/2024so/2024so.qmd#mt-ex-2023f2-2), [2025SO.3](../exam/2025so/2025so.qmd#mt-ex-2025so-3)
 :::
 
-### Aprendizaje automático
+Una **expresión regular** (*regular expressions* o *regex*) es un lenguaje formal utilizado para especificar patrones de búsqueda y validación sobre cadenas de texto. Constituye una herramienta básica y muy habitual en numerosas tareas de PLN (limpieza textual, tokenización, extracción de patrones o reglas de NER).
 
-### Codificación de las clases
+Por defecto, las expresiones regulares distinguen entre mayúsculas y minúsculas (*case-sensitive*), salvo que se active explícitamente una opción en contra.
 
-### Rasgos típico clasificador
+Las expresiones regulares se definen de forma recursiva combinando patrones sencillos mediante operaciones formales, entre los que se encuentran:
+
+* **Carácter literal:** un carácter individual constituye por sí mismo una expresión regular que encaja con ese mismo carácter.
+* **Disyunción o unión (`e1|e2`):** coincide con la cadena que encaje con `e1` o con `e2`.
+* **Concatenación (`e1e2`):** coincide con una secuencia formada por un encaje de `e1` seguido inmediatamente por un encaje de `e2`.
+* **Clausura de Kleene (`e1*`):** representa una secuencia de cero o más repeticiones de cadenas que encajan con `e1`.
+
+Asimismo, suelen incorporarse atajos o clases predefinidas para conjuntos frecuentes de caracteres (como dígitos o caracteres alfanuméricos) y cuantificadores para expresar repeticiones.
+
+Listado de operadores y metacaracteres principales de expresiones regulares:
+
+| Expresión / Operador | Significado | Ejemplo / Uso |
+| :--- | :--- | :--- |
+| `.` | Comodín (*wildcard*): encaja con cualquier carácter (habitualmente excepto salto de línea, según el modo). | `a.c` encaja con `abc`, `a1c`, `a-c` |
+| `^abc` | Ancla de inicio: encaja con `abc` únicamente al comienzo de la cadena. | `^Hola` encaja al inicio del texto |
+| `abc$` | Ancla de fin: encaja con `abc` únicamente al final de la cadena. | `fin$` encaja al final del texto |
+| `[abc]` | Conjunto de caracteres: encaja con cualquiera de los caracteres listados. | `[aeiou]` encaja con una vocal en minúscula |
+| `[A-Z0-9]` | Rango de caracteres: encaja con cualquier carácter dentro del intervalo indicado. | `[0-9]` encaja con un dígito |
+| `ed\|ing\|s` | Disyunción: encaja con cualquiera de las alternativas separadas por `\|`. | `ed\|ing` encaja con `ed` o `ing` |
+| `*` | Cero o más repeticiones del elemento anterior (clausura de Kleene). | `a*`, `[a-z]*` |
+| `+` | Una o más repeticiones del elemento anterior. | `a+`, `[a-z]+` |
+| `?` | Cero o una repetición del elemento anterior (elemento opcional). | `a?`, `[a-z]?` |
+| `{n}` | Exactamente `n` repeticiones del elemento anterior ($n \in \mathbb{N}_0$). | `[0-9]{4}` (cuatro dígitos) |
+| `{n,}` | Al menos `n` repeticiones del elemento anterior. | `[0-9]{2,}` |
+| `{,n}` | Como máximo `n` repeticiones del elemento anterior. | `[0-9]{,3}` |
+| `{m,n}` | Entre `m` y `n` repeticiones del elemento anterior (inclusive). | `[a-z]{2,5}` |
+| `( ... )` | Agrupación: delimita el alcance (*scope*) de otros operadores (como `\|` o cuantificadores). | `a(b\|c)+` |
+
+Se puede consultar la documentación o referencias del lenguaje/librería empleada (como el módulo `re` de Python) para obtener clases abreviadas adicionales, anclas de palabra o cuantificadores no codiciosos.
+
+Se muestran a continuación ejemplos de rasgos o patrones que podrían formular reglas de extracción basadas en expresiones regulares:
+
+| Rasgo o patrón | Ejemplo | Idea / posible entidad |
+| :--- | :--- | :--- |
+| Número de 4 dígitos | `2024` | Año de 4 dígitos (expresión temporal) |
+| Todo en mayúsculas | `CNMV` | Siglas de una organización o institución |
+| Mayúscula seguida de punto | `M.` | Inicial de un nombre de pila (persona) |
+| Combinación de letras y dígitos | `REF8420` | Código de referencia, matrícula o identificador de producto |
+
+### NER: Aprendizaje automático {#ner-aprendizaje-automatico}
+
+Cuando las entidades no siguen patrones fijos fáciles de capturar mediante diccionarios o reglas, el NER se formula habitualmente como un problema de etiquetado de secuencias (*sequence labeling*) supervisado.
+
+El flujo de trabajo se divide en dos fases principales:
+
+1. **Fase de entrenamiento**
+  1. **Recopilación del corpus:** reunir un conjunto de documentos representativo del dominio o tipo de textos que se desea analizar.
+  2. **Anotación a nivel de *token*:** etiquetar manualmente cada *token* (palabra o signo de puntuación) con la clase de entidad a la que pertenece (por ejemplo, `PER`, `ORG`, `LOC`, habitualmente bajo esquemas como IOB) o con la etiqueta `O` (*Other* / fuera de entidad) cuando no forma parte de ninguna.
+  3. **Extracción o diseño de rasgos (*feature engineering*):** definir las características lingüísticas y contextuales relevantes para describir cada *token* y su entorno (forma de la palabra, mayúsculas, prefijos/sufijos, categoría gramatical o *tokens* vecinos).
+  4. **Entrenamiento del modelo:** entrenar un clasificador secuencial (como CRF, HMM o modelos neuronales) capaz de aprender la relación entre los rasgos extraídos y la secuencia de etiquetas.
+2. **Fase de predicción y evaluación**
+  1. **Entrada de nuevos textos:** recibir un conjunto de documentos sin etiquetar (o de prueba, en el caso de evaluación).
+  2. **Inferencia de etiquetas:** aplicar el modelo entrenado en la fase anterior para predecir la etiqueta correspondiente a cada *token* de la secuencia.
+  3. **Formateo de la salida:** agrupar los *tokens* etiquetados en menciones completas y generar una salida legible con las entidades reconocidas y sus categorías.
+
+#### NER: Codificación de las clases
+
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
+
+[2022F2.3](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-3), [2025F2.3](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-3), [2026F2.2](../exam/2026f2/2026f2.qmd#mt-ex-2026f-2)
+:::
+
+Dado que muchas entidades nombradas abarcan varios *tokens* consecutivos (por ejemplo, nombres compuestos o denominaciones de organizaciones), los clasificadores secuenciales necesitan un esquema de anotación a nivel de palabra que permita delimitar con exactitud dónde empieza y termina cada entidad, especialmente cuando aparecen dos entidades distintas de la misma categoría seguidas.
+
+Los sistemas de etiquetado más habituales son:
+
+* **Esquema IOB:**
+  * **`I-<CLASE>` (*Inside*):** marca los *tokens* siguientes que continúan dentro de la misma entidad.
+  * **`O` (*Other*):** indica que el *token* no pertenece a ninguna entidad.
+  * **`B-<CLASE>` (*Begin*):** marca el primer *token* de una entidad de esa clase.
+* **Esquema IO:** simplifica el esquema anterior eliminando el prefijo `B-` y utilizando únicamente `I-<CLASE>` para cualquier *token* que forme parte de una entidad y `O` para los externos (lo que impide distinguir directamente el límite entre dos entidades adyacentes de la misma categoría).
+* **BILOU** (*Begin, Inside, Last, Outside, Unit*)
+
+El esquema IOB aparece a veces también como BIO, que conserva un orden más lógico a la hora de presentar las etiquetas; no obstante tanto en los apuntes como en las bibliotecas aparece como IOB.
+
+En los exámenes, el significado de IOB se simplifica y omite la clase que va después de `B-<CLASE>` e `I-<CLASE>`, quedando solo como `B` y `I`.
+
+Ejemplo comparativo de anotación para la oración *«Laura Gómez trabaja en Telefónica España desde ayer»*:
+
+| Token | Esquema IOB | Esquema IO |
+| :--- | :--- | :--- |
+| `Laura` | `B-PER` | `I-PER` |
+| `Gómez` | `I-PER` | `I-PER` |
+| `trabaja` | `O` | `O` |
+| `en` | `O` | `O` |
+| `Telefónica` | `B-ORG` | `I-ORG` |
+| `España` | `I-ORG` | `I-ORG` |
+| `desde` | `O` | `O` |
+| `ayer` | `O` | `O` |
+
+#### NER: Rasgos típicos clasificador
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* [@nlp_tema2_pres]. Apartado "NER: Rasgos típicos clasificador "
+:::
+
+En los enfoques de aprendizaje automático supervisado, cada palabra o *token* $w_i$ se representa mediante un vector de características (*features*) que captura tanto sus propiedades internas como su contexto inmediato en la oración. Entre los rasgos más habituales destacan:
+
+* **Información léxica:** la propia palabra $w_i$ (o su lema) y las palabras vecinas dentro de una ventana de contexto (por ejemplo, $w_{i-2}, w_{i-1}, w_{i+1}, w_{i+2}$).
+* **Información morfosintáctica:** la categoría gramatical (*POS tag*) de $w_i$, las etiquetas *POS* de las palabras vecinas y, en muchos casos, etiquetas de agrupamiento sintáctico (*chunking*, como `B-NP` o `I-NP`).
+* **Rasgos subléxicos (morfológicos):** presencia de determinados prefijos o sufijos (por ejemplo, terminaciones frecuentes en gentilicios, fármacos o apellidos).
+* **Rasgos ortográficos y tipográficos:** si el *token* empieza por mayúscula, está escrito íntegramente en mayúsculas, contiene dígitos o signos de puntuación, o su forma resumida (*short shape*, que comprime secuencias de mayúsculas en `X`, minúsculas en `x` y dígitos en `d`).
+* **Recursos externos:** pertenencia del *token* o de la secuencia a diccionarios o *gazetteers* de nombres propios.
+
+En la siguiente tabla se muestra una representación típica a nivel de *token* (con su categoría *POS*, etiqueta sintáctica de *chunk*, forma ortográfica resumida y etiqueta objetivo en formato IOB):
+
+##### Ejemplo de representación tabular de rasgos y etiquetas
+
+En la siguiente tabla se muestra una representación típica a nivel de *token* (con su categoría *POS*, etiqueta sintáctica de *chunk*, forma ortográfica resumida y etiqueta objetivo en formato IOB) para la oración: *«Iberia Express, filial de Grupo IAG, igualó ayer la oferta, declaró la portavoz Elena Castro.»*
+
+| Word | POS | Chunk | Short shape | Label |
+| :--- | :--- | :--- | :--- | :--- |
+| `Iberia` | `PROPN` | `B-NP` | `Xx` | `B-ORG` |
+| `Express` | `PROPN` | `I-NP` | `Xx` | `I-ORG` |
+| `,` | `PUNCT` | `O` | `,` | `O` |
+| `filial` | `NOUN` | `B-NP` | `x` | `O` |
+| `de` | `ADP` | `B-PP` | `x` | `O` |
+| `Grupo` | `PROPN` | `B-NP` | `Xx` | `B-ORG` |
+| `IAG` | `PROPN` | `I-NP` | `X` | `I-ORG` |
+| `,` | `PUNCT` | `O` | `,` | `O` |
+| `igualó` | `VERB` | `B-VP` | `x` | `O` |
+| `ayer` | `ADV` | `B-ADVP` | `x` | `O` |
+| `la` | `DET` | `B-NP` | `x` | `O` |
+| `oferta` | `NOUN` | `I-NP` | `x` | `O` |
+| `,` | `PUNCT` | `O` | `,` | `O` |
+| `declaró` | `VERB` | `B-VP` | `x` | `O` |
+| `la` | `DET` | `B-NP` | `x` | `O` |
+| `portavoz` | `NOUN` | `I-NP` | `x` | `O` |
+| `Elena` | `PROPN` | `I-NP` | `Xx` | `B-PER` |
+| `Castro` | `PROPN` | `I-NP` | `Xx` | `I-PER` |
+| `.` | `PUNCT` | `O` | `.` | `O` |
+
+![Ejemplo de clasificador secuencial basado en ventana deslizante](images/ner-clasificador-ejemplo.webp)
 
 ### NER en NTLK
 
-::: {.callout-note collapse="false"}
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
-* [@nlp_tema2_pres]
+* [@nlp_tema2_pres]. Apartado "NER en tlk".
 * [@bird_nltk_book]. Apartado 7.5 "[Named Entity Recognition](https://www.nltk.org/book/ch07.html#named-entity-recognition)".
 * [@bird2009natural]. Capítulo 7, apartado 7.5 "Named Entity Recognition".
 :::
 
+NLTK incluye un reconocedor de entidades ya preentrenado accesible mediante la función `nltk.ne_chunk()`, que opera sobre secuencias de *tokens* previamente etiquetadas gramaticalmente (*POS tagging*).
+
+``ntlk.ne_chunk()`` funciona en dos modos, dependiendo del valor del campo `binary`:
+
+* **Modo binario (`binary=True`):** delimita las entidades nombradas sin distinguir su categoría semántica, asignándoles la etiqueta genérica `NE`.
+* **Modo multiclase (`binary=False`, por defecto):** clasifica cada entidad según su tipo (por ejemplo, `PERSON`, `ORGANIZATION` o `GPE`).
+
+```python
+import nltk
+
+nltk.download("punkt_tab")
+nltk.download("averaged_perceptron_tagger_eng")
+nltk.download("maxent_ne_chunker_tab")
+nltk.download("words")
+
+doc = (
+    "Elena Navarro es una investigadora española en inteligencia artificial. "
+    "Trabajó como directora de investigación en IberTech, donde coordinó el "
+    "equipo de visión por computador. Actualmente es profesora titular en la "
+    "Universidad de Salamanca y cofundadora de DataPulse. Elena nació en "
+    "Valencia en 1985 y su familia procede de Sevilla."
+)
+
+# Tokenización y etiquetado morfosintáctico (POS)
+tokens = nltk.word_tokenize(doc, language="spanish")
+tagged_tokens = nltk.pos_tag(tokens)
+
+# Reconocimiento de entidades nombradas (devuelve un árbol de fragmentos / Tree)
+ne_tree = nltk.ne_chunk(tagged_tokens)
+
+# Extracción de entidades nombradas y su categoría
+named_entities = []
+for subtree in ne_tree:
+    if hasattr(subtree, "label"):
+        entity_name = " ".join(token for token, _ in subtree.leaves())
+        entity_type = subtree.label()
+        named_entities.append((entity_name, entity_type))
+
+print(named_entities)
+```
+
 ### NER en spaCy
 
-### Evaluación
+A diferencia de NLTK, spaCy incluye modelos preentrenados específicamente para español que resuelven el reconocimiento de entidades nombradas (NER) de manera integrada al procesar el texto.
 
-::: {.callout-note collapse="false"}
+Al ejecutar un modelo sobre un texto, las entidades detectadas se almacenan automáticamente en el objeto `Doc`:
+
+* `doc.ents`: secuencia de objetos `Span` correspondientes a las entidades reconocidas, donde cada entidad tiene propiedades como `.text` y `.label_`.
+* Atributos a nivel de *token*:
+  * `token.ent_type_`: tipo de la entidad (por ejemplo, `PER` (persona), `ORG` (organización), `LOC` (ubicación), `MISC` (miscelánea), etc.). Si no es una entidad, devuelve una cadena vacía `""`.
+  * `token.ent_iob_`: código IOB de la entidad (`"B"` para inicio de entidad, `"I"` para continuación, `"O"` para fuera de entidad y `""` si no se ha asignado etiqueta).
+
+```python
+import spacy
+
+# Carga del modelo en español
+nlp = spacy.load("es_core_news_sm")
+
+texto = (
+    "Elena Navarro trabaja en IberTech desde su oficina en Valencia. "
+    "Participará en el foro IA-Futuro."
+)
+doc = nlp(texto)
+
+print("--- Entidades detectadas ---")
+for ent in doc.ents:
+    print(f"Texto: {ent.text:<25} | Categoría: {ent.label_}")
+
+print("\n--- Información NER por token ---")
+for token in doc:
+    # Construcción de la etiqueta IOB combinada
+    tag_iob = (
+        f"{token.ent_iob_}-{token.ent_type_}"
+        if token.ent_iob_ in ("B", "I")
+        else token.ent_iob_
+    )
+    print(f"{token.text:<15} | POS: {token.pos_:<6} | NER: {tag_iob}")
+```
+
+Atributos de entidad en el token (spacy.tokens.Token):
+  * `ent_type_`: nombre de la clase de entidad ("PER", "ORG", "LOC", "MISC").
+  * `ent_iob_`: código de etiquetado IOB:
+    * `"I"`: token interior o de continuación de una entidad (*Inside*).
+    * `"O"`: token fuera de toda entidad (*Outside*).
+    * `"B"`: primer token de una entidad (*Begin*).
+    * `""`: sin etiqueta asignada.
+
+### NER: Evaluación {#ner-evaluacion}
+
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
-* [@nlp_tema2_pres]
+* [@nlp_tema2_pres]. Apartado "NER: Evaluación"
 * [@jurafsky2026speech3]. Tema 18, apartado 8.6 "Evaluation of Named Entity Recognition".
 :::
 
-### Deep Learning
+Para medir el rendimiento de un sistema de reconocimiento de entidades nombradas (NER), se utilizan conjuntos de datos de prueba no empleados durante el entrenamiento y estándares de referencia establecidos en competiciones internacionales:
 
-### Transformers
+* **[CoNLL-2002](https://www.clips.uantwerpen.be/conll2002/ner/)** (*Language-Independent Named Entity Recognition I*): enfocada en español y neerlandés.
+* **[CoNLL-2003](https://www.clips.uantwerpen.be/conll2003/ner/)** (*Language-Independent Named Entity Recognition II*): enfocada en inglés y alemán.
 
-## Extracción de relaciones
+En la evaluación estándar (como la empleada en los scripts oficiales de CoNLL), no se evalúa *token* a *token* de forma aislada, sino por entidades completas (una entidad extraída se considera correcta únicamente si coinciden tanto sus límites exactos como su categoría):
 
-::: {.callout-note collapse="false"}
+* **$N$**: número total de entidades reales en el corpus de referencia (*gold standard*).
+* **$E$**: número total de entidades predichas o extraídas por el sistema.
+* **$C$**: número de entidades extraídas por el sistema que son exactamente correctas.
+
+A partir de estos recuentos se calculan las [métricas](1.qmd#medidas) habituales:
+
+* **Cobertura (*Recall*):** proporción de entidades reales que el sistema logra detectar.
+  $$\text{Recall} = \frac{C}{N}$$
+* **Precisión (*Precision*):** proporción de entidades extraídas por el sistema que son realmente correctas.
+  $$\text{Precision} = \frac{C}{E}$$
+* **Medida $F_1$ (*F-Measure*):** media armónica entre precisión y cobertura.
+  $$F_1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
+
+Como ejemplo, supongamos la oración *«Clara Morales de Banco Central Europeo analizó la ruta de Frankfurt .»*, comparando la anotación de referencia frente a la predicción de un modelo (en esquema IOB):
+
+| Token | Referencia | Predicción del modelo |
+| :--- | :---: | :---: |
+| `Clara` | `B-PER` | `O` |
+| `Morales` | `I-PER` | `B-PER` |
+| `de` | `O` | `O` |
+| `Banco` | `B-ORG` | `B-ORG` |
+| `Central` | `I-ORG` | `I-ORG` |
+| `Europeo` | `I-ORG` | `O` |
+| `analizó` | `O` | `O` |
+| `la` | `O` | `O` |
+| `ruta` | `O` | `O` |
+| `de` | `O` | `O` |
+| `Frankfurt` | `B-LOC` | `B-LOC` |
+| `.` | `O` | `O` |
+
+Para la secuencia anterior, el desglose de recuentos (equivalentes a verdaderos positivos $TP$, falsos positivos $FP$ y falsos negativos $FN$ a nivel de entidad) y el cálculo de métricas es el siguiente:
+
+* **Entidades de referencia ($N = TP + FN = 3$):** `[Clara Morales]` (`PER`), `[Banco Central Europeo]` (`ORG`) y `[Frankfurt]` (`LOC`).
+* **Entidades extraídas por el sistema ($E = TP + FP = 3$):** `[Morales]` (`PER`), `[Banco Central]` (`ORG`) y `[Frankfurt]` (`LOC`).
+* **Entidades extraídas correctas ($C = TP = 1$):** únicamente `[Frankfurt]` (`LOC`) coincide exactamente en límites y categoría (tanto `[Morales]` como `[Banco Central]` fallan en la delimitación).
+
+A partir de estos valores se obtienen las métricas del ejemplo:
+
+$$\text{Precision} = \frac{TP}{TP + FP} = \frac{C}{E} = \frac{1}{3} \approx 0{,}33$$
+
+$$\text{Recall (Cobertura)} = \frac{TP}{TP + FN} = \frac{C}{N} = \frac{1}{3} \approx 0{,}33$$
+
+$$F_1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = \frac{2 \cdot \frac{1}{3} \cdot \frac{1}{3}}{\frac{1}{3} + \frac{1}{3}} = \frac{1}{3} \approx 0{,}33$$
+
+Consideraciones experimentales en la evaluación:
+
+* **Validación cruzada (*10-fold cross-validation*):** cuando no se dispone de una partición fija de prueba o se busca una estimación más robusta, el corpus se divide en 10 subconjuntos (*folds*) disjuntos. Se realizan 10 ejecuciones en las que cada subconjunto actúa una vez como conjunto de *test* y los 9 restantes como *entrenamiento*, promediando finalmente las métricas obtenidas.
+* **Compromiso entre precisión y cobertura (*precision-recall trade-off*):** los hiperparámetros, umbrales de decisión o reglas del modelo pueden ajustarse para priorizar una métrica sobre la otra según las necesidades de la aplicación (por ejemplo, favorecer una mayor **cobertura** cuando interesa no pasar por alto ninguna posible entidad, o una mayor **precisión** cuando resulta crítico minimizar los falsos positivos).
+
+### NER: Deep Learning {#ner-deep-learning}
+
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
-* [@nlp_tema2_pres]
+* [@nlp_tema2_pres]. Apartado "NER: Deep Learning"
+:::
+
+Los sistemas modernos de reconocimiento de entidades nombradas basados en **aprendizaje profundo** (***deep learning***) reducen la necesidad de diseñar rasgos manuales (*feature engineering*) y representan el texto mediante vectores densos de baja dimensión.
+
+*Word embeddings* e hipótesis distribucional:
+
+* **Representación densa:** los ***word embeddings*** son un conjunto de técnicas para obtener representaciones vectoriales continuas del significado de las palabras en un espacio de dimensión mucho menor que el tamaño del vocabulario del idioma.
+* **Hipótesis distribucional:** se fundamentan en la idea de que las palabras que aparecen en contextos similares tienden a presentar significados similares.
+* **Geometría del espacio vectorial y analogías:** las palabras semánticamente cercanas quedan próximas en el espacio vectorial, lo que permite capturar relaciones mediante operaciones vectoriales (por ejemplo, $\text{rey} + \text{mujer} - \text{hombre} \approx \text{reina}$).
+* **Métodos de construcción:** pueden generarse a partir de estadísticas de coocurrencia / contadores de palabras o mediante modelos neuronales y factorización de matrices, como **Word2Vec** o **GloVe** (a lo que en arquitecturas más recientes se suman representaciones contextuales generadas por *transformers*).
+
+Arquitecturas neuronales habituales en NER:
+
+* **Redes Bi-LSTM:** los modelos clásicos de *Deep Learning* para NER emplean habitualmente redes **LSTM bidireccionales (*Bi-LSTM*)**, capaces de procesar cada *token* incorporando información tanto del contexto anterior (izquierda) como del posterior (derecha).
+* **Representación de entrada:** suelen combinar *embeddings* a nivel de palabra (para capturar semántica) y *embeddings* a nivel de carácter (construidos, por ejemplo, con CNN o LSTM sobre los caracteres del *token*, muy útiles para morfología, sufijos, mayúsculas o palabras fuera de vocabulario).
+* **Predicción por *token* y capas adicionales:** para cada palabra, la red produce una distribución de probabilidad sobre el conjunto de etiquetas posibles (como las del esquema IOB), y su rendimiento suele refinarse añadiendo capas posteriores —por ejemplo, una capa **CRF** (*Conditional Random Field*) para modelar dependencias entre etiquetas adyacentes— o capas densas de salida.
+
+![](imagenes/ner-dl-ejemplo.jpg)
+
+Códigos de ejemplo en repositorios de código abiertos donde se emplea *deep learning* para tareas de PLN:
+
+* [POS tagging](https://github.com/UKPLab/deeplearning4nlp-tutorial/tree/master/2016-11_Seminar/Session%201%20-%20SENNA/code%20for%20POS)
+* [NER](https://github.com/UKPLab/deeplearning4nlp-tutorial/tree/master/2016-11_Seminar/Session%201%20-%20SENNA/code%20for%20NER)
+
+### NER: Transformers {#ner-transformers}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* [@nlp_tema2_pres]. Apartado "NER: Transformers"
+:::
+
+Los ***transformers*** son arquitecturas de redes neuronales profundas diseñadas para procesar secuencias mediante mecanismos de autoatención (*self-attention*), responsables de los mayores avances recientes en el Procesamiento del Lenguaje Natural (PLN) y ampliamente aplicados al reconocimiento de entidades nombradas (NER).
+
+* **Modelado directo de dependencias de largo alcance:** a diferencia de las redes recurrentes tradicionales (como las LSTM), el mecanismo de autoatención conecta directamente cualquier par de posiciones dentro de la secuencia, independientemente de la distancia que las separe. De este modo, las dependencias a larga distancia tienen la misma facilidad para ser capturadas que las relaciones locales o de corto alcance.
+* **Representaciones contextuales profundas (BERT):** modelos codificadores bidireccionales como **BERT** (*Bidirectional Encoder Representations from Transformers*) marcaron un punto de inflexión al generar representaciones contextualizadas de cada *token* atendiendo simultáneamente al contexto izquierdo y derecho, sobre las que basta añadir una capa lineal (o CRF) de clasificación por *token* (*fine-tuning*) para resolver NER.
+* **Escalabilidad y requisitos de entrenamiento:** cuando se dispone de suficientes datos y capacidad de cómputo (especialmente mediante preentrenamiento autosupervisado en grandes corpus y posterior ajuste fino), estos modelos superan habitualmente el rendimiento de las arquitecturas recurrentes clásicas.
+
+#### NER: Corpus
+
+Corpus para NER:
+
+* [The CoNLL 2003 corpus](https://www.clips.uantwerpen.be/conll2003/ner/) (inglés): anotaciones y NIST (texto).
+* CoNLL 2002 (español): empaquetado en NLTK.
+* [ADE](https://github.com/trunghlt/AdverseDrugReaction/tree/master/ADE-Corpus-V2): reacciones adversas a medicamentos.
+
+## Extracción de relaciones {#extraccion-de-relaciones}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* [@nlp_tema2_pres]. Apartado "Extracción de relaciones"
+* [@jurafsky2026speech2]. Tema 21, apartado 22.2 "Relation Detection and Classification".
 * [@jurafsky2026speech3]. Tema 21, apartado 21.1 "Relation Extraction".
 :::
+
+La **extracción de relaciones** (en inglés, *relation extraction*, ***RE***), referida en algunas bibliografías como **detección y clasificación de errores**, es la subtarea de la extracción de información que busca identificar y clasificar las relaciones semánticas o estructurales que existen entre entidades nombradas (o expresiones de interés) de un texto, indicando el tipo de relación y las categorías de las entidades implicadas:
+
+Entre los tipos de relaciones más habituales en PLN y dominios especializados destacan:
+
+* **Composición / pertenencia:** *parte de* (*part-of*), filial o subdivisión.
+* **Jerarquía o cargo:** `PERSONA` *presidente-de* / *dirige* `ORGANIZACIÓN`.
+* **Ámbito biomédico:** `MEDICAMENTO` *cura* `ENFERMEDAD` o `MEDICAMENTO` *provoca* `EFECTO ADVERSO` (`ENFERMEDAD`).
+* **Localización o atributos:** vínculo espacial o propiedad asociada a una entidad.
+
+Como ejemplo práctico de extracción de relaciones (RE), a partir del fragmento: *«El Museo del Prado es una pinacoteca ubicada en Madrid, inaugurada en 1819 y que alberga más de 8.000 pinturas y 700 esculturas...»*, pueden extraerse relaciones como:
+
+| Entidad origen | Relación / predicado | Entidad destino o valor |
+| :--- | :--- | :--- |
+| `Museo del Prado` | `ES` | `Pinacoteca` |
+| `Museo del Prado` | `LOCALIZACIÓN` | `Madrid` |
+| `Museo del Prado` | `AÑO_INAUGURACIÓN` | `1819` |
+| `Museo del Prado` | `NUM_PINTURAS` | `> 8.000` |
+| `Museo del Prado` | `NUM_ESCULTURAS` | `> 700` |
+
+![Categorías de relaciones semánticas en extracción de relacciones](images/re-ejemplo.jpg)
+
+En el ámbito biomédico, un recurso de referencia es el **[UMLS](https://www.nlm.nih.gov/research/umls/index.html)** (*Unified Medical Language System*), desarrollado por la Biblioteca Nacional de Medicina de Estados Unidos (*National Library of Medicine*, NLM). Se trata de un compendio que integra múltiples vocabularios y terminologías médicas para estandarizar conceptos y facilitar el procesamiento de textos clínicos y científicos.
+
+Su **red semántica** (*semantic network*) clasifica los conceptos en alrededor de 134 categorías mayores (o tipos semánticos) y establece 54 tipos de relaciones entre ellas, permitiendo representar hechos biomédicos mediante tripletas de la forma Entidad – Relación – Entidad:
+
+* **Ejemplo:** `Amoxicilina` (*Fármaco / Sustancia farmacológica*) $\rightarrow$ **`TREATS`** (*trata*) $\rightarrow$ `Neumonía bacteriana` (*Enfermedad o síndrome*)
+
+| Entidad 1 | Relación | Entidad 2 |
+| :--- | :--- | :--- |
+| `Amoxicilina` | `TREATS` (*trata*) | `Neumonía bacteriana` |
+| `Streptococcus pneumoniae` | `CAUSES` (*causa*) | `Neumonía bacteriana` |
+| `Alvéolo pulmonar` | `PART_OF` (*parte de*) | `Pulmón` |
+
+Además de extraer relaciones directamente desde texto libre, los sistemas de extracción de información y PLN suelen apoyarse en recursos estructurados y bases de conocimiento ya existentes:
+
+* ***Infoboxes* de Wikipedia:** son tablas estructuradas situadas habitualmente en la parte superior derecha de los artículos de Wikipedia que condensan atributos clave de una entidad (por ejemplo, en el artículo de la *Universidad de Salamanca* o de *Stanford*, campos como ubicación/estado, fecha de fundación o dirección).
+  * Sus pares clave-valor pueden transformarse en relaciones explícitas (como `RECTOR_DE` o `UBICADA_EN`) o representarse mediante **tripletas RDF** (*Resource Description Framework*), formadas por una tupla `(sujeto / entidad, predicado / relación, objeto / entidad)`.
+* **Ontologías y redes léxicas:** constituyen otra fuente relevante de conocimiento relacional. Por ejemplo, **WordNet** organiza conceptos y sentidos en redes semánticas que incluyen relaciones jerárquicas como la **hiperonimia** o relación *es-un* (*is-a*) entre clases (por ejemplo, *«violonchelo»* como hipónimo de *«instrumento de cuerda»*).
+
+El [corpus ADE](1.qmd#corpus-ade) (*Adverse Drug Events*), que incluía medicamentos y efectos adversos, tiene el siguiente formato: 
+
+1. Identificador del documento
+2. Oración
+3. Efecto adverso
+4. Posición inicial de la reacción adversa
+5. Posición final de la reacción adversa
+6. Medicamento
+7. Posición inicial del medicamento a nivel de documento
+8. Posición inicial del medicamento a nivel de documento
+
+Un ejemplo es:
+
+```text
+9934637|In this article, we present the case of a vitiligo patient who was admitted to our facility with an intense burn after the topical use of 8-methoxypsoralen solution as a suntanning agent.|intense burn|771|783|8-methoxypsoralen|809|826
+```
+
+Disponer de **corpus de datos anotados con relaciones** (conjuntos de textos donde las entidades y las relaciones semánticas entre ellas están etiquetadas de forma explícita y consistente) resulta fundamental en el ciclo de vida de los sistemas de extracción de relaciones, ya que permiten:
+
+* **Desarrollar y entrenar sistemas:** proporcionan los ejemplos supervisados necesarios para entrenar modelos de aprendizaje automático y *Deep Learning*, así como para ajustar hiperparámetros o diseñar patrones y reglas de extracción.
+* **Evaluar el rendimiento:** sirven como referencia estándar (*gold standard*) mediante particiones de prueba (*test*) independientes para medir objetivamente la calidad de las predicciones con métricas como precisión, cobertura (*recall*) y medida $F_1$.
+* **Comparar enfoques de manera reproducible:** establecen un marco común (*benchmark*) que facilita contrastar distintos algoritmos, arquitecturas o modelos sobre exactamente los mismos datos y criterios de evaluación.
+
+Las [métricas](1.qmd#metricas) para evaluar RE son precisión, cobertura y medida-f.
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 [2026F2.3](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-3)
 :::
 
-## Principales técnicas
+### Principales técnicas {#re-principales-tecnicas}
 
-### Patrones léxico-sintácticos
+Las técnicas principales empleadas en RE son:
+
+* [Patrones](#re-patrones-lexico-sintacticos)
+* [Aprendizaje automático supervisado](#extraccion-de-relaciones-supervisada)
+* [Técnicas semisupervisadas](#extraccion-de-relaciones-semisupervisada)
+* [Técnicas no supervisadas](#extraccion-no-supervisada-de-relaciones)
+
+#### Patrones léxico-sintácticos {#re-patrones-lexico-sintacticos}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 [2026SO.1](../exam/2026so/2026so.qmd#mt-ex-2026so-1)
 :::
 
-### Extracción de relaciones supervisada / Aprendizaje automático supervisado
+Uno de los enfoques clásicos para extraer relaciones consiste en identificar estructuras léxicas y sintácticas recurrentes que expresan explícitamente un vínculo semántico. En su trabajo pionero sobre adquisición automática de hipónimos (*Automatic Acquisition of Hyponyms from Large Text Corpora*, 1992), Marti Hearst propuso un conjunto de patrones para detectar relaciones de jerarquía o inclusión (**`IS-A`** / hiperonimia).
 
-#### Métodos basados en clasificadores secuenciales
+Por ejemplo, ante la oración: *«...temples, treasuries, and other important civic buildings»* (*«...templos, tesorerías y otros edificios cívicos importantes»*):
 
-### Extracción de relaciones semisupervisada / Técnicas semisupervisadas
+* **$X$ (hipónimo / subtipo):** `temples`, `treasuries`
+* **$Y$ (hiperónimo / supertipo):** `important civic buildings`
+* **Relación extraída:** $X \xrightarrow{\text{IS-A}} Y$
 
-#### Bootstrap
+Ejemplos de patrones de Hearst y ocurrencias
 
-### Extracción de relaciones con supervisión distante
+| Patrón de Hearst | Ejemplo de ocurrencia |
+| :--- | :--- |
+| `X and other Y` | *...temples, treasuries, **and other** important civic buildings.* |
+| `X or other Y` | *Bruises, wounds, broken bones **or other** injuries...* |
+| `Y such as X` | *The bow lute, **such as** the Bambara ndang...* |
+| `Such Y as X` | *...**such** authors **as** Herrick, Goldsmith, and Shakespeare.* |
+| `Y including X` | *...common-law countries, **including** Canada and England...* |
+| `Y, especially X` | *European countries, **especially** France, England, and Spain...* |
 
-### Extracción no supervisada de relaciones / Técnicas no supervisadas
+A la hora de obtener estos patrones o reglas de extracción, existen dos estrategias principales con compromisos opuestos:
 
-### Evaluación de la extracción de relaciones semi o no supervisada
+* **Construcción manual de patrones:**
+  * **Ventajas:** suelen alcanzar una **precisión alta** y pueden adaptarse con detalle a dominios específicos (como el biomédico o el jurídico).
+  * **Desventajas:** presentan una **baja cobertura** (*recall*), ya que resulta difícil anticipar todas las variantes lingüísticas posibles, y requieren un **alto esfuerzo** humano de diseño y mantenimiento.
+* **Aproximaciones basadas en aprendizaje:**
+  * **Funcionamiento:** emplean modelos estadísticos o de aprendizaje automático para descubrir patrones de forma automática y portarlos con mayor facilidad a nuevos dominios.
+  * **Compromiso:** evitan el coste manual de redactar reglas explícitas, a cambio de requerir conjuntos de **ejemplos anotados** (o técnicas de supervisión débil / *bootstrapping*) para su entrenamiento.
 
-### Expresiones temporales
+#### Extracción de relaciones supervisada {#extraccion-de-relaciones-supervisada}
 
-::: {.callout-note collapse="false"}
+Cuando se dispone de corpus anotados, la extracción de relaciones puede formularse como una tarea de aprendizaje supervisado siguiendo un flujo de trabajo estructurado:
+
+Fases del desarrollo de un sistema supervisado:
+
+1. **Diseño del marco de aprendizaje:**
+   * Seleccionar los tipos de entidades relevantes del dominio (por ejemplo, `ORG`, `PER`).
+   * Definir el inventario de relaciones de interés (por ejemplo, `EMPLEADO_DE`, `FILIAL_DE`).
+2. **Obtención o creación de datos anotados:**
+   * Reunir un corpus representativo del dominio.
+   * Identificar las menciones de entidades en el texto (mediante anotación manual o un sistema de NER).
+   * Etiquetar las relaciones existentes entre pares de entidades.
+   * Particionar el corpus en conjuntos de **entrenamiento, desarrollo (*validation*) y prueba (*test*)**, o bien plantear un esquema de **validación cruzada**.
+3. **Entrenamiento, ajuste de hiperparámetros y evaluación:** entrenar el clasificador sobre el conjunto de entrenamiento, optimizar sus parámetros con los datos de desarrollo y medir su rendimiento final en el conjunto de prueba.
+
+Formulación como problema de clasificación:
+
+Dado un texto con entidades ya detectadas —por ejemplo: *«**Iberia Express**, filial de **Grupo IAG**, igualó de inmediato la tarifa, afirmó el portavoz **Javier Mendoza»***—, el sistema analiza pares de menciones candidatas ($M_1 = \text{Iberia Express}$ y $M_2 = \text{Javier Mendoza}$) para resolver dos decisiones habituales (en una etapa multiclase o en dos pasos):
+
+* **Detección binaria:** determinar si existe o no una relación semántica entre ambas entidades (*¿están relacionadas?*).
+* **Clasificación semántica:** en caso afirmativo, asignar el tipo exacto de relación (*¿cuál es el tipo de relación?*, como `EMPLEADO_DE` / `PORTAVOZ_DE`).
+
+Rasgos (*features*) habituales del clasificador:
+
+En los modelos supervisados basados en ingeniería de características, cada par de menciones $(M_1, M_2)$ suele representarse mediante rasgos léxicos y posicionales extraídos de la oración:
+
+* **Núcleos (*heads*) de las entidades $M_1$ y $M_2$:** `Iberia`, `Mendoza`
+* **Bolsa de palabras (*bag of words*) y $n$-gramas de las menciones:** `Iberia`, `Express`, `Javier`, `Mendoza`, `Iberia Express`, `Javier Mendoza`
+* **Palabras o bigramas en posiciones relativas al contexto:**
+  * Posición $M_2 - 1$ (palabra inmediatamente anterior a $M_2$): `portavoz`
+  * Posición $M_2 + 1$ (palabra inmediatamente posterior a $M_2$): `afirmó`
+* **Bolsa de palabras o bigramas entre ambas entidades:** `afirmó`, `de`, `el`, `filial`, `Grupo`, `IAG`, `igualó`, `inmediato`, `la`, `portavoz`, `tarifa`
+* **Variantes normalizadas mediante *stemming*:** raíces léxicas (*stems*) de todos los rasgos anteriores para reducir la dispersión morfológica.
+
+##### Métodos basados en clasificadores secuenciales
+
+En el enfoque de métodos basados en clasificadores secuenciales, la tarea de extracción de relaciones se reformula como un problema de **clasificación de secuencias** (de forma análoga a lo visto en etiquetado secuencial o NER):
+
+* **Transformación secuencial:** el texto o la oración (con las menciones de entidades marcadas) se recorre como una secuencia ordenada de elementos (*tokens* o candidatos).
+* **Lectura de izquierda a derecha:** el clasificador procesa los datos de manera secuencial de izquierda a derecha, apoyándose en el historial y las decisiones tomadas en pasos anteriores para predecir la etiqueta del paso actual.
+* **Anotación en secuencia:** los datos de entrada se estructuran y anotan como una secuencia asociada a las etiquetas de salida del espacio de clases considerado (por ejemplo, indicando la ausencia de relación, el inicio/continuación de una relación o el rol/tipo de vínculo entre entidades).
+
+#### Extracción de relaciones semisupervisada {#extraccion-de-relaciones-semisupervisada}
+
+##### Bootstrap {#re-bootstrap}
+
+Cuando se dispone de abundantes datos etiquetados y el conjunto de prueba guarda similitud con el de entrenamiento, los enfoques supervisados logran identificar relaciones con gran precisión. Sin embargo, anotar manualmente un corpus extenso resulta muy costoso en tiempo y recursos, por lo que suelen emplearse métodos **semisupervisados** que exigen mucho menor volumen de etiquetado inicial.
+
+Funcionamiento del ciclo de *bootstrapping*:
+
+El **aprendizaje por *bootstrapping*** arranca a partir de un conjunto reducido de **patrones semilla** muy fiables o de un pequeño conjunto inicial de **tuplas / pares de entidades** ya relacionadas, ampliando progresivamente el conocimiento extraído de forma iterativa:
+
+1. Se toman las parejas de entidades presentes en el conjunto semilla.
+2. Se localizan en nuevos textos (por ejemplo, documentos web u otras colecciones) oraciones en las que aparezcan ambas entidades.
+3. Se analizan y generalizan los contextos lingüísticos en los que coocurren para inducir **nuevos patrones** de extracción.
+4. Se aplican esos nuevos patrones para capturar **nuevas tuplas** de entidades relacionadas, repitiendo el ciclo y filtrando los candidatos más fiables para evitar la deriva semántica (*semantic drift*).
+
+Ejemplo práctico de *bootstrapping* (relación `NACIDO_EN` / `LUGAR_DE_NACIMIENTO`):
+
+1. **Tupla semilla:** `<Federico García Lorca, Fuente Vaqueros>`
+2. **Búsqueda de contextos en documentos:** se localizan oraciones donde coocurren ambas entidades y se abstraen patrones léxico-sintácticos:
+   * *«**Federico García Lorca** nació en **Fuente Vaqueros**, Granada.»* $\rightarrow$ `X nació en Y`
+   * *«La casa natal de **Federico García Lorca** se encuentra en **Fuente Vaqueros**.»* $\rightarrow$ `La casa natal de X se encuentra en Y`
+   * *«**Fuente Vaqueros** es el municipio natal de **Federico García Lorca**.»* $\rightarrow$ `Y es el municipio natal de X`
+3. **Extracción de nuevas tuplas:** se aplican los patrones aprendidos sobre el corpus para capturar nuevos pares candidatos (por ejemplo, `<Miguel de Cervantes, Alcalá de Henares>` o `<Clara Campoamor, Madrid>`).
+4. **Iteración:** se incorporan las tuplas más fiables y se repite el proceso para descubrir nuevos contextos y ampliar la base de conocimiento.
+
+Algoritmo general de *bootstrapping*:
+
+```text
+function BOOTSTRAP(Relación R) returns nuevas tuplas de relación
+    Tuples ← Reunir un conjunto inicial de tuplas semilla con la relación R
+    iterate
+        sentences ← buscar oraciones que contengan las entidades de Tuples
+        patterns  ← generalizar el contexto entre y alrededor de las entidades
+        newpairs  ← aplicar patterns sobre el corpus para extraer nuevas tuplas
+        Newpairs  ← filtrar newpairs con alta confianza
+        Tuples    ← Tuples + Newpairs
+    return Tuples
+```
+
+En los procesos iterativos de bootstrapping existe el riesgo de sufrir **deriva semántica** (*semantic drift*): si se acepta un patrón demasiado genérico o erróneo, este introducirá tuplas incorrectas que, en la siguiente iteración, generarán nuevos patrones aún más desviados de la relación original.
+
+Para evitarlo, los sistemas asignan puntuaciones de confianza tanto a los patrones como a las tuplas extraídas, equilibrando dos criterios principales:
+
+* **Rendimiento** (performance / precisión estimada): proporción de aciertos del patrón respecto al conjunto actual de tuplas ya conocidas con las que encaja.
+* **Productividad** (productivity / cobertura): número total de coincidencias o nuevas tuplas que el patrón es capaz de generar en toda la colección de documentos.
+
+Fijar umbrales de confianza conservadores para aceptar nuevos patrones y nuevas tuplas en cada iteración ayuda a mantener la calidad de la extracción y evita que el sistema se aleje de la relación objetivo.
+
+##### Extracción de relaciones con supervisión distante
+
+La **supervisión distante** combina las ventajas del aprendizaje supervisado con la escalabilidad de los recursos estructurados, evitando la necesidad de anotar oraciones manualmente:
+
+* **Base de conocimiento como fuente masiva de semillas:** en lugar de partir de unas pocas semillas manuales, utiliza una base de datos estructurada o base de conocimiento (como Wikidata, Freebase o tablas de Wikipedia) para obtener un conjunto muy amplio de pares de entidades ya relacionados (aunque sin validar oración por oración en el texto).
+* **Extracción agregada de rasgos:** recorre un corpus extenso de documentos sin etiquetar, localiza todas las oraciones en las que coocurren ambos miembros de cada tupla y extrae múltiples rasgos (léxicos, morfosintácticos, de dependencias, etc.) a partir de todas esas menciones.
+* **Entrenamiento supervisado:** combina los rasgos recopilados para entrenar un clasificador supervisado capaz de predecir la relación en textos nuevos.
+
+Ejemplo práctico de supervisión distante (relación `FUNDADOR_DE`):
+
+Supongamos que queremos entrenar un modelo para identificar la relación `FUNDADOR_DE` (*founder-of*):
+
+1. **Obtención de tuplas desde una base de conocimiento:** se extraen pares conocidos como `<Amancio Ortega, Inditex>` o `<Coco Chanel, Chanel>`.
+2. **Detección de entidades en un corpus masivo:** se aplica un sistema de NER sobre una gran colección de documentos (por ejemplo, cientos de miles de artículos de Wikipedia o noticias).
+3. **Recopilación de oraciones de contexto:** se seleccionan todas las oraciones del corpus donde aparecen simultáneamente las entidades de cada tupla (por ejemplo, todas las menciones conjuntas de `Amancio Ortega` e `Inditex`).
+4. **Extracción y combinación de rasgos:** cada tupla acumula patrones y rasgos extraídos de múltiples oraciones distintas:
+   * `PER fundó ORG`
+   * `ORG, creada por PER en XXXX`
+   * `PER, fundador de ORG`
+5. **Construcción del vector de entrenamiento:** el vector de características asociado a la instancia `<FUNDADOR_DE, Amancio Ortega, Inditex>` agrupa los rasgos léxicos y sintácticos observados en todas las oraciones donde coocurren ambas entidades, y con estos vectores se entrena finalmente el clasificador supervisado.
+
+Algoritmo general de supervisión distante:
+
+```text
+function DISTANT_SUPERVISION(BaseDeDatos D, CorpusTexto T) returns clasificador C
+    observations ← ∅
+    foreach relación R en D
+        foreach tupla (e1, e2) de entidades con relación R en D
+            Sentences    ← oraciones en T que contienen a e1 y e2
+            F            ← rasgos frecuentes extraídos de Sentences
+            observations ← observations + nueva instancia de entrenamiento (e1, e2, F, R)
+    C ← Entrenar clasificador supervisado sobre observations
+    return C
+```
+
+#### Extracción no supervisada de relaciones {#extraccion-no-supervisada-de-relaciones}
+
+La **extracción no supervisada de relaciones**, conocida habitualmente como *Open Information Extraction* (***Open IE***), permite descubrir relaciones directamente a partir de textos abiertos sin depender de esquemas predefinidos.
+
+Sus características principales son:
+
+* **Independencia de dominios y esquemas:** funciona sin necesidad de conjuntos de entrenamiento anotados manualmente ni de un catálogo cerrado de tipos de relaciones definidos de antemano.
+* **Basada en modelos estadísticos y lingüísticos:** emplea enfoques estadísticos y análisis morfosintácticos para identificar relaciones expresadas directamente mediante las propias palabras del texto (habitualmente en forma de tripletas `(argumento 1, frase relacional, argumento 2)`).
+* **Extracción guiada por patrones sintácticos y filtrado por frecuencia:** muchos sistemas de Open IE extraen candidatos conectando sintagmas nominales (**SN**) a través de expresiones verbales que satisfacen ciertas restricciones léxicas y sintácticas, descartando posteriormente aquellas relaciones que no alcanzan un umbral mínimo de frecuencia en el corpus para reducir el ruido.
+
+#### Evaluación de la extracción de relaciones semi o no supervisada 
+
+Cuando un sistema descubre relaciones nuevas en grandes volúmenes de texto o sin un esquema cerrado previo, suele carecerse de un **conjunto de referencia (*gold standard*)** completo con el que contrastar las salidas:
+
+* **Limitaciones métricas directas:**
+  * **Precisión:** no puede calcularse de forma automática y exhaustiva porque no se dispone de una anotación previa que indique cuáles de las relaciones extraídas son realmente válidas.
+  * **Cobertura (*recall*):** tampoco puede determinarse, ya que se desconoce el número total de relaciones verdaderas presentes en el corpus que no fueron detectadas.
+
+Para sortear la ausencia de un *gold standard*, la práctica habitual consiste en estimar la precisión mediante **inspección manual sobre muestras aleatorias**:
+
+* **Muestreo aleatorio:** se selecciona un subconjunto aleatorio de las relaciones extraídas por el sistema y un evaluador humano verifica manualmente qué proporción de ellas es correcta.
+* **Precisión por tramos o niveles de confianza / ranking:** es frecuente evaluar la precisión para distintos cortes según el peso, puntuación o confianza asignada por el sistema (por ejemplo, entre las **1.000**, **10.000** o **100.000** relaciones mejor puntuadas), extrayendo en cada tramo una muestra aleatoria para su revisión manual.
+* **Persistencia de la limitación en cobertura:** aunque este muestreo permite observar cómo varía la precisión al descender en el ranking de confianza, sigue sin ofrecer una medida directa de la cobertura global.
+
+## Expresiones temporales {#expresiones-temporales}
+
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico
   * [@nlp_tema2_pres]
 * Complementario
+  * [@jurafsky2009speech2]. Tema 22, apartado 22.3 "Temporal and event processing".
   * [@jurafsky2026speech3]. Tema 21, apartado 21.4 "Representing time".
 :::
 
@@ -142,32 +794,145 @@ Distinguen mayúsculas y minúsculas
 [2023F2.3](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-3), [2023SO.1](../exam/2023so/2023so.qmd#mt-ex-2023so-1), [2023SO.3](../exam/2023so/2023so.qmd#mt-ex-2023so-3), [2026F2.1](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-1)
 :::
 
-#### Extracción de expresiones temporales
+### Extracción y normalización de expresiones temporales
 
-::: {.callout-note collapse="false"}
+El procesamiento de **expresiones temporales** abarca tanto su **reconocimiento** en el texto como su **normalización** a formatos estándar (fechas, horas, intervalos o frecuencias), resultando especialmente relevante en aplicaciones como la búsqueda de respuestas (*Question Answering*), el resumen automático o la extracción de eventos.
+
+* **Ejemplos cotidianos:** *«a las cinco y media»*, *«pasado mañana»*, *«desde el lunes pasado»*, *«tres veces por semana»*.
+
+Categorías principales de expresiones temporales:
+
+Las expresiones temporales pueden aludir a puntos exactos en el tiempo, referencias relativas, duraciones o combinaciones de estas:
+
+* **Expresiones temporales absolutas:** remiten directamente a una fecha, hora o periodo concreto del calendario sin necesidad de contexto adicional:
+  * *«15 de mayo de 2026»*
+  * *«El otoño de 2019»*
+  * *«08:45 h»*
+  * *«El primer semestre de 2024»*
+* **Expresiones temporales relativas:** dependen de un punto de referencia externo (como la fecha de publicación del documento o un suceso previo) para poder interpretarse:
+  * *«anteayer»*
+  * *«el próximo cuatrimestre»*
+  * *«dentro de diez días»*
+  * *«el mes pasado»*
+* **Duraciones:** expresan extensiones o intervalos de tiempo con distintos niveles de granularidad:
+  * *«cuarenta y cinco minutos»*
+  * *«dos semanas»*
+  * *«cinco años»*
+  * *«los últimos cuatro trimestres»*
+
+Estructura gramatical y disparadores léxicos:
+
+Desde el punto de vista lingüístico, las expresiones temporales suelen articularse como construcciones gramaticales cuyo núcleo es un **disparador léxico** (*lexical trigger*) que aporta el significado temporal. Estos disparadores pueden pertenecer a distintas categorías gramaticales:
+
+* **Sustantivos comunes:** *madrugada, mediodía, noche, primavera, atardecer, década, siglo...*
+* **Nombres propios (calendario y festividades):** *octubre, miércoles, Navidad, Semana Santa, Año Nuevo...*
+* **Adjetivos:** *reciente, próximo, anterior, anual, antiguo, vigente...*
+* **Adverbios:** *diariamente, semanalmente, mensualmente, anualmente, pronto, ayer...*
+
+### Extracción de expresiones temporales
+
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * [@nlp_tema2_pres]. Apartado "Extracción de expresiones temporales".
-* [@jurafsky2009speech2]. Apartado 22.3.2 "Temporal Expression Recognition".
+* [@jurafsky2009speech2]. Tema 22, apartado 22.3.1 "Temporal Expression Recognition".
 :::
 
-#### Normalización temporal
+#### Esquema de anotación TimeML (`<TIMEX3>`)
 
-::: {.callout-note collapse="false"}
-## 🎯Pregunta de exámen
+Para estandarizar el marcado de información temporal en corpus de texto, el lenguaje de especificación **TimeML** utiliza la etiqueta `<TIMEX3>` acompañada de diversos atributos descriptivos (como el tipo de expresión —fecha, hora, duración o conjunto— y su valor normalizado). Entre los recursos de referencia anotados bajo este esquema destaca el corpus **TimeBank 1.2**.
 
-::: {.callout-note collapse="false"}
+##### Ejemplo de anotación con `<TIMEX3>`
+
+> El lanzamiento anunciado `<TIMEX3>`la semana pasada`</TIMEX3>` por Nebula Labs fue replicado por sus competidores durante `<TIMEX3>`el fin de semana`</TIMEX3>`, lo que supone la segunda actualización importante en `<TIMEX3>`dos meses`</TIMEX3>`.
+
+#### Reconocimiento mediante aprendizaje automático (etiquetado secuencial)
+
+Cuando la detección de expresiones temporales se aborda como una tarea de etiquetado secuencial, las delimitaciones marcadas con `<TIMEX3>` se transforman habitualmente al formato de etiquetas **IOB** (*Begin, Inside, Outside*):
+
+| Token | El | lanzamiento | anunciado | la | semana | pasada | por | Nebula |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Etiqueta IOB** | `O` | `O` | `O` | `B` | `I` | `I` | `O` | `O` |
+
+##### Rasgos (*features*) habituales para el clasificador
+
+Para predecir la etiqueta IOB de cada *token*, los modelos clásicos suelen emplear combinaciones de rasgos léxicos, morfológicos y sintácticos:
+
+* ***Token* objetivo:** la propia palabra o unidad léxica que se está clasificando.
+* **Ventana de contexto:** bolsa de *tokens* situados en una ventana alrededor de la palabra objetivo (por ejemplo, $[-2, +2]$).
+* **Forma ortográfica (*shape*):** propiedades de los caracteres como presencia de mayúsculas, dígitos, signos de puntuación o longitud del *token*.
+* **Etiquetas morfosintácticas (POS):** categoría gramatical del *token* objetivo y de las palabras vecinas en la ventana.
+* **Etiquetas de agrupamiento sintáctico (*chunk*):** tipo de sintagma al que pertenecen el *token* objetivo y su contexto inmediato.
+* **Disparadores léxicos:** indicadores binarios sobre si el *token* aparece en diccionarios o listas de disparadores temporales (*mes, lunes, trimestre, ayer...*).
+
+
+
+
+
+
+### Normalización temporal
+
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico
   * [@nlp_tema2_pres]. Apartado "Normalización temporal".
-  * [@jurafsky2009speech2]. Apartado 22.3.2 "Temporal Normalization".
+  * [@jurafsky2009speech2]. Tema 22, apartado 22.3.2 "Temporal Normalization".
 :::
 
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
 [2020FR.2](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-2), [2024SO.1](../exam/2024so/2024so.qmd#mt-ex-2024so-1)
 :::
 
-### Extracción de sucesos
+Normalización temporal e ISO 8601:
 
-::: {.callout-note collapse="false"}
+Una vez detectada una expresión temporal, la **normalización** consiste en proyectarla sobre un punto concreto de la línea temporal o sobre una duración bien definida:
+
+* **Puntos en el tiempo:** pueden corresponder a fechas del calendario (año, mes, día) y/o a horas específicas del día.
+* **Duraciones:** representan extensiones o longitudes de tiempo, pudiendo incluir además sus instantes de inicio y finalización.
+* **Representación estándar (`VALUE`):** los valores normalizados se codifican siguiendo el estándar internacional **ISO 8601** dentro del atributo `VALUE` de `<TIMEX3>` (por ejemplo, `2026-12-12` para una fecha concreta o `P2M` para una duración de dos meses).
+
+Expresiones totalmente calificadas frente a ancla temporal:
+
+* **Expresiones totalmente calificadas (*fully qualified*):** especifican explícitamente año, mes y día de forma convencional (como *«12 de diciembre de 2026»*). Aunque son inmediatas de normalizar, suelen ser poco frecuentes en los textos reales.
+* **Ancla temporal (*temporal anchor*):** la mayoría de las expresiones temporales en documentos reales son relativas o subespecificadas (como *«ayer»* o *«el próximo viernes»*), por lo que su interpretación requiere tomar como referencia un punto temporal externo denominado **ancla temporal** (habitualmente la fecha de creación o publicación del documento, o el tiempo del evento narrado previamente).
+
+Patrones habituales de normalización (ISO 8601 / TimeML):
+
+Para representar de forma estandarizada puntos en el tiempo y duraciones dentro del atributo `VALUE` de `<TIMEX3>`, la especificación TimeML adopta y extiende la norma **ISO 8601** mediante patrones predefinidos:
+
+| Unidad o concepto | Patrón | Ejemplo de valor normalizado |
+| :--- | :--- | :--- |
+| **Fechas completas** | `YYYY-MM-DD` | `2026-05-18` |
+| **Semanas** | `YYYY-Wnn` | `2026-W21` |
+| **Fines de semana** | `PnWE` | `P1WE` |
+| **Horas (formato 24 h)** | `HH:MM:SS` | `16:30:00` |
+| **Fechas y horas combinadas** | `YYYY-MM-DDTHH:MM:SS` | `2026-05-18T16:30:00` |
+| **Trimestres fiscales** | `YYYY-Qn` | `2026-Q2` |
+
+Ejemplo detallado de anotación y normalización:
+
+Consideremos un fragmento de noticia tecnológica cuya fecha de publicación es el **lunes 18 de mayo de 2026**:
+
+> `<TIMEX3 id="t1" type="DATE" value="2026-05-18" functionInDocument="CREATION_TIME">`18 de mayo de 2026`</TIMEX3>` — El despliegue iniciado `<TIMEX3 id="t2" type="DATE" value="2026-W20" anchorTimeID="t1">`la semana pasada`</TIMEX3>` por Nebula Labs fue replicado por sus competidores durante `<TIMEX3 id="t3" type="DURATION" value="P1WE" anchorTimeID="t1">`el fin de semana`</TIMEX3>`, marcando la segunda actualización relevante en `<TIMEX3 id="t4" type="DURATION" value="P2W" anchorTimeID="t1">`dos semanas`</TIMEX3>`.
+
+* **Ancla temporal del documento (`t1`):** la fecha de publicación del texto (`18 de mayo de 2026`) se normaliza como `2026-05-18` y recibe el atributo `functionInDocument="CREATION_TIME"`. Esta etiqueta actúa como referencia (`anchorTimeID="t1"`) para resolver las expresiones relativas posteriores.
+
+Desglose de cada expresión normalizada:
+
+1. ***«la semana pasada»* (`t2`):**
+   * En la norma ISO 8601, las semanas se numeran del `01` al `53` y comienzan en lunes (considerándose primera semana del año aquella que contiene el primer jueves).
+   * La fecha del documento (`2026-05-18`) corresponde a la **semana 21** de 2026 (`2026-W21`).
+   * Por consiguiente, *«la semana pasada»* se normaliza mediante la plantilla `YYYY-Wnn` como **`value="2026-W20"`** (anclada a `t1`).
+2. ***«el fin de semana»* (`t3`):**
+   * Dado que las semanas ISO empiezan en lunes, cada fin de semana queda contenido íntegramente al final de una única semana.
+   * En TimeML, los fines de semana se modelan como **duraciones** siguiendo el esquema general `Pnx` (donde `P` indica periodo, `n` la cantidad entera y `x` la unidad temporal, como `P3Y` para tres años o `P2D` para dos días).
+   * Así, un fin de semana se codifica como **`value="P1WE"`**, mientras que el atributo **`anchorTimeID="t1"`** permite situarlo temporalmente en relación con la fecha de referencia del documento.
+3. ***«dos semanas»* (`t4`):**
+   * Expresa una duración de dos semanas (`n = 2`, unidad `W` de *week*), por lo que se normaliza directamente como **`value="P2W"`** junto con su ancla temporal `anchorTimeID="t1"`.
+
+## Extracción de sucesos
+
+::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * Básico
   * [@nlp_tema2_pres]. Apartado "Extracción de sucesos".
@@ -182,7 +947,63 @@ Distinguen mayúsculas y minúsculas
 [2023F2.3](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-3), [2023SO.3](../exam/2023so/2023so.qmd#mt-ex-2023so-3)
 :::
 
-### Rellenado de plantillas
+Un **suceso** (*event*) es un acontecimiento o situación que ocurre en un punto o intervalo determinado del tiempo y del espacio.
+
+La **extracción de sucesos** (en inglés, *event extraction*) tiene como objetivo detectar estas menciones en el texto e identificar sus componentes principales: el disparador o nombre del suceso, su tipo semántico, los participantes o agentes involucrados, el momento temporal y el lugar en el que ocurre.
+
+Ejemplo de identificación de sucesos en un texto:
+
+En un fragmento informativo del ámbito empresarial y de aviación:
+
+> **[EVENT Alegando]** el encarecimiento del combustible, Iberia **[EVENT anunció]** el viernes que ha **[EVENT incrementado]** sus tarifas en 8 euros por trayecto de ida y vuelta en las rutas donde opera junto a aerolíneas de bajo coste. Air Europa, filial de Globalia, **[EVENT igualó]** de inmediato **[EVENT la subida]**, **[EVENT indicó]** su portavoz Laura Gómez. Iberia **[EVENT señaló]** que **[EVENT el ajuste]** entró en vigor el jueves y **[EVENT se aplica]** a la mayoría de los corredores donde **[EVENT compite]** con operadoras económicas, como Madrid–Barcelona y Sevilla–Valencia.
+
+*(Nota: en esquemas como TimeML, tanto los verbos predicativos como los sustantivos eventivos —por ejemplo, «la subida» o «el ajuste»— pueden anotarse como menciones de suceso).*
+
+Clasificación y técnicas de detección:
+
+* **Tipología de sucesos:** los sucesos suelen agruparse en categorías semánticas como **acciones** (*incrementar, igualar, competir*), **estados** (*permanecer, existir*), **sucesos de notificación o comunicación** (*anunciar, indicar, señalar, explicar*) o **percepción** (*observar, detectar*), entre otras.
+* **Enfoque de aprendizaje supervisado:** la detección de menciones de sucesos suele plantearse como un problema de etiquetado secuencial (habitualmente mediante esquemas **IO** o **IOB**).
+* **Rasgos (*features*) habituales:** los modelos emplean características morfológicas (prefijos y sufijos), categorías gramaticales (**POS tags**), clase léxica o semántica del verbo, contexto sintáctico y dependencias.
+
+Ordenación temporal de sucesos:
+
+Una vez extraídos tanto los sucesos como las expresiones temporales, el siguiente paso consiste en situarlos y ordenarlos en una **línea temporal** (*Temporal Ordering*) coherente. Esta capacidad resulta especialmente útil en aplicaciones como la **búsqueda de respuestas** (*Question Answering*), el seguimiento de noticias o la **generación automática de resúmenes**.
+
+* **Ordenación parcial mediante relaciones de Allen:** dado que construir una línea temporal absoluta completa suele ser complejo, a menudo se opta por establecer relaciones temporales relativas entre pares de sucesos (o entre un suceso y una expresión temporal) siguiendo el cálculo de intervalos de **James F. Allen**:
+  * **Precedencia:** $A$ *before* $B$ ($A$ antes que $B$) / $B$ *after* $A$ ($B$ después de $A$).
+  * **Adyacencia:** $A$ *meets* $B$ ($A$ termina justo cuando empieza $B$).
+  * **Solapamiento e inclusión:** $A$ *overlaps* $B$ ($A$ se solapa con $B$), $A$ *during* $B$ ($A$ ocurre durante $B$), $A$ *starts* $B$ ($A$ empieza a la vez que $B$), $A$ *finishes* $B$ ($A$ termina a la vez que $B$).
+  * **Simultaneidad:** $A$ *equal* $B$ ($A$ y $B$ coinciden temporalmente).
+* **Recurso de referencia:** el corpus **TimeBank** recoge de forma anotada tanto las expresiones temporales (`<TIMEX3>`) como los sucesos (`<EVENT>`) y los enlaces temporales (`<TLINK>`) que codifican estas relaciones entre ellos.
+
+## Rellenado de plantillas
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@nlp_tema2_pres]. Apartado "Extracción de sucesos".
+* Complementario
+  * [@jurafsky2009speech2]. Apartado 22.4 "Template Filling".
+:::
+
+El **rellenado de plantillas** (en inglés, *template fillling*) es una subtarea de extracción de información cuyo objetivo es organizar la información extraída de los textos en secuencias estructuradas sobre sucesos o eventos (denominadas *scripts*). Resulta muy útil para facilitar tareas posteriores de inferencia y razonamiento automático.
+
+Las **plantillas** (*templates*) representan un caso simplificado de *script* compuesto por un conjunto fijo de huecos o campos (*slots*) que deben completarse a partir del contenido del texto.
+
+Como ejemplo de plantilla instanciada, ante una noticia sobre una ronda de financiación (*funding round*), la información relevante se estructura en los siguientes *slots*:
+
+```text
+FUNDING-ROUND:
+  COMPANY:        NEBULA LABS
+  AMOUNT:         12M EUR
+  LEAD-INVESTOR:  ATLANTIS VENTURES
+  DATE:           2026-11-14
+```
+
+Esta tarea suele abordarse descomponiéndola en dos sistemas de aprendizaje supervisado independientes:
+
+* **Reconocimiento de plantillas** (*template recognition*): identifica si un fragmento o documento describe un suceso de interés y selecciona la plantilla correspondiente (por ejemplo, `FARE-RAISE-ATTEMPT`).
+* **Extracción de rellenos de rol** (*role-filler extraction*): detecta las entidades o fragmentos candidatos del texto y determina qué rol o slot específico desempeña cada uno dentro de la plantilla seleccionada (como `LEAD-AIRLINE`, `AMOUNT`, `EFFECTIVE-DATE` o `FOLLOWER`).
 
 ## Bibliografía
 

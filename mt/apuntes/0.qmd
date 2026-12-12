@@ -65,20 +65,20 @@ SPDX-License-Identifier: CC-BY-4.0
     * Deep Learning
     * Transformers
   * Extracción de relaciones
-  * Principales técnicas
-    * Patrones léxico-sintácticos
-    * Extracción de relaciones supervisada / Aprendizaje automático supervisado
-      * Métodos basados en clasificadores secuenciales
-    * Extracción de relaciones semisupervisada / Técnicas semisupervisadas
-      * Bootstrap
-    * Extracción de relaciones con supervisión distante
-    * Extracción no supervisada de relaciones / Técnicas no supervisadas
-    * Evaluación de la extracción de relaciones semi o no supervisada
-    * Expresiones temporales
-      * Extracción de expresiones temporales
-      * Normalización temporal
-    * Extracción de sucesos
-    * Rellenado de plantillas
+    * Principales técnicas
+      * Patrones léxico-sintácticos
+      * Extracción de relaciones supervisada / Aprendizaje automático supervisado
+        * Métodos basados en clasificadores secuenciales
+      * Extracción de relaciones semisupervisada / Técnicas semisupervisadas
+        * Bootstrap
+        * Extracción de relaciones con supervisión distante
+      * Extracción no supervisada de relaciones / Técnicas no supervisadas
+      * Evaluación de la extracción de relaciones semi o no supervisada
+  * Expresiones temporales
+    * Extracción de expresiones temporales
+    * Normalización temporal
+  * Extracción de sucesos
+  * Rellenado de plantillas
 * [Tema 3: Representación de documentos](3.qmd) 
   * Conceptos preliminares
   * Modelos de representación
@@ -86,8 +86,19 @@ SPDX-License-Identifier: CC-BY-4.0
     * Probabilística
     * Estadística
     * Semánticos vectoriales
+      * Word2vec
+      * FastText
+      * Modelos contextualizados
+        * BERT
+        * ELMo
   * Funciones de pesado
+    * Funciones locales de pesado
+    * Funciones globales de pesado
   * Funciones de selección y reducción de rasgos
+    * Selección de características/rasgos en aprendizaje automático
+      * Selección univariante
+      * Importancia de las características
+    * Funciones orientadas a tareas: clasificación
   * Enlaces de interés
 * [Tema 4: Clustering y clasificación](4.qmd)
   * Conceptos preliminares
