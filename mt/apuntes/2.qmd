@@ -477,7 +477,7 @@ Arquitecturas neuronales habituales en NER:
 * **Representación de entrada:** suelen combinar *embeddings* a nivel de palabra (para capturar semántica) y *embeddings* a nivel de carácter (construidos, por ejemplo, con CNN o LSTM sobre los caracteres del *token*, muy útiles para morfología, sufijos, mayúsculas o palabras fuera de vocabulario).
 * **Predicción por *token* y capas adicionales:** para cada palabra, la red produce una distribución de probabilidad sobre el conjunto de etiquetas posibles (como las del esquema IOB), y su rendimiento suele refinarse añadiendo capas posteriores —por ejemplo, una capa **CRF** (*Conditional Random Field*) para modelar dependencias entre etiquetas adyacentes— o capas densas de salida.
 
-![](imagenes/ner-dl-ejemplo.jpg)
+![](images/ner-dl-ejemplo.jpg)
 
 Códigos de ejemplo en repositorios de código abiertos donde se emplea *deep learning* para tareas de PLN:
 
