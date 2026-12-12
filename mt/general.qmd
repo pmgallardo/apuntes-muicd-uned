@@ -37,7 +37,7 @@ Tipos de pregunta: desarrollo.
 Tiempo: 120 minutos.  
 Material permitido: calculadora.  
 
-Puedes consultar los [exámenes disponibles](exam/2020f2/2020f2.md).
+Puedes consultar los [exámenes disponibles](exam/2020f2/2020f2.qmd).
 
 ## Comunidades
 

@@ -103,7 +103,7 @@ En la práctica, cada documento se modeliza como un conjunto de rasgos textuales
 * **Proyección geométrica y cercanía semántica:** los documentos se representan como vectores dentro de un espacio euclídeo, de modo que calcular la distancia o el ángulo entre dos vectores permite estimar su similitud como aproximación a su cercanía semántica.
 * **Selección de métricas ($\mu$):** para medir distancias o similitudes pueden emplearse distintas funciones $\mu$, destacando por su uso extendido la **distancia euclídea** y la **similitud del coseno**, junto con otras métricas alternativas según el problema.
 
-![Modelo de representación vectorial](modelo-representacion-vectorial.jpg)
+![Modelo de representación vectorial](images/modelo-representacion-vectorial.jpg)
 
 Modelo del espacio vectorial (VSM) [Salton, 1975]:
 

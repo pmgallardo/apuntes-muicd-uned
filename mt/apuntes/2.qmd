@@ -510,7 +510,7 @@ Corpus para NER:
 ::: {.callout-note collapse="true"}
 ## 📖Material asociado
 * [@nlp_tema2_pres]. Apartado "Extracción de relaciones"
-* [@jurafsky2026speech2]. Tema 21, apartado 22.2 "Relation Detection and Classification".
+* [@jurafsky2009speech2]. Tema 21, apartado 22.2 "Relation Detection and Classification".
 * [@jurafsky2026speech3]. Tema 21, apartado 21.1 "Relation Extraction".
 :::
 

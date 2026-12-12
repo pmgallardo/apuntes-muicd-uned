@@ -53,7 +53,7 @@ El **clustering** parte de un conjunto de $n$ objetos (documentos) descritos med
 * **Cohesión y separación (aislamiento):** una agrupación de calidad logra alta **cohesión** interna (objetos muy afines dentro del mismo grupo) y buen **aislamiento** externo (diferenciación clara frente al resto de grupos).
 * **Sensibilidad al criterio, rasgos y granularidad:** los mismos textos pueden agruparse según distintos criterios (temática, longitud, estructura) y niveles de granularidad (alta con pocos grupos amplios o baja con muchos grupos compactos), por lo que es clave elegir rasgos pertinentes al objetivo (palabras en agrupaciones temáticas, entidades nombradas, sintagmas, etc.), un esquema de pesado y una función de similitud o distancia (exigida explícitamente por algunos algoritmos).
 
-![Evaluación de clustering: cohesión y aislamiento](images/clustering.jpeg)
+![Evaluación de clustering: cohesión y aislamiento](images/clustering.jpg)
 
 Entradas, formatos matriciales y salidas del clustering:
 
@@ -137,13 +137,13 @@ Los **algoritmos jerárquicos** producen como salida una estructura anidada o je
 
 En la representación gráfica habitual del dendograma, el **eje $X$** sitúa los objetos agrupados, mientras que el **eje $Y$** recoge la **distancia** o **similitud** en el espacio de datos; de este modo, la altura de cada unión o bifurcación en el árbol resulta significativa, ya que refleja el grado de proximidad o disimilitud al que se fusionan o separan los distintos grupos.
 
-![Clustering jerárquico](clustering-jerarquico.jpg)
+![Clustering jerárquico](images/clustering-jerarquico.jpg)
 
 La determinación del número óptimo de *clusters* puede realizarse inspeccionando directamente la estructura visual del **dendrograma**. Este valor se calcula contando el número de líneas verticales del árbol que son intersecadas por una línea horizontal trazada a través del tramo de **máxima distancia vertical** libre, es decir, el mayor intervalo vertical que puede cruzarse sin cortar ningún punto de fusión o agrupación.
 
 Por ejemplo, en un dendrograma donde la línea horizontal de corte se sitúa atravesando el mayor salto vertical disponible (como un segmento máximo $AB$) y corta cuatro ramas verticales del árbol, la elección óptima corresponderá a **$4$ *clusters***.
 
-![Dendograma](clustering-dendograma.jpg)
+![Dendograma](images/clustering-dendograma.jpg)
 
 ##### Aglomerativos
 
