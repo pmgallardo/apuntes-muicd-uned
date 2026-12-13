@@ -13,6 +13,9 @@ En este apartado se aporta información de interés sobre asignatura de Trabajo 
 | Clave | Valor |
 | - | - |
 | Nombre | Trabajo fin de máster |
+| Código | 31110075 |
+| N.° ECTS | 12 |
+| Horas | 300 |
 | Ficha web oficial | <https://www.uned.es/universidad/inicio/estudios/masteres/master-universitario-en-ingenieria-y-ciencia-de-datos/asignaturas.html?codAsignatura=31110075&codTitulacion=311001&idContenido=1> |
 
 ## Regulación
@@ -24,17 +27,24 @@ En este apartado se aporta información de interés sobre asignatura de Trabajo 
 [Instrucciones tutela de fin de máster](https://www.uned.es/universidad/dam/facultades/informatica/documentos/tramites_administrativos_master/TUTELA-FIN-DE-MASTER.-INSTRUCCIONES.PDF)
 [Orientaciones TFM ICD](https://agora.uned.es/pluginfile.php/2645770/mod_label/intro/Orientaciones_TFM_ICD.pdf?time=1762860545990) (solo alumnos matriculados)
 
-La tutela se puede describir como una especie de pre-matrícula del TFM que no es necesario reembolsar, y en caso de no entregarse el proyecto en ese curso no se gasta convocatoria. No obstante, obliga a presentarse a la siguiente convocatoria.
+La tutela se puede describir como una especie de pre-matrícula del TFM que no es necesario reembolsar, y en caso de no entregarse el proyecto en ese curso no se gasta convocatoria. No obstante, solo se puede matricular durante un curso como tutela, y las siguientes veces se está obligado a matricularse como TFM.
 
-En la matrícula se puede decidir si se quiere febrero-septiembre o junio-septiembre. Según antiguos alumnos, si se escoge febrero-septiembre y posteriormente se quiere cambiar por junio-septiembre, es suficiente con contactar con Secretaría para que apliquen el cambio en la matrícula.
+Para poder defender un TFM se debe estar matriculado de la asignatura. Se recomienda no cambiar de tutela a matrícula hasta estar seguro de ir a presentar el proyecto, aproximadamente un mes antes de la convocatoria de defensa del TFM.
 
-Para cambiar de tutela a proyecto, aproximadamente un mes antes de la convocatoria de defensa del TFM es necesario escribir un correo electrónico a <informatica.posgradosoficiales@adm.uned.es> con asunto "Matrícula de TFM para alumnos de tutela" y que incluya nombre y apellidos del estudiante, código del documento de identidad y el nombre del máster. En la respuesta enviarán la carta de pago de la primera matrícula del TFM, que debe ser abonado en los 5 días siguientes. Una vez realizado y notificado el pago, aplicarán el cambio solicitado.
+Para cambiar de tutela a TFM es necesario escribir un correo electrónico a <informatica.posgradosoficiales@adm.uned.es> con asunto "Matrícula de TFM para alumnos de tutela" y que incluya nombre y apellidos del estudiante, código del documento de identidad y el nombre del máster. En la respuesta enviarán la carta de pago de la primera matrícula del TFM, que debe ser abonado en los 5 días siguientes. Una vez realizado y notificado el pago, aplicarán el cambio solicitado en la matrícula.
+
+En la matrícula del TFM se puede decidir si se quiere febrero-septiembre o junio-septiembre. Según antiguos alumnos, si se ha escogido inicialmente febrero-septiembre y posteriormente se quiere cambiar por junio-septiembre, es suficiente con contactar con Secretaría para que apliquen el cambio en la matrícula.
 
 ## TFMs presentados
 
 Los TFMs presentados históricamente se pueden revisar en la [plataforma e-Spacio de la UNED](https://e-spacio.uned.es/). Dentro de la plataforma, se debe filtrar por los proyectos asociados al [MUICD](https://e-spacio.uned.es/browse/degrees?value=M%C3%A1ster%20Universitario%20en%20Ingenier%C3%ADa%20y%20Ciencia%20de%20Datos&bbm.return=2).
 
 Revisar estos proyectos puede ayudar a escoger la temática, revisar formatos o contenidos a incluir.
+
+Ejemplos de proyectos con código fuente:
+
+| Título | Autor | eSpacio | Repositorio |
+| Recognition of professions in medical documentation | Alfredo Madrid García | [Enlace](https://e-spacio.uned.es/entities/publication/25005b4c-6030-4e02-ac94-4127e442caad) | [Enlace]((https://github.com/fredymad/TFM-UNED-DATOS)) |
 
 ## Propuestas de TFM
 
@@ -58,9 +68,12 @@ Finalmente, se debe escribir a la coordinación del máster adjuntando el formul
 
 La documentación se realiza habitualmente en español, aunque algunos alumnos la preparan en inglés.
 
-Entre los recursos de la asignatura, en la pestaña "Presentación", se encuentra la plantilla de documento de LaTeX que debe usarse para realizar la documentación. En este repositorio se incluye una versión revisada de esa plantilla, eliminando inconsistencias y redundancias en el código.
+Existe una plantilla en formato LaTeX para tomarla como referencia para gestionar el proyecto, la cual se puede obtener de dos maneras:
 
-La extensión de la documentación debe ser entre 60 y 100 páginas, tal y como se especifica en el apartado "Estructura y extensión del documento" de [Orientaciones TFM ICD](https://agora.uned.es/pluginfile.php/2645770/mod_label/intro/Orientaciones_TFM_ICD.pdf?time=1762860545990).
+* Entre los recursos de la asignatura, en la pestaña "Presentación", se encuentra la plantilla de documento de LaTeX que debe usarse para realizar la documentación.
+* En la carpeta [`plantilla`](https://github.com/pmgallardo/apuntes-muicd-uned/tree/main/tfm/plantilla) de este repositorio se incluye una versión revisada, que elimina inconsistencias y redundancias en su código. Las imágenes disponibles habría que reemplazarlas, pues en este repositorio omiten los logos para preservar los derechos de autor.
+
+La extensión de la documentación del TFM de MUICD debe abarcar entre 60 y 100 páginas, tal y como se especifica en el apartado "Estructura y extensión del documento" de [Orientaciones TFM ICD](https://agora.uned.es/pluginfile.php/2645770/mod_label/intro/Orientaciones_TFM_ICD.pdf?time=1762860545990).
 
 ## Entrega
 
@@ -85,12 +98,6 @@ Las defensas son online, no presenciales. La exposición del alumno debe tener u
 Existen comunidades no oficiales de alumnos y alumni del máster:
 
 - Activas
-  - Comunidad [UNED - TFM (Máster Datos)](https://t.me/joinchat/1cmkbkNOkaIyMGE0) en Telegram
+  - Comunidad [UNED - TFM (Máster Datos)](https://t.me/joinchat/1cmkbkNOkaIyMGE0) en Telegram.
 - Inactivas
-  - [Carpeta `TFM` del Grupo Master Ingenieria y Ciencias de Datos](https://unedo365.sharepoint.com/:f:/s/GrupoMasterIngenieriayCienciasdeDatos/IgCynMtH7wLBQ7Dg9INOzgUCAYaKaeuKN-Jn7-w3taTXGCE) en SharePoint UNED
-
-## Ejemplos
-
-Ejemplos de TFMs:
-
-- [Recognition of professions in medical documentation](https://github.com/fredymad/TFM-UNED-DATOS) por fredymad
+  - [Carpeta `TFM` del Grupo Master Ingenieria y Ciencias de Datos](https://unedo365.sharepoint.com/:f:/s/GrupoMasterIngenieriayCienciasdeDatos/IgCynMtH7wLBQ7Dg9INOzgUCAYaKaeuKN-Jn7-w3taTXGCE) en SharePoint UNED.
