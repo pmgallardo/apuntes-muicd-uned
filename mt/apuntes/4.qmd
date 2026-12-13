@@ -26,18 +26,20 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 
 ## Conceptos preliminares
 
-::: {.callout-note collapse="false"}
-## 🎯Pregunta de exámen
-[2022SO.5](../exam/2022so/2022so.qmd#mt-ex-2022so-5), [2022SO.6](../exam/2022so/2022so.qmd#mt-ex-2022so-6), [2024SO.6](../exam/2024so/2024so.qmd#mt-ex-2024so-6), [2026SO.5](../exam/2026so/2026so.qmd#mt-ex-2026so-5), [2026SO.6](../exam/2026so/2026so.qmd#mt-ex-2026so-6)
-:::
-
-Dentro del aprendizaje automático, la **clasificación** (aprendizaje supervisado) y el **clustering** (aprendizaje no supervisado) son técnicas fundamentales para extraer conocimiento a partir de información textual no estructurada:
+Dentro del aprendizaje automático, la [clasificación](#clasificacion) (aprendizaje supervisado) y el [clustering](#clustering) (aprendizaje no supervisado) son técnicas fundamentales para extraer conocimiento a partir de información textual no estructurada:
 
 * **Organización lógica del texto:** ambas tareas buscan estructurar u organizar de forma lógica el contenido textual para facilitar análisis posteriores o servir como base para ellos.
 * **Representación previa:** en ambos casos, el punto de partida consiste en transformar el texto en una representación numérica o de rasgos adecuada para el algoritmo.
 * **Diferencia clave (*clustering* vs. clasificación):**
   * **Clustering (agrupamiento):** las categorías o grupos (*clusters*) no se conocen *a priori*; se descubren mediante técnicas de **aprendizaje no supervisado** a partir de la similitud entre documentos.
   * **Clasificación:** las clases o etiquetas están **previamente definidas** y se aprenden mediante técnicas de **aprendizaje supervisado** a partir de ejemplos etiquetados.
+
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
+[2022SO.6](../exam/2022so/2022so.qmd#mt-ex-2022so-6), [2024SO.6](../exam/2024so/2024so.qmd#mt-ex-2024so-6), [2026SO.6](../exam/2026so/2026so.qmd#mt-ex-2026so-6)
+:::
+
+Es habitual que en un exámen se exponga un problema y se pregunte si este debe ser tratado mediante clustering o clasificación.
 
 ## Clustering {#clustering}
 
@@ -47,7 +49,7 @@ Dentro del aprendizaje automático, la **clasificación** (aprendizaje supervisa
 [2020F2.5](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-5), [2020FR.5](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-5), [2026F2.6](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-6)
 :::
 
-El **clustering** parte de un conjunto de $n$ objetos (documentos) descritos mediante $p$ variables o rasgos y busca organizar dichos objetos en grupos o *clusters* sin etiquetas previas (aprendizaje no supervisado):
+El **clustering**, también llamado en ocasiones **agrupamiento**, parte de un conjunto de $n$ objetos (documentos) descritos mediante $p$ variables o rasgos y busca organizar dichos objetos en grupos o *clusters* sin etiquetas previas (aprendizaje no supervisado):
 
 * **Objetivo y descubrimiento de patrones:** agrupar los objetos de modo que los elementos de un mismo *cluster* sean más similares entre sí que respecto a los de otros *clusters*, descubriendo patrones latentes sin conocimiento previo de los grupos.
 * **Cohesión y separación (aislamiento):** una agrupación de calidad logra alta **cohesión** interna (objetos muy afines dentro del mismo grupo) y buen **aislamiento** externo (diferenciación clara frente al resto de grupos).
@@ -110,6 +112,11 @@ Los **algoritmos no jerárquicos** (o de partición) asumen habitualmente conoci
 * **Coste computacional:** hallar una partición óptima de $n$ objetos en $k$ grupos puede implicar un elevado coste computacional según el criterio elegido, y determinadas formulaciones cuando $k$ no está fijado de antemano resultan **NP-completas**.
 
 ##### Partición: Algoritmos iterativos de reubicación
+
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
+[2022SO.5](../exam/2022so/2022so.qmd#mt-ex-2022so-5)
+:::
 
 Dentro de los algoritmos no jerárquicos de partición, los **algoritmos iterativos de reubicación** buscan dividir un conjunto de $n$ objetos en $c$ *clusters* disjuntos optimizando un criterio de calidad o competencia de la partición. Su funcionamiento se articula en dos fases fundamentales: partir de una **partición inicial** y aplicar un **conjunto de transformaciones** sucesivas sobre dicha partición hasta alcanzar un estado de equilibrio en el que ninguna modificación posible mejore el criterio de evaluación fijado.
 
@@ -396,12 +403,12 @@ Al emplear el codificador y el decodificador de forma independiente o combinada,
 
 Los modelos *Transformer* preentrenados se entrenan inicialmente como modelos de lenguaje sobre grandes volúmenes de texto en crudo mediante **aprendizaje autosupervisado** (*self-supervised learning*), donde la señal o el objetivo de aprendizaje se deriva automáticamente de los propios datos de entrada sin requerir anotaciones manuales. Aunque este proceso otorga una «comprensión estadística» de la lengua, puede resultar insuficiente para resolver directamente tareas concretas. Por ello, se recurre al **aprendizaje por transferencia** mediante **ajuste fino (*fine-tuning*) supervisado**, partiendo del modelo general preentrenado y realizando un entrenamiento adicional sobre un conjunto de datos anotado específico para la tarea objetivo (por ejemplo, clasificación). Entrenar a gran escala un *Large Language Model* (*LLM*) exige, no obstante, cantidades muy elevadas de datos y recursos computacionales.
 
-### Evaluación (clasificación)
+### Evaluación (clasificación) {#clasificacion-evaluacion}
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
 
-[2020FR.6](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-6)
+[2020FR.6](../exam/2020fr/2020fr.qmd#mt-ex-2020fr-6), [2026SO.5](../exam/2026so/2026so.qmd#mt-ex-2026so-5)
 :::
 
 Para evaluar un sistema de clasificación automática, se contrasta la salida producida por el modelo frente a un conjunto de referencia o *gold standard*[cite: 11]. A partir de una **tabla de contingencia** (matriz de confusión) se definen las funciones de evaluación generales aplicables a cualquier clasificador[cite: 11]:

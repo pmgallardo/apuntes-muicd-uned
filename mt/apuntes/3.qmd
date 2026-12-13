@@ -31,10 +31,6 @@ Este capítulo está organizado empleando la misma estructura que la presentaci�
 
 ## Conceptos preliminares
 
-## Representación de documentos
-
-### Conceptos preliminares
-
 Para que los algoritmos de minería de textos y procesamiento del lenguaje natural puedan operar sobre un documento, es necesario transformar el texto bruto en una representación estructurada mediante la extracción de sus **características o rasgos** (*features*).
 
 * **Diversidad de formatos de representación:** un mismo contenido textual puede modelarse a distintos niveles de abstracción, tales como secuencias o cadenas de caracteres, unidades léxicas (*tokens* o palabras), árboles o estructuras sintácticas, grafos de relaciones o representaciones lógicas basadas en predicados.
@@ -51,12 +47,12 @@ Para que los algoritmos de minería de textos y procesamiento del lenguaje natur
 [2020F2.4](../exam/2020f2/2020f2.qmd#mt-ex-2020f2-4), [2023SO.4](../exam/2023so/2023so.qmd#mt-ex-2023so-4), [2024SO.4](../exam/2024so/2024so.qmd#mt-ex-2024so-4), [2026F2.4](../exam/2026f2/2026f2.qmd#mt-ex-2026f2-4)
 :::
 
-Entre los modelos de representación de documentos más habituales en minería de textos y procesamiento del lenguaje natural destacan:
+Modelos de representación de documentos más habituales en minería de textos y PLN:
 
-* **Modelo del espacio vectorial (*Vector Space Model*, VSM):** representa los documentos y consultas como vectores en un espacio geométrico a partir de sus términos o rasgos y sus pesos asociados.
-* **Modelo probabilístico de tópicos (*Probabilistic Topic Model*):** modela los documentos como mezclas probabilísticas de temas latentes, donde cada tema es a su vez una distribución de probabilidad sobre el vocabulario.
-* **Modelo estadístico del lenguaje (*Statistical Language Model*):** estima la probabilidad de aparición de secuencias de palabras o unidades lingüísticas en un corpus.
-* **Modelos semánticos vectoriales (*Vector Semantic Models*):** representan palabras o unidades textuales en espacios vectoriales densos donde la geometría captura relaciones semánticas y contextuales.
+* [Modelo de representación vectorial](#modelo-de-representacion-vectorial) (*Vector Space Model*, VSM):** representa los documentos y consultas como vectores en un espacio geométrico a partir de sus términos o rasgos y sus pesos asociados.
+* [Modelo probabilístico de temas]{#modelo-probabilico-de-temas} (*Probabilistic Topic Model*):** modela los documentos como mezclas probabilísticas de temas latentes, donde cada tema es a su vez una distribución de probabilidad sobre el vocabulario.
+* [Modelo estadístico del lenguaje](#modelo-estadistico-del-lenguaje) (*Statistical Language Model*):** estima la probabilidad de aparición de secuencias de palabras o unidades lingüísticas en un corpus.
+* [Modelos semánticos vectoriales](#modelo-semantico-vectorial) (*Vector Semantic Models*):** representan palabras o unidades textuales en espacios vectoriales densos donde la geometría captura relaciones semánticas y contextuales.
 
 En el desarrollo de este tema el foco principal se sitúa en el **modelo del espacio vectorial** y en los **modelos semánticos vectoriales**, complementándose con nociones básicas del resto de enfoques.
 
@@ -75,12 +71,7 @@ Principios operativos del enfoque vectorial:
 * **Representación en un espacio euclídeo y similitud semántica:** los documentos se proyectan como vectores en un espacio euclídeo, de modo que medir la distancia o el ángulo entre vectores permite estimar su similitud como aproximación a su cercanía semántica.
 * **Elección de la métrica $\mu$:** para evaluar distancias o similitudes entre vectores pueden emplearse distintas funciones $\mu$; la **distancia euclídea** y la **similitud del coseno** figuran entre las más extendidas, junto con otras alternativas según la tarea y la naturaleza de los datos.
 
-### Vectorial
-
-::: {.callout-note collapse="false"}
-## 🎯Pregunta de exámen
-[2022SO.4](../exam/2022so/2022so.qmd#mt-ex-2022so-4)
-:::
+### Vectorial {#modelo-de-representacion-vectorial}
 
 ::: {.callout-note collapse="true"}
 ## 📖Material asociado
@@ -127,12 +118,22 @@ En consecuencia, especificar una representación dentro del VSM equivale a defin
 
 $$\vec{d_j} \neq \vec{d'_j} \iff \{i \mid t_{ij} \neq t'_{ij}\} \neq \emptyset$$
 
+#### Bolsa de palabras {.unnumbered .unlisted #bolsa-de-palabras}
+
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
+[2022SO.4](../exam/2022so/2022so.qmd#mt-ex-2022so-4)
+:::
+
 Representación mediante bolsa de palabras (*Bag of Words*, BoW):
 
 * **Vectorización por vocabulario:** el enfoque de **bolsa de palabras** (*Bag of Words*, BoW) es una de las materializaciones más básicas del VSM; cada documento se codifica mediante un vector de dimensión igual al tamaño del vocabulario $|V|$, cuyas componentes se calculan aplicando la función de pesado elegida.
-* **Matriz término-documento (*term-document matrix*):** una colección completa de documentos se organiza habitualmente como una matriz en la que las **filas** corresponden a los términos del vocabulario y las **columnas** representan cada uno de los documentos de la colección.
 
-La siguiente tabla muestra un subconjunto de filas (términos) de una matriz término-documento construida sobre cuatro obras de Shakespeare (documentos), donde cada celda indica la frecuencia con la que aparece el término de la fila en la obra correspondiente de la columna (ejemplo adaptado de @jurafsky2026speech3:
+#### Matriz término-documento {.unnumbered .unlisted}
+
+La **matriz término-documento** (*term-document matrix*) es un representación habitual de colecciones de documentos en la que las filas corresponden a los términos del vocabulario y las columnas representan cada uno de los documentos de la colección.
+
+La siguiente tabla muestra un subconjunto de filas (términos) de una matriz término-documento construida sobre cuatro obras de Shakespeare (documentos), donde cada celda indica la frecuencia con la que aparece el término de la fila en la obra correspondiente de la columna (ejemplo adaptado de @jurafsky2026speech3):
 
 | Término | As You Like It | Twelfth Night | Julius Caesar | Henry V |
 | :--- | :---: | :---: | :---: | :---: |
@@ -142,8 +143,10 @@ La siguiente tabla muestra un subconjunto de filas (términos) de una matriz té
 | `wit` | 20 | 15 | 2 | 3 |
 
 * **Interpretación geométrica:** en este ejemplo reducido a cuatro términos, cada obra (columna) puede interpretarse como un punto o vector en un espacio de cuatro dimensiones (una por cada rasgo del vocabulario considerado).
+
 * **Similitud en Recuperación de Información (*Information Retrieval*):** estas matrices surgieron originalmente para estimar la similitud entre documentos; textos temáticamente afines tienden a compartir términos con frecuencias parecidas, lo que se refleja en la proximidad de sus vectores correspondientes.
-* **Alta dimensionalidad y dispersión (*sparsity*):** en colecciones reales de gran tamaño, tanto el vocabulario como el número de documentos pueden alcanzar cientos de miles o millones de elementos, generando matrices muy dispersas en las que la mayoría de las celdas toman valor cero.
+
+En colecciones reales de gran tamaño, tanto el vocabulario como el número de documentos pueden alcanzar cientos de miles o millones de elementos, generando matrices muy dispersas en las que la mayoría de las celdas toman valor cero.
 
 #### Limitaciones
 
@@ -153,7 +156,7 @@ A pesar de su sencillez y eficacia en numerosas aplicaciones, el modelo del espa
 * **Pérdida del orden y de la correlación local entre términos:** al tratar cada término de forma aislada, se ignora el contexto secuencial y la dependencia entre palabras adyacentes. Como alternativa parcial, algunos enfoques incorporan **$n$-gramas** (secuencias contiguas de $n$ caracteres o palabras) o unidades multipalabra (*multi-word expressions*) previamente identificadas.
 * **Ausencia de relaciones semánticas entre términos:** el modelo no captura por sí mismo fenómenos como la sinonimia o la polisemia, tratando palabras semánticamente próximas como dimensiones ortogonales independientes. Para superar esta carencia se han propuesto métodos basados en la coaparición latente, como la **Indexación Semántica Latente** (*Latent Semantic Indexing*, LSI, fundamentada en el *Latent Semantic Analysis*, LSA), así como representaciones enriquecidas mediante ontologías y recursos léxicos (Hotho et al., 2001).
 
-### Probabilística
+### Probabilística {#modelo-probabilico-de-temas}
 
 ::: {.callout-note collapse="flase"}
 ## 📖Material asociado
@@ -177,7 +180,7 @@ Los **modelos probabilísticos de temas** (*Probabilistic Topic Model*) represen
 * **Ventajas y limitaciones:** este enfoque supera la rigidez de tratar un único término (palabra o frase) como unidad temática aislada, aunque sigue teniendo dificultades para modelar temas complejos, variaciones de vocabulario o la ambigüedad contextual del significado de las palabras.
 * **Algoritmos de referencia:** entre los métodos más conocidos de modelado temático destacan la **Indexación Semántica Latente Probabilística** (*Probabilistic Latent Semantic Indexing*, **pLSI**) y la **Asignación Latente de Dirichlet** (*Latent Dirichlet Allocation*, **LDA**). También otras otras utilizan representaciones basadas en ontologías [Hotho et al 2001]
 
-### Estadística
+### Estadística {#modelo-estadistico-del-lenguaje}
 
 ::: {.callout-note collapse="flase"}
 ## 📖Material asociado
@@ -190,21 +193,25 @@ Los **modelos probabilísticos de temas** (*Probabilistic Topic Model*) represen
   * [@jurafsky2026speech3]. Tema 3 "N-gram Language Models" (Modelos de lenguaje N-gram).
 :::
 
-Un **modelo estadístico del lenguaje** (*Statistical Language Model*) define una distribución de probabilidad sobre secuencias de palabras o caracteres, asignando verosimilitud a la aparición de distintas cadenas lingüísticas:
+Un **modelo estadístico del lenguaje** (*Statistical Language Model*, SLM) define una distribución de probabilidad sobre secuencias de palabras o caracteres, asignando verosimilitud a la aparición de distintas cadenas lingüísticas:
 
-* **Aplicaciones en PLN y minería de textos:** resulta fundamental en tareas como el reconocimiento de voz, la traducción automática, la clasificación y el enrutamiento de documentos, el reconocimiento óptico de caracteres (OCR), la recuperación de información, el reconocimiento de escritura a mano y la corrección ortográfica.
-* **Modelos de $n$-gramas:** uno de los enfoques más extendidos es el modelo de **$n$-gramas**, que asume que la probabilidad de cada palabra (o carácter) depende únicamente de las $n - 1$ unidades anteriores (o de una ventana de contexto de tamaño acotado).
-* **Aproximación de la probabilidad de una secuencia:** dada una secuencia de palabras $w_1, w_2, \dots, w_m$, su probabilidad conjunta $P(w_1, w_2, \dots, w_m)$ se descompone mediante la regla de la cadena y se aproxima mediante una ventana de contexto previa:
+Las **aplicaciones** del SLM en PLN y minería de textos está en las tareas de reconocimiento de voz, la traducción automática, la clasificación y el enrutamiento de documentos, el reconocimiento óptico de caracteres (OCR), la recuperación de información, el reconocimiento de escritura a mano y la corrección ortográfica.
+
+Un **$n$-grama** es un modelo que, siendo es uno de los enfoques de SLM más extendidos, asume que la probabilidad de cada palabra (o carácter) depende únicamente de las $n - 1$ unidades anteriores (o de una ventana de contexto de tamaño acotado).
+
+La **fórmula de la aproximación de la probabilidad de una secuencia**, dada una secuencia de palabras $w_1, w_2, \dots, w_m$, su probabilidad conjunta $P(w_1, w_2, \dots, w_m)$ se descompone mediante la regla de la cadena y se aproxima mediante una ventana de contexto previa:
 
 $$P(w_1, w_2, \dots, w_m) = \prod_{i=1}^{m} P(w_i \mid w_1, \dots, w_{i-1}) \approx \prod_{i=1}^{m} P(w_i \mid w_{i-n+1}, \dots, w_{i-1})$$
 
-* **Relación con la bolsa de palabras (*Bag of Words*):** cuando el orden y la dependencia respecto a palabras anteriores se omiten por completo (modelo unigrama / sin contexto secuencial previo), la representación se equipara conceptualmente a un enfoque de **bolsa de palabras** (*Bag of Words*).
+Cuando en un n-grama el orden y la dependencia respecto a palabras anteriores se omiten por completo (modelo unigrama / sin contexto secuencial previo), la representación se equipara conceptualmente a un enfoque de [bolsa de palabras](#bolsa-de-palabras).
+
+Se presenta a continuación un ejempo de n-grama:
 
 | Ámbito / Modelo | Unidad | Secuencia de ejemplo | Secuencia de 1-gramas (*unigram*) | Secuencia de 2-gramas (*bigram*) | Secuencia de 3-gramas (*trigram*) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | Modelo de lenguaje de $n$-gramas por palabra | palabra | `... no hay duda de que ...` | `..., no, hay, duda, de, que, ...` | `..., no hay, hay duda, duda de, de que, ...` | `..., no hay duda, hay duda de, duda de que, ...` |
 
-### Semánticos vectoriales
+### Semánticos vectoriales {#modelo-semantico-vectorial}
 
 ::: {.callout-note collapse="true"}
 ## 📖Material asociado
@@ -222,15 +229,11 @@ $$P(w_1, w_2, \dots, w_m) = \prod_{i=1}^{m} P(w_i \mid w_1, \dots, w_{i-1}) \app
 :::
 
 
-
-
-
 Los **modelos semánticos vectoriales** (*Vector Semantic Model*) desplazan el foco desde la representación de documentos completos hacia la modelización geométrica del significado de las palabras a partir de su uso contextual:
 
 * **Hipótesis distribucional:** se fundamentan en la hipótesis distribucional (Joos, 1950), según la cual las palabras que aparecen en contextos similares tienden a poseer significados semejantes.
 * **Similitud distribucional y semántica:** vinculan la semejanza en la distribución contextual de dos términos con su proximidad semántica; así, palabras sinónimas o afines suelen compartir entornos léxicos parecidos, mientras que las diferencias de significado se reflejan en divergencias entre sus contextos de aparición.
 * **Representación espacial de palabras:** cada palabra se asocia a un vector y se representa como un punto dentro de un espacio semántico multidimensional.
-
 
 
 A diferencia de la matriz término-documento del modelo vectorial clásico (donde las columnas son documentos), los modelos semánticos vectoriales construyen habitualmente una **matriz palabra-palabra** (o **término-contexto**), en la que tanto las filas como las columnas corresponden a términos:

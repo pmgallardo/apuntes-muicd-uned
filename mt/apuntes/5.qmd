@@ -23,7 +23,7 @@ SPDX-License-Identifier: CC-BY-4.0
   * [@atefeh2015survey]
 :::
 
-Este capítulo está organizado empleando la estructura de la presentación @nlp_tema5_pres.
+Este capítulo está organizado empleando la estructura de la presentación del @nlp_tema5_pres.
 
 De entre las aplicaciones posibles de las tareas estudiadas en los temas anteriores, se pone el foco en [análisis de sentimientos](#mineria-de-opinion-y-analisis-de-sentimientos) y [análisis de tendencias](#analisis-de-tendencias).
 
@@ -55,7 +55,7 @@ El análisis automático de sentimientos presenta diversos desafíos lingüísti
 
 ::: {.callout-note collapse="false"}
 ## 🎯Pregunta de exámen
-[2022F2.6](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-6), [2025F2.6](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-6)
+[2025F2.6](../exam/2025f2/2025f2.qmd#mt-ex-2025f2-6)
 :::
 
 Enfoques de la minería de opinión:
@@ -65,6 +65,11 @@ Enfoques de la minería de opinión:
 
 #### Semántico
 
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
+[2022F2.6](../exam/2022f2/2022f2.qmd#mt-ex-2022f2-6)
+:::
+
 En la minería de opinión se distinguen principalmente dos grandes aproximaciones [1], siendo la primera de ellas el **enfoque semántico** (basado en lexicones o diccionarios). Este paradigma se fundamenta en el empleo de diccionarios de términos anotados previamente con una valoración semántica de polaridad u opinión. Para calcular la orientación de un texto, el sistema realiza primero un preprocesamiento lingüístico —que comprende la segmentación en palabras (*tokenización*), la eliminación de palabras vacías de contenido (*stop words*) y la normalización léxica— y, posteriormente, consulta la presencia de los términos resultantes en el diccionario para agregar sus puntuaciones mediante una suma de valores de polaridad.
 
 Además de la consulta léxica directa, estos sistemas suelen incorporar reglas o mecanismos de tratamiento contextual más o menos sofisticados para modular la puntuación base: por un lado, consideran **términos modificadores** (como *«muy»*, *«poco»* o *«demasiado»*) que intensifican o atenúan la polaridad de las palabras a las que acompañan; por otro, identifican **términos inversores o negadores** (como *«no»* o *«tampoco»*) capaces de invertir el signo de la polaridad dentro de su ámbito de influencia. Entre los recursos léxicos disponibles para este enfoque en español destaca **SentiWordNet** (<https://github.com/aesuli/SentiWordNet>), así como adaptaciones traducidas al español a partir de lexicones ingleses (<http://danigayo.info/PFCblog/index.php?entry=entry130117-183114>).
@@ -73,7 +78,7 @@ Desde una perspectiva crítica, la principal ventaja del enfoque semántico radi
 
 #### Aprendizaje supervisado
 
-El segundo gran enfoque en minería de opinión es el **aprendizaje supervisado**, en el que se entrena un clasificador a partir de una colección de textos previamente anotados con polaridad. En este proceso, cada documento suele representarse mediante un vector de palabras (*bag of words*), *n-gramas* o *skip-grams*, complementado con características semánticas orientadas a capturar la estructura sintáctica de palabras o frases, así como fenómenos como la intensificación, la negación, la subjetividad o la ironía.
+El segundo gran enfoque en minería de opinión es el **aprendizaje supervisado**, en el que se entrena un clasificador a partir de una colección de textos previamente anotados con polaridad. En este proceso, cada documento suele representarse mediante una [bolsa de palabras](3.qmd#bolsa-de-palabras), [*n-gramas*](3.qmd#modelo-estadistico-del-lenguaje) o *skip-grams*, complementado con características semánticas orientadas a capturar la estructura sintáctica de palabras o frases, así como fenómenos como la intensificación, la negación, la subjetividad o la ironía.
 
 Frente al enfoque léxico o semántico, su principal ventaja reside en que construir el analizador de sentimientos resulta relativamente directo una vez se dispone de la colección anotada. Como contrapartida, estos modelos suelen comportarse como una «caja negra» en la que enmendar errores o incorporar conocimiento nuevo exige habitualmente ampliar el corpus etiquetado y reentrenar el sistema; además, la anotación manual de textos demanda un esfuerzo humano considerable, un cuello de botella que los esquemas semisupervisados pueden ayudar a mitigar.
 
@@ -97,11 +102,6 @@ En el ámbito de la evaluación estandarizada en español, destaca la campaña *
   * [@sun2019utilizing]
 :::
 
-::: {.callout-note collapse="false"}
-## 🎯Pregunta de exámen
-[2023F2.6](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-6)
-:::
-
 ### Introducción
 
 Las **tendencias** (*trends*) son temas candentes que despiertan un interés extraordinario, por lo general de carácter temporal, dentro de una comunidad de usuarios en una red social. Conviene distinguir con claridad entre un tema candente y un tema que mantiene una popularidad constante a lo largo del tiempo: únicamente los primeros constituyen tendencias en sentido estricto, mientras que los segundos representan intereses recurrentes o estables. Habitualmente, una tendencia emerge de forma repentina —por ejemplo, a raíz de una noticia de última hora—, alcanza un pico de atención durante un periodo limitado y posteriormente decae hasta que deja de comentarse.
@@ -109,6 +109,11 @@ Las **tendencias** (*trends*) son temas candentes que despiertan un interés ext
 Desde un punto de vista computacional, la **detección de tendencias** (*trend detection*) consiste en identificar aquellos temas que un gran número de usuarios comparte de manera simultánea; fuera del entorno estricto de las redes sociales, esta labor resulta análoga a la **detección de eventos** (*event detection*). En consecuencia, el objetivo no reside en localizar términos que sean simplemente frecuentes en términos absolutos, sino en detectar términos cuya frecuencia experimenta un **crecimiento súbito** respecto a instantes temporales anteriores en los que apenas tenían presencia.
 
 ### Técnicas
+
+::: {.callout-note collapse="false"}
+## 🎯Pregunta de exámen
+[2023F2.6](../exam/2023f2/2023f2.qmd#mt-ex-2023f2-6)
+:::
 
 La mayoría de las aproximaciones para la detección de tendencias se apoyan en técnicas de **clustering** para agrupar mensajes o documentos emergentes. Entre ellas, la más extendida es **LDA (*Latent Dirichlet Allocation*)**, un método de *topic modelling* orientado a descubrir temas latentes, aunque también se emplean algoritmos como **k-means** o **LSH (*Locality Sensitive Hashing*)**.
 
@@ -136,10 +141,10 @@ La detección de tendencias encuentra aplicaciones prácticas en distintos escen
 
 ### Herramientas
 
-Entre las herramientas de código abierto orientadas a la detección de temas y eventos en Twitter destacan *Twitter topic detection* en Python (<https://github.com/heerme/twitter-topics>) y *Event detection and clustering for Twitter* (<https://github.com/harshil93/Event-Detection-and-Clustering-for-Twitter>).
+Entre las herramientas de código abierto orientadas a la detección de temas y eventos en la plataforma X (antigua Twitter) destacan:
 
-
-
+* [Twitter topic detection](<https://github.com/heerme/twitter-topics>) en Python.
+* [Event detection and clustering for Twitters](https://github.com/harshil93/Event-Detection-and-Clustering-for-Twitter).
 
 ## Bibliografía
 
