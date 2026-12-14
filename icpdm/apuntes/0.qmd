@@ -6,31 +6,52 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Estructura de contenidos
 
-- [Módulo 1: Ecosistema Big Data](1.qmd)
-  - Preparación del entorno
-    - Instalación y despliegue
-    - Datasets a utilizar en los ejercicios prácticos
-  - Tema 1: Introducción a Big Data
-    - Lección 1: Definición y conceptos básicos de Big Data
-    - Lección 2: Características y desafíos de Big Data
-    - Lección 3: Aplicaciones y casos de uso en diferentes industrias
-  - Tema 2: El núcleo de Hadoop
-    - Lección 1: Fundamentos y herramientas del ecosistema Hadoop
-    - Lección 2: Sistema de ficheros distribuidos HDFS
-    - Lección 3: Yarn: Gestión de recursos
-  - Tema 3: Programación MapReduce
-    - Lección 1: El paradigma de programación MapReduce: Hadoop Streaming
-    - Lección 2: Programación MapReduce con lenguajes de alto nivel: Hive
-   - Tema 4: Herramientas de serialización/deserialización e inyección/extracción de datos
-     - Lección 1: Apache Flume
-     - Lección 2: Apache Avro
-     - Lección 3: Apache Parquet
-- [Módulo 2: Técnicas de procesamiento masivo](2.qmd)
-- [Módulo 3: Gestión de la información en tiempo real](3.qmd)
-  - Tema 1: Introducción a las arquitecturas de procesamiento de streams: Lambda y Kappa
-  - Tema 2: Componentes tecnológicos de adquisición y transmisión/distribución de eventos: Kafka
-  - Tema 3: Procesamiento de Streams: Spark Streaming.
-- [Módulo 4: Servicios en la nube para el almacenamiento y procesamiento de datos](4.qmd)
-  - Tema 1: Soluciones en la nube para la gestión del almacenamiento de datos.
-  - Tema 2: Soluciones en la nube para el procesamiento de datos.
-  - Tema 3: Soluciones en la nube para la implementación de arquitecturas de Streaming
+* [Módulo 1: Ecosistema Big Data](1.qmd)
+  * Preparación del entorno
+    * Instalación y despliegue
+    * Datasets a utilizar en los ejercicios prácticos
+  * Tema 1.1: Introducción a Big Data
+    * Lección 1: Definición y conceptos básicos de Big Data
+    * Lección 2: Características y desafíos de Big Data
+    * Lección 3: Aplicaciones y casos de uso en diferentes industrias
+  * Tema 1.2: El núcleo de Hadoop
+    * Lección 1: Fundamentos y herramientas del ecosistema Hadoop
+    * Lección 2: Sistema de ficheros distribuidos HDFS
+    * Lección 3: Yarn: Gestión de recursos
+  * Tema 1.3: Programación MapReduce
+    * Lección 1: El paradigma de programación MapReduce: Hadoop Streaming
+    * Lección 2: Programación MapReduce con lenguajes de alto nivel: Hive
+   * Tema 1.4: Herramientas de serialización/deserialización e inyección/extracción de datos
+     * Lección 1.4.1: Apache Flume
+     * Lección 1.4.2: Apache Avro
+     * Lección 1.4.3: Apache Parquet
+* [Módulo 2: Técnicas de procesamiento masivo](2.qmd)
+  * Diferencias entre versiones de Apache
+  * Tema 2.1: Introducción e instalación de Apache Spark
+    * Introducción e instalación de Apache Stark
+    * Instalación de Spark con Docker
+    * Ejecución de Spark/Spark Connect con Docker
+  * Tema 2.2: Programación de aplicaciones en Spark
+    * Entornos y métodos de desarrollo
+    * RDD y Dataframe/DataSet
+  * Tema 2.3: Librerías/Componentes de Spark
+    * Spark SQL
+    * MLlib y ML Workflow
+    * GraphX y GraphFrames
+    * Spark Streaming
+  * Tema 2.4: Configuración, monitorización y optimización de Spark
+    * Monitorización y depuración
+    * Ajuste del rendimiento
+* [Módulo 3: Gestión de la información en tiempo real](3.qmd)
+  * Tema 3.1: Introducción a las arquitecturas de procesamiento de streams: Lambda y Kappa
+  * Tema 3.2: Componentes tecnológicos de adquisición y transmisión/distribución de eventos: Kafka
+  * Tema 3.3: Procesamiento de Streams: Spark Streaming.
+* [Módulo 4: Servicios en la nube para el almacenamiento y procesamiento de datos](4.qmd)
+  * Tema 4.1: Servicios de almacenamiento, procesamiento y Streaming en AWS
+    * Gestión del almacenamiento de datos en AWS
+    * Procesamiento de datos en AWS
+    * Implementación de arquitecturas de streaming en AWS
+  * Tema 4.2: Servicios de almacenamiento, procesamiento y Streaming en GCP
+    * Gestión del almacenamiento de datos en GCP
+    * Procesamiento de datos en GCP
+  * Tema 4.3: Servicios de almacenamiento, procesamiento y Streaming en Azure

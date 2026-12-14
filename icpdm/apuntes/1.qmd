@@ -13,8 +13,15 @@ SPDX-License-Identifier: CC-BY-4.0
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 * Básico
-  * [@candon2024hadoop]
+  * [@candon2024ecosistema]
+* Complementario
+  * [@apache]
+  * "[Ecosistema de procesamiento paralelo para datos masivos: Apache Hadoop](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/index.html)"
 :::
+
+@candon2024ecosistema es un PFG que, de acuerdo al personal docente, agrupa todos los contenidos teóricos y prácticos del módulo. Por tanto, se considera que es la fuente básica del módulo.
+
+@apache se presenta que se introduce como "material adicional" y presenta tecnologías junto con ejercicios resueltos.
 
 ## Preparación del entorno
 
@@ -23,7 +30,7 @@ SPDX-License-Identifier: CC-BY-4.0
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 * Básico
-  * [Apartado "Instalación y despliegue" de la asignatura](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/preparacion/instalacion-despliegue/index.html)
+  * [@candon2024ecosistema]. [Apartado "Instalación y despliegue" de la asignatura](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/preparacion/instalacion-despliegue/index.html)
 :::
 
 En este apartado se explica cómo configurar los contenedores que se emplearán para el trabajo práctico (TP).
@@ -108,23 +115,35 @@ Aquí se propone también `restart`, útil cuando uno de los contenedores falla 
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
-- Apuntes "[Datasets a utilizar en los ejercicios prácticos](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/preparacion/datasets/index.html)" de la asignatura
+* Básico
+  * [@candon2024ecosistema]. Apuntes "[Datasets a utilizar en los ejercicios prácticos](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/preparacion/datasets/index.html)" de la asignatura
 :::
 
 Este apartado incluye enlaces y descripciones de los campos para cada uno de los conjuntos de datos empleados en la asignatura.
 
-## Tema 1: Introducción a Big Data
+## Tema 1.1: Introducción a Big Data
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 
 * Básico
-  * [@candon2024hadoop].
+  * [@candon2024ecosistema]. Tema 01 "Introducción a Big Data"
 * Complementario
+  <!-- Fuente: PDF de planificación del curso -->
   * [@achari2015 ch. 1 and 3].
   * [@white2015] Cap. 3.
   * [@deshpande2016] Cap. 2.
   * [@arora2015] Cap. 1 y 10
+  <!-- Fuente: enlace a extensión -->
+  * `A Comprehensive View of Hadoop Research A Systematic Literature Review_2014.pdf`
+  * `Big Data#U2019s Impact in the World _ The New York Times.pdf Big Data#U2019s Impact in the World _ The New York Times.pdf`
+  * `Big_Data_in_Big_Companies.pdf Big_Data_in_Big_Companies.pdf`
+  * `bigdatardstrategicplan.pdf bigdatardstrategicplan.pdf`
+  * `bigdatawhitepaper.pdf bigdatawhitepaper.pdf`
+  * `cluster_planning.pdf cluster_planning.pdf`
+  * `HDFS_2010.pdf HDFS_2010.pdf`
+  * `p88_chaudhuri.pdf p88_chaudhuri.pdf`
+  * `yarn_2013.pdf yarn_2013.pdf` 
 :::
 
 Para la PEC 1 menciona adicionalmente @wiki_bigdata.
@@ -134,7 +153,7 @@ Para la PEC 1 menciona adicionalmente @wiki_bigdata.
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 * Básico
-  * <https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/modulo1/leccion01/index.html>
+  * [@candon2024ecosistema]. [Lección 1: Definición y conceptos básicos de Big Data](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/modulo1/leccion01/index.html)
 :::
 
 Se hace una presentación de Big Data y las diferencias entre Big Data, ML y AI.
@@ -145,7 +164,7 @@ Se hace una presentación de Big Data y las diferencias entre Big Data, ML y AI.
 ## 📖Material asociado
 
 * Básico
-  * <https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/modulo1/leccion02/index.html>
+  * [@candon2024ecosistema]. [Lección 2: Características y desafíos de Big Data](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/modulo1/leccion02/index.html)
   * [Big Data In 5 Minutes | What Is Big Data?| Big Data Analytics | Big Data Tutorial | Simplilearn](https://www.youtube.com/watch?v=bAyrObl7TYE)
 :::
 
@@ -158,29 +177,30 @@ Se dan ejemplos de caos de uso y de ventajas de Big Data.
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 * Básico
-  * <https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/modulo1/leccion03/index.html>
+  * [@candon2024ecosistema]. <https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/modulo1/leccion03/index.html>
 :::
 
 ### Autoevaluación del tema
 
-## Tema 2: El núcleo de Hadoop
+## Tema 1.2: El núcleo de Hadoop
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 
 * Básico
-  * [@candon2024hadoop]
-  * Vídeo "[¿Qué es Hadoop](https://canal.uned.es/mmobj/iframe/id/39019)" de la asignatura
+  * [@candon2024ecosistema]. Tema 02 [El núcleo Hadoop](https://agora.uned.es/pluginfile.php/3435599/mod_resource/content/2/CURSO-subido-2024-09-06/modulo2/index.html)
+  * Vídeo "[¿Qué es Hadoop?](https://canal.uned.es/mmobj/iframe/id/39019)" de la asignatura
   * Vídeo "[Introducción a Hadoop: MapReduce, YARN, HDFS](https://www.intecca.uned.es/portal/grabacion?ID_Sala=228584&ID_Grabacion=340080&hashData=7785bf1ee1d9e04120445ca5e92c7c19&paramsToCheck=SURfR3JhYmFjaW9uLElEX1NhbGEs)"
 * Complementario
+  * Charla "[Análisis, diseño e instalación de infraestructuras big data basadas en Apache Hadoop](https://canal.uned.es/video/5add9110b1111fb9018b4567)"
+  * Programa "[Nuevas tendencias en Big Data](https://www.youtube.com/watch?v=19XVU6d4mPM)"
+  * Vídeo [Trabajo con HDFS y MapReduce utilizando la máquina virtual oficial de Cloudera](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)
+  <!-- Fuente: PDF de planificación del curso -->
   * [@achari2015 ch. 3].
   * [@white2015] Cap. 2.
   * [@bengfort2016] Cap. 3 y 5.
   * [@miner2012] Cap. 4.
   * [@capriolo2012programming]
-  * Vídeo [Trabajo con HDFS y MapReduce utilizando la máquina virtual oficial de Cloudera](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)
-  * Charla "[Análisis, diseño e instalación de infraestructuras big data basadas en Apache Hadoop](https://canal.uned.es/video/5add9110b1111fb9018b4567)"
-  * Programa "[Nuevas tendencias en Big Data](https://www.youtube.com/watch?v=19XVU6d4mPM)"
 :::
 
 Para la PEC 1 se mencionan adicionalmente:
@@ -188,9 +208,23 @@ Para la PEC 1 se mencionan adicionalmente:
 - @apache_hive, @capriolo2012programming para programación en Apache Hive.
 - @diveintopython3 para Python 3.
 
-### Lección 1: Fundamentos y herramientas del ecosistema Hadoop
+### Lección 1.2.1: Fundamentos y herramientas del ecosistema Hadoop
 
-### Lección 2: Sistema de ficheros distribuidos HDFS {#sistemas-de-ficheros-distribuidos-hdfs}
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+
+* Básico
+  * [@candon2024ecosistema]. Lección 1 "Fundamentos y herramienas del ecosistema Hadoop"
+:::
+
+### Lección 1.2.2: Sistema de ficheros distribuidos HDFS {#sistemas-de-ficheros-distribuidos-hdfs}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+
+* Básico
+  * [@candon2024ecosistema]. Lección 2 "Sistema de ficheros distribuidos HDFS"
+:::
 
 ::: {.callout-note collapse="true"}
 ## 🎯Pregunta de exámen
@@ -198,7 +232,14 @@ Para la PEC 1 se mencionan adicionalmente:
 [2020F2.2](../exam/2020f2/2020f2.md#2), [2020F2.3](../exam/2020f2/2020f2.md#3), [2020F2.4](../exam/2020f2/2020f2.md#4), [2020F2.5](../exam/2020f2/2020f2.md#2)
 :::
 
-### Lección 3: Yarn: Gestión de recursos {#yarn-gestion-de-recursos}
+### Lección 1.2.3: Yarn: Gestión de recursos {#yarn-gestion-de-recursos}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+
+* Básico
+  * [@candon2024ecosistema]. Lección 3: Yarn.
+:::
 
 ::: {.callout-note collapse="true"}
 ## 🎯Pregunta de exámen
@@ -206,27 +247,44 @@ Para la PEC 1 se mencionan adicionalmente:
 [2020F2.1](../exam/2020f2/2020f2.md#1)
 :::
 
-## Tema 3: Programación MapReduce
+## Tema 1.3: Programación MapReduce
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 * Básico
-  * [@candon2024hadoop]
-* Complementario
+  * [@candon2024ecosistema].
+  * Agustín C. Caminero. Vídeo "[Ejemplo de trabajo con Jupyter Notebook](https://www.youtube.com/watch?v=o_JFCDNqvqM)"
+* Adicional
+  * Vídeo [Trabajo con HDFS y MapReduce utilizando la máquina virtual oficial de Cloudera](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)
+  *  Vídeo "[Ejemplos de Hadoop y Hive utilizando la máquina virtual oficial de Clouderas](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)"
+  * Vídeo "[Ejemplos de Pig y Hive utilizando la máquina virtual oficial de Cloudera](https://canal.uned.es/video/5a6f924ab1111f1e158b457e)"
+  * <https://github.com/manursanchez/TFG_Manuel_R>
+  <!-- Fuente: PDF de planificación del curso -->
   * [@achari2015 ch. 4].
   * [@shaw2016] Cap. 1-6.
   * [@bansal2016] Cap. 3-6.
   * [@white2015] Cap. 17.
   * [@deshpande2016] Cap. 4.
-  * Vídeo "[Ejemplo de trabajo con Jupyter notebooks](https://www.youtube.com/watch?v=o_JFCDNqvqM)"
-  * Vídeo [Trabajo con HDFS y MapReduce utilizando la máquina virtual oficial de Cloudera](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)
-  *  Vídeo "[Ejemplos de Hadoop y Hive utilizando la máquina virtual oficial de Clouderas](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)"
-  * Vídeo "[Ejemplos de Pig y Hive utilizando la máquina virtual oficial de Cloudera](https://canal.uned.es/video/5a6f924ab1111f1e158b457e)"
+  <!-- Fuente: enlace a material adicional -->
+  * `3.01_Hive.pdf`
+	* `APPT2011.pdf APPT2011.pdf`
+	* `Evaluating_partitioning_and_bucketing_strategies_for_Hive?based_Big_Data_Warehousing_systems_2019.pdf`
+  * `Hive_A_Petabyte_Scale_Data_Warehouse_Using_Hadoop_2010_old_(0).pdf`
 :::
 
-Apache Pig en un momento dado estaba dentro del temario, pero ha quedado fuera.
+Se estudia principalmente con el vídeo con el ejemplo de trabajo con Jupyter Notebook. El resto es material complementario.
 
-### Lección 1: El paradigma de programación MapReduce: Hadoop Streaming {#el-paradigma-de-programacion-mapreduce-hadoop-streaming}
+Hay otros dos vídeos sobre trabajo con HDFS y MapReduce en la VM de Clouder, y otro de ejemplos de Hadoop y Hive usando la VM de Cloudera. En teoría son complementarios.
+
+Existe un vídeo de Apache Pig. Tal y como se añade como comentario junto al vídeo, Apache Pig en un momento dado estaba dentro del temario, pero ha quedado fuera.
+
+### Lección 1.3.1: El paradigma de programación MapReduce: Hadoop Streaming {#el-paradigma-de-programacion-mapreduce-hadoop-streaming}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico
+  * [@candon2024ecosistema].
+:::
 
 ::: {.callout-note collapse="true"}
 ## 🎯Pregunta de exámen
@@ -234,7 +292,13 @@ Apache Pig en un momento dado estaba dentro del temario, pero ha quedado fuera.
 [2020F2.6](../exam/2020f2/2020f2.md#6)
 :::
 
-### Lección 2: Programación MapReduce con lenguajes de alto nivel: Hive {#programacion-mapreduce-con-lenguajes-de-alto-nivel}
+### Lección 1.3.2: Programación MapReduce con lenguajes de alto nivel: Hive {#programacion-mapreduce-con-lenguajes-de-alto-nivel}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico
+  * [@candon2024ecosistema].
+:::
 
 ::: {.callout-note collapse="true"}
 ## 🎯Pregunta de exámen
@@ -242,17 +306,13 @@ Apache Pig en un momento dado estaba dentro del temario, pero ha quedado fuera.
 [2020F2.7](../exam/2020f2/2020f2.md#7)
 :::
 
-## Tema 4: Herramientas de serialización/deserialización e inyección/extracción de datos
+## Tema 1.4: Herramientas de serialización/deserialización e inyección/extracción de datos
 
 ::: {.callout-note collapse="false"}
 ## 📖Material asociado
 * Básico
-  * [@candon2024hadoop]
+  * [@candon2024ecosistema]
   * Vídeo "[Herramientas de serialización/deserialización e inyección/extracción de datos](https://www.intecca.uned.es/portal/grabacion?ID_Sala=241444&ID_Grabacion=357813&hashData=964ef15654e340144f7f43b877fb80df&paramsToCheck=SURfR3JhYmFjaW9uLElEX1NhbGEs)"
-  * Vídeo [Trabajo con HDFS y MapReduce utilizando la máquina virtual oficial de Cloudera](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)
-  *  Vídeo "[Ejemplos de Hadoop y Hive utilizando la máquina virtual oficial de Clouderas](https://unedo365-my.sharepoint.com/:u:/g/personal/accaminero_scc_uned_es/EXo_EwhGGONPrjPFxEdoK34ByzIzy7mv__E0exjRPu_JAg?e=UrC8Mh)"
-  * Vídeo "[Ejemplo de trabajo con Jupyter notebooks](https://www.youtube.com/watch?v=o_JFCDNqvqM)"
-  * Vídeo "[Ejemplos de Pig y Hive utilizando la máquina virtual oficial de Cloudera](https://canal.uned.es/video/5a6f924ab1111f1e158b457e)"
 * Complementario
   * Presentación "Serialización" de la asignatura
   * Presentación "Inyección" de la asignatura
@@ -261,16 +321,34 @@ Apache Pig en un momento dado estaba dentro del temario, pero ha quedado fuera.
 
 En este apartado se estudia:
 
-- [Apache Flume](#apache-flume)
-- [Apache Avro](#apache-avro)
-- [Apache Parquet](#apache-parquet)
+* [Apache Flume](#apache-flume)
+* [Apache Avro](#apache-avro)
+* [Apache Parquet](#apache-parquet)
 
 Ninguno de ellos en aplica a la PEC 1. No se ha evaluado si entra en el exámen.
 
-### Lección 1: Apache Flume {#apache-flume}
+### Lección 1.4.1: Apache Flume {#apache-flume}
 
-### Lección 2: Apache Avro {#apache-avro}
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico
+  * [@candon2024ecosistema]
+:::
 
-### Lección 3: Apache Parquet {#apache-parquet}
+### Lección 1.4.2: Apache Avro {#apache-avro}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico
+  * [@candon2024ecosistema]
+:::
+
+### Lección 1.4.3: Apache Parquet {#apache-parquet}
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico
+  * [@candon2024ecosistema]
+:::
 
 ## Bibliografía

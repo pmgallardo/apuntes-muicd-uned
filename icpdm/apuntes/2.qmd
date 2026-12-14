@@ -10,12 +10,190 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Módulo 2: Técnicas de procesamiento masivo
 
-## 2.1: Introducción e instalación de Apache Spark
+Este módulo se centra en el software Apache Spark.
 
-## 2.2: Programación de aplicaciones en Spark
+## Diferencias entre versiones de Apache {.unnumbered .unlisted}
 
-## 2.3: Librerías/Componentes de Spark
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Ángel Miguel Garcia Vico. Vídeo [Principales Diferencias entre Spark 3 y Spark 2 ](https://www.youtube.com/watch?v=yOqpo2BvW88)
+:::
 
-## 2.4: Configuración, monitorización y optimización de Spark
+Se estudia mediante el vídeo de la asignatura.
+
+## Tema 2.1: Introducción e instalación de Apache Spark
+
+### Introducción e instalación de Apache Stark
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentación del apartado de la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Introducción e instalación de Apache Spark](https://www.youtube.com/watch?v=XWqmQ_Xsyds)".
+  * [@chambers2018spark]. Parte 1 "[Gentle Overview of Big Data and Spark](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/part01.html#part1)"
+* Complementario
+  * [@sankar2016fast] Cap. 1. "Installing Spark and Setting Up Your Cluster", cap. 2. "Using the Spark Shell", cap. 7 "Spark 2.0 Concepts" y cap. 10 "Spark with Big Data".
+:::
+
+Se estudia mediante el vídeo de la asignatura y la presentación correspondiente y la parte I de @chambers2018spark.
+
+### Instalación de Spark con Docker
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Rafael Pastor Vargas. Vídeo "Instalación de Spark con Docker"(https://www.youtube.com/watch?v=8HSPT_zlezk).
+* Complementario
+:::
+
+Se estudia mediante el vídeo de la asignatura.
+
+### Ejecución de Spark/Spark Connect con Docker
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Rafael Pastor Vargas. Vídeo "Ejecución de Spark/Spark Connect con Docker"(https://www.youtube.com/watch?v=848Udy10Ir4).
+* Complementario
+:::
+
+Se estudia mediante el vídeo de la asignatura.
+
+### Mini prácticas no evaluables (Introducción e instalación de Apache Spark)
+
+* Instalación de Spark Tarea
+* Spark Shell: prueba Tarea
+* PySpark: prueba 
+
+## Tema 2.2: Programación de aplicaciones en Spark
+
+### Entornos y métodos de desarrollo
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Rafael Pastor Vargas. Presentación "Programación de aplicaciones en Spark: entornos y métodos de desarrollo" de la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Programación de aplicaciones en Spark: entornos y métodos de desarrollo](https://www.youtube.com/watch?v=lNtV4IEQ05s)".
+  * [@sankar2016fast]. Caps. 3. "Building and Running a Spark Application", 4 "Creating a SparkSession Object" y 5 "Loading and Saving Data in Spark".
+* Complementario
+  * [@chambers2018spark]. Parte III "[Low-Level APIs](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/part03.html#part3)".
+:::
+
+Se estudia desde el vídeo de la asignatura y su presentación correspondiente, más los capítulos 3-5 de @sankar2016fast.
+
+### RDD y Dataframe/DataSet
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Rafael Pastor Vargas. Presentación "Programación de aplicaciones en Spark: RDDs y Dataframe/Dataset" de la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Programación de aplicaciones en Spark: RDDs y Dataframe/Dataset](https://www.youtube.com/watch?v=CHOB9MFxNYw)".
+  * [@sankar2016fast]. Caps. 6. "Manipulating Your RDD" y 9 "Foundations of Datasets/DataFrames The Proverbial Workhorse for DataScientist".
+* Complementario
+  * [@chambers2018spark]. Parte II "[Structured APIsDataFrames, SQL, and Datasets ](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/part02.html#part2)", sin el capítulo 10 (que trata [Spark SQL](#sparksql)).
+:::
+
+Se estudia desde el vídeo de la asignatura y su presentación correspondiente, más los capítulos 6 y 9 de @sankar2016fast.
+
+### Mini prácticas no evaluables (Programación de aplicaciones en Spark)
+
+En la plataforma de la asignatura se ofrecen varias mini prácticas no evaluables:
+
+* Mi primer notebook con Jupyter y Spark Tarea
+* Ejecutar un trabajo python con Spark Tarea
+* Operaciones con RDDs en Spark Tarea
+* Operaciones básicas con Dataframes
+
+## Tema 2.3: Librerías/Componentes de Spark
+
+Esta parte se divide en 4:
+
+* SparkSQL
+* MLlib y ML Workflow
+* GraphX y GraphFrames
+* Spark Streaming
+
+### Spark SQL {#spark-sql}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentaciones del apartado de la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Librerias y componentes Spark: Spark SQL"](https://www.youtube.com/watch?v=C30TwmxIjkE) de la asignatura.
+  * [@sankar2016fast]. Cap. 8 "Spark SQL".
+* Complementario
+  * [@chambers2018spark]. Capítulo 10 "[Spark SQL](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/ch10.html#s2c7_spark_sql)".
+:::
+
+Ver vídeo "Spark SQL" y la presentación asociada, y leer el capítulo 8 "Spark SQL". y leer capítulo 8 de @sankar2016fast.
+
+### MLlib y ML Workflow {#mllib-y-ml-workflow}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentaciones del apartado de la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Librerías/Componentes de Spark: MLlib y ML Workflow](https://www.youtube.com/watch?v=-jpEk9CKDms)" de la asignatura.
+  * [@sankar2016fast]. Cap. 11 "Machine Learning with Spark ML Pipelines".
+* Complementario
+  * [@chambers2018spark]. Capítulo 24 "[Advanced Analytics and Machine Learning Overview](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/ch24.html#s6c1---advanced-analytics-and-machine-learning)"
+:::
+
+Ver vídeo "MLlib y ML Workflow" y la presentación asociada.
+
+Leer capítulo 11 de @sankar2016fast.
+
+### GraphX y GraphFrames {#graphx-y-graphframes}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentaciones del apartado de la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Librerías/Componentes de Spark: GraphX y GraphFrames](https://www.youtube.com/watch?v=EAo0ugZLv6w)" de la asignatura
+  * [@sankar2016fast]. Cap. 12. "GraphX"
+* Complementario
+  * [@chambers2018spark]. Cap. 30 "[Graph Analytics](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/ch30.html#s6c7---graph-analysis)"
+:::
+
+Ver vídeo "GraphX y GraphFrames" y presentación asociada `spark_tema3_componentes_graphX.pdf`.
+
+Leer capítulo 12 de @sankar2016fast.
+
+### Spark Streaming {#spark-streaming}
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentaciones del apartado de la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Librerías/Componentes de Spark: Spark Streaming](https://www.youtube.com/watch?v=f6A2aI_akn4)" de la asignatura
+  * [@aven2016sams]. Capítulo 14 [Stream Processing with Spark](https://learning.oreilly.com/library/view/sams-teach-yourself/9780134445786/ch14.html#ch14)
+* Complementario
+  * [@chambers2018spark]. Cap. 20 "[Stream Processing Fundamentals](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/ch20.html#s5c0---stream-processing-fundamentals)"
+:::
+
+Ver vídeo "[Spark Streaming](https://www.youtube.com/watch?v=f6A2aI_akn4)" y la presentación asociada.
+
+Leer capítulo 14 de @aven2016sams.
+
+### Mini prácticas no evaluables (Librerías/Componentes de Spark)
+
+* Operaciones básicas con Spark SQL Tarea
+* Regresión Lineal con Spark (ML) Tarea
+* Ejemplo de uso de algoritmos de grafos 
+
+## Tema 2.4: Configuración, monitorización y optimización de Spark
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * [@chambers2018spark]. Capítulos 18 "[Monitoring and Debugging](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/ch18.html#s4c3---monitoring-and-debugging)" y 19 "[Performance Tuning](https://learning.oreilly.com/library/view/spark-the-definitive/9781491912201/ch19.html#s4c4---performance-tuning)"."
+* Complementario
+  * [@aven2016sams]. [Part IV: Managing Spark](https://learning.oreilly.com/library/view/sams-teach-yourself/9780134445786/part04.html#part04)
+:::
+
+Se estudia leyendo los capítulos 18 y 19 de @chambers2018spark.
+
+No hay mini prácticas no evaluables para este apartado.
 
 ## Bibliografía

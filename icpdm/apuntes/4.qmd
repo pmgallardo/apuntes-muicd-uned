@@ -10,10 +10,126 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Módulo 4: Servicios en la nube para el almacenamiento y procesamiento de datos
 
-## 4.1. Soluciones en la nube para la gestión del almacenamiento de datos
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Rafael Pastor Vargas. Vídeo de la asignatura [Presentación del módulo 4: Servicios gestionados en la nube](https://www.youtube.com/watch?v=tIiPfsJqlFk).
+:::
 
-## 4.2. Soluciones en la nube para el procesamiento de datos
+Este módulo se centra en desarrollar los servicios o soluciones en la nube relacionado con big data, y más concretamente para estas funciones:
 
-## 4.3. Soluciones en la nube para la implementación de arquitecturas de Streaming
+- **Almacenamiento**: Gestión del almacenamiento de datos
+- **Procesamiento**: Procesamiento de datos
+- **Streaming**: Implementación de arquitecturas de streaming
+
+El módulo está estructurado en base los proveedores principales de servicios en la nube, para luego particularizar en las tres funciones descritas anteriormente:
+
+- AWS
+- GCP
+- Azure
+
+Se comienza viendo el [vídeo de presentación del módulo](https://www.youtube.com/watch?v=tIiPfsJqlFk).
+
+## Servicios de almacenamiento, procesamiento y Streaming en AWS
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentación sobre AWS ofrecida en la asignatura
+  * Vídeo de la asignatura [Servicios gestionados en la nube de AWS](https://www.youtube.com/watch?v=7DZsNzpMWaI).
+:::
+
+La parte básica de este tema se presenta a través de la presentación del tema de la asignatura y el vídeo [Servicios gestionados en la nube de AWS](https://www.youtube.com/watch?v=7DZsNzpMWaI).
+
+La asignatura referencia a la [AWS Academy](https://www.awsacademy.com) como medio de formación en este tema.
+
+Se puede encontrar un laboratorio de AWS en [Qwiklabs AWS](https://aws.qwiklabs.com/).
+
+### Almacenamiento en AWS
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentación sobre AWS ofrecida en la asignatura.
+* Complementario
+  * Referencia de Amazon Kinesis (https://aws.amazon.com/es/kinesis/)
+  * [@gulabani2017practical] Capítulo 4 "[Hands-on Kinesis](https://learning.oreilly.com/library/view/practical-amazon-ec2/9781484228418/A429312_1_En_4_Chapter.html)".
+  * [@wilking2019learning] Capítulo 6 "[Cloud Storage](https://learning.oreilly.com/library/view/learning-amazon-web/9780135301104/ch06.xhtml#ch06)".
+:::
+
+### Procesamiento en AWS
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentación sobre AWS ofrecida en la asignatura
+* Complementario
+  * [Procesamiento con EMR](https://aws.amazon.com/es/emr/)
+  * [Implementing AWS: Design, Build, and Manage your Infrastructure](https://learning.oreilly.com/library/view/implementing-aws-design/9781788835770/)
+  * [@wadia2019implementing]. Sección [Powering Analytics Using Amazon EMR and Amazon Redshift](https://learning.oreilly.com/library/view/implementing-aws-design/9781788835770/dfc0b0dd-063e-4d90-a8fd-98f88f871f71.xhtml)
+  * [@wilking2019learning] Capítulo 4 "[Compute Services: AWS EC2 Instances](https://learning.oreilly.com/library/view/learning-amazon-web/9780135301104/ch04.xhtml#ch04)".
+:::
+
+### Streaming en AWS
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico
+  * Presentación sobre AWS ofrecida en la asignatura.
+* Complementario
+  * [Referencia de Amazon Kinesis](https://aws.amazon.com/es/kinesis/)
+  * [@gulabani2017practical] Capítulo 4 "[Hands-on Kinesis](https://learning.oreilly.com/library/view/practical-amazon-ec2/9781484228418/A429312_1_En_4_Chapter.html)".
+:::
+
+## Servicios de almacenamiento, procesamiento y Streaming en GCP
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Básico
+  * Javier Cañadillas. Presentación "Bringing ML to production with Cloud Google Cloud AI Platform". Google Cloud.
+  * Vídeo [Bringing ML to production with Cloud Google Cloud AI Platform](https://dls.uned.es/pumukit/5dd51f3ac9425465b2795193/5dd64e885578f208ab69aadc.mp4?token=YjkwZDZlMjdlMzkyMjNkODcwNjY0ZWEwMzdkYzY3MDUyMDBmZmFkZTFhNDg4NWY0MWRhMDNkMWYzY2RhZmRhOA&expires=1797197297&resource=5dd64fb05578f208ad227d02). Google Cloud
+:::
+
+Como material principal, esta una presentación y un vídeo de Google Cloud para la UNED.
+
+En la plataforma Ágora además se ofrece a los alumnos un cŕedito para usar servicios de GCP a través de Google Education Grants.
+
+Se puede encontrar un laboratorio de GCP en [Google Skills](https://www.skills.google/).
+
+### Almacenamiento en GCP
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+
+* Complementario
+  * Primera parte, excepto Cloud Firestore y Cloud SQL, y Bigtable de la segunda parte. [Almacenamiento en GCP](https://cloud.google.com/storage/?hl=es).
+  * [@clapa2021professional]. Capítulo 11 "[Exploring Storage And Database Options In GCP Part 1](https://learning.oreilly.com/library/view/professional-cloud-architect/9781801812290/B17680_11_Final_ASB_ePub.xhtml)".
+:::
+
+### Procesamiento en GCP
+
+::: {.callout-note collapse="false"}
+## 📖Material asociado
+* Complementario
+  * Primera parte, excepto Cloud Firestore y Cloud SQL, y Bigtable de la segunda parte. [Soluciones disponibles en GCP](https://cloud.google.com/products/big-data/?hl=es).
+  * Capítulo completo explicando las soluciones asociada al campo Big Data: Pub/Sub (Streaming), Dataflow (streaming/processing) y Dataproc (processing). BigQuery y Cloud IoT. [Almacenamiento en GCP](https://cloud.google.com/storage/?hl=es).
+  * [@clapa2021professional] Capítulo 13 "[Analizing Big Data Options](https://learning.oreilly.com/library/view/professional-cloud-architect/9781801812290/B17680_13_Final_ASB_ePub.xhtml)".
+  * [@clapa2021professional] Capítulo 4 "[Working with Google Compute Engine](https://learning.oreilly.com/library/view/professional-cloud-architect/9781801812290/B17680_04_Final_ASB_ePub.xhtml#_idParaDest-43)".
+:::
+
+## Servicios de almacenamiento, procesamiento y Streaming en Azure
+
+::: {.callout-note collapse="true"}
+## 📖Material asociado
+* Básico
+  * Presentación sobre Azure ofrecida en la asignatura.
+  * Rafael Pastor Vargas. Vídeo "[Servicios gestionados en la nube de Microsoft: Azure](https://www.youtube.com/watch?v=BnrgO0c6mgg)".
+:::
+
+Azure Students Portal es un programa que proporciona créditos para que los estudiantes puedan probar la nube Azure.
+
+## Actividad de autoevaluación
+
+Como actividad de autoevaluación, se propone realizar en curso "Introduction to Cloud Dataproc: Hadoop and Spark on Google Cloud Platform" de [Qwiklabs](https://www.qwiklabs.com/)
 
 ## Bibliografía
