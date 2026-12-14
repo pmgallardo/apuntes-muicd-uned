@@ -32,11 +32,16 @@ jobs:
       - name: Instalar Quarto y TinyTex
         uses: quarto-dev/quarto-actions/setup@v2
         env:
-          # Trata de evitar error 403 Forbidden por tráfico anónimo
+          # Trata de evitar error "403 Forbidden por tráfico anónimo" 
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           # Instala TinyTeX de forma autenticada
           tinytex: true
+
+      # Trata de evitar que aparezca el error de gh-pages
+      # "Timed out waiting for headless Chrome"
+      - name: Instalar Chrome Headless Shell
+        run: quarto install chrome-headless-shell --no-prompt
 
       - name: Renderizar asignatura
         run: quarto render ${{ matrix.asignatura }}
